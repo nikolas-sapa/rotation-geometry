@@ -90,8 +90,9 @@ warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:
 warning: texput.tex:499: Missing character: There is no �� (U+03B2) in font [lmroman10-regular]:mapping=tex-text;!
 warning: could not represent character "β" (0x3b2) in font "[lmroman10-regular]:mapping=tex-text;"
 warning: texput.tex:574: Overfull \hbox (22.39499pt too wide) in paragraph at lines 572--574
-warning: texput.tex:590: Overfull \hbox (26.14897pt too wide) in paragraph at lines 587--590
-warning: texput.tex:593: Overfull \hbox (91.66898pt too wide) in paragraph at lines 590--593
+warning: texput.tex:591: Overfull \hbox (45.96698pt too wide) in paragraph at lines 588--591
+warning: texput.tex:594: Overfull \hbox (56.52698pt too wide) in paragraph at lines 591--594
+warning: texput.tex:601: Overfull \hbox (68.5304pt too wide) in paragraph at lines 598--601
 warning: texput.tex:160: 
 Missing character: There is no ��� (U+2248) in font [lmmono10-regular]:!
 warning: could not represent character "≈" (0x2248) in font "[lmmono10-regular]:"
@@ -185,6 +186,7 @@ warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:
 warning: texput.tex:499: Missing character: There is no �� (U+03B2) in font [lmroman10-regular]:mapping=tex-text;!
 warning: could not represent character "β" (0x3b2) in font "[lmroman10-regular]:mapping=tex-text;"
 warning: texput.tex:574: Overfull \hbox (22.39499pt too wide) in paragraph at lines 572--574
-warning: texput.tex:590: Overfull \hbox (26.14897pt too wide) in paragraph at lines 587--590
-warning: texput.tex:593: Overfull \hbox (91.66898pt too wide) in paragraph at lines 590--593
+warning: texput.tex:591: Overfull \hbox (45.96698pt too wide) in paragraph at lines 588--591
+warning: texput.tex:594: Overfull \hbox (56.52698pt too wide) in paragraph at lines 591--594
+warning: texput.tex:601: Overfull \hbox (68.5304pt too wide) in paragraph at lines 598--601
 warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.

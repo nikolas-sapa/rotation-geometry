@@ -229,10 +229,10 @@ The expected final line is `all verification checks passed`. Artifact hashes are
 
 ## References
 
-1. T. Ogilvie, *On the Concrete Hardness Gap Between MLWE and LWE*, IACR ePrint 2026/279.
-2. J. Hou and H. Jiang, *Careful with the Ring: Enhanced Hybrid Decoding Attacks against Module/Ring-LWE*, IACR ePrint 2026/366.
-3. Hou and Jiang, enhanced attack implementation, `github.com/identitymapping/enhanced_hybrid_attack`.
-4. Hou and Jiang, enhanced lattice-estimator implementation, `github.com/identitymapping/enhanced_lattice-estimator`.
-5. M. Buratti, *New Results on Modular Golomb Rulers, Optical Orthogonal Codes and Related Structures*, arXiv:2007.01908.
-6. *Unit Actions on Homometric Five-Point Subsets of Cyclic Groups*, arXiv:2608.11414.
+1. T. Ogilvie, *On the Concrete Hardness Gap Between MLWE and LWE*, IACR ePrint 2026/279. https://eprint.iacr.org/2026/279
+2. J. Hou and H. Jiang, *Careful with the Ring: Enhanced Hybrid Decoding Attacks against Module/Ring-LWE*, IACR ePrint 2026/366. https://eprint.iacr.org/2026/366
+3. Hou and Jiang, enhanced attack implementation. https://github.com/identitymapping/enhanced_hybrid_attack
+4. Hou and Jiang, enhanced lattice-estimator implementation. https://github.com/identitymapping/enhanced_lattice-estimator
+5. M. Buratti, *New Results on Modular Golomb Rulers, Optical Orthogonal Codes and Related Structures*, arXiv:2007.01908. https://arxiv.org/abs/2007.01908
+6. *Unit Actions on Homometric Five-Point Subsets of Cyclic Groups*, arXiv:2608.11414. https://arxiv.org/abs/2608.11414
 7. D. Zisckind, *DRAWDOWN*, Zenodo records.

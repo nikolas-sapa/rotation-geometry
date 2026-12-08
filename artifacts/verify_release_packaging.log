@@ -61,7 +61,7 @@ ok python-syntax-verify_artifacts.py
 ok python-syntax-verify_release.py 
 ok python-syntax-generate_figures.py 
 ok pdf-header 
-ok pdf-nontrivial-size 52141
+ok pdf-nontrivial-size 52269
 ok markdown-links-README.md 
 ok markdown-links-RESEARCH_DOSSIER.md 
 ok markdown-links-paper/RESEARCH_NOTE.md 
