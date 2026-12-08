@@ -2,7 +2,7 @@ from pathlib import Path
 import math
 
 OUT=Path(__file__).parent
-BLUE='#006bff'; DARK='#111827'; MUTED='#6b7280'; LIGHT='#e5e7eb'; BG='#ffffff'; TEAL='#059669'; RED='#d92d20'; NAVY='#1e3a8a'
+BLUE='#006bff'; DARK='#111827'; MUTED='#6b7280'; LIGHT='#e5e7eb'; BG='#ffffff'; TEAL='#47a447'; RED='#ea001d'; NAVY='#1e3a8a'
 FONT="Geist Sans, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
 def write(name,body,w=1200,h=700):
@@ -42,7 +42,7 @@ vals=[('Worst periodic set',0.440559,RED),('Independence estimate',0.859372,MUTE
 bars=[]
 for i,(lab,val,col) in enumerate(vals):
     y=210+i*110;width=760*val
-    bars += [text(170,y+8,lab,22,650,DARK),f'<rect x="430" y="{y-24}" width="{width:.1f}" height="46" rx="8" fill="{col}"/>',text(450+width,y+8,f'{val:.3f}',22,700,col)]
+    bars += [text(170,y+8,lab,22,650,DARK),f'<rect x="430" y="{y-24}" width="{width:.1f}" height="46" rx="8" fill="{col}"/>',text(430+width-12,y+8,f'{val:.3f}',22,700,'#ffffff','end')]
 body=f'''{text(600,72,'Exact toy enumeration: coordinate geometry changes the answer',34,750,DARK,'middle')}
 {text(600,105,'All 1,820 coordinate sets and all 8,008 secrets. n=16, h=6, ζ=4, hit threshold 0.',18,500,MUTED,'middle')}
 {''.join(bars)}

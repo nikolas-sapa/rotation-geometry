@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
 <rect width="100%" height="100%" fill="#ffffff"/>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/></marker></defs>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#47a447"/></marker></defs>
 <text x="600" y="64" font-family="Geist Sans, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="34" font-weight="750" fill="#111827" text-anchor="middle">Rotations repeat structure. Geometry decides whether repetitions help.</text>
 <text x="600" y="96" font-family="Geist Sans, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="500" fill="#6b7280" text-anchor="middle">Illustrative 16-position ring. Blue positions are guessed; the ring is then rotated.</text>
 <text x="330" y="197" font-family="Geist Sans, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="700" fill="#111827" text-anchor="middle">Clustered geometry</text>
@@ -22,7 +22,7 @@
 <circle cx="186.8" cy="330.7" r="5" fill="#cbd5e1"/>
 <circle cx="220.4" cy="280.4" r="5" fill="#cbd5e1"/>
 <circle cx="270.7" cy="246.8" r="5" fill="#cbd5e1"/>
-<path d="M 513 360 A 193 193 0 0 1 493 432" fill="none" stroke="#059669" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 513 360 A 193 193 0 0 1 493 432" fill="none" stroke="#47a447" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
 <text x="870" y="197" font-family="Geist Sans, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="700" fill="#111827" text-anchor="middle">Spread geometry</text>
 <text x="870" y="225" font-family="Geist Sans, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="500" fill="#6b7280" text-anchor="middle">rotations overlap much less</text>
 <circle cx="870" cy="390" r="155" fill="none" stroke="#e5e7eb" stroke-width="2"/>
@@ -42,6 +42,6 @@
 <circle cx="726.8" cy="330.7" r="5" fill="#cbd5e1"/>
 <circle cx="760.4" cy="280.4" r="5" fill="#cbd5e1"/>
 <circle cx="810.7" cy="246.8" r="10" fill="#006bff"/>
-<path d="M 1053 360 A 193 193 0 0 1 1033 432" fill="none" stroke="#059669" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 1053 360 A 193 193 0 0 1 1033 432" fill="none" stroke="#47a447" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
 <text x="600" y="640" font-family="Geist Sans, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="650" fill="#111827" text-anchor="middle">The same number of guesses can produce radically different rotational diversity.</text>
 </svg>
