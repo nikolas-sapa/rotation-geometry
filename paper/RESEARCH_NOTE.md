@@ -3,7 +3,7 @@
 **Exact counterexamples, autocorrelation diagnostics, and the limited upside of optimized guessing sets**
 
 Status: research note draft, 8 December 2026  
-Author metadata: pending final public attribution  
+Author: Nikolas Sapalidis  
 Artifacts: `code/`, `data/`, `RESEARCH_DOSSIER.md`
 
 ## Abstract
