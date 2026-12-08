@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rotations Are Not Independent</title>
+<meta name="description" content="Coordinate geometry in hybrid attacks on Ring and Module-LWE: exact counterexamples, autocorrelation diagnostics and reproducible attack-scale evidence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--surface:#fafafa;--border:#ebebeb;--accent:#006bff;--accent-hover:#0059d1;--text:#171717;--muted:#8f8f8f;--success:#47a447;--error:#ea001d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Geist,system-ui,sans-serif;line-height:1.5}
+a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent-hover)}
+.wrap{max-width:1120px;margin:auto;padding:0 24px}.nav{height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.brand{font-weight:700;letter-spacing:-.02em}.navlinks{display:flex;gap:20px;font-size:14px}.hero{padding:88px 0 64px}.eyebrow{font-family:"Geist Mono",monospace;color:var(--accent);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+h1{font-size:clamp(42px,7vw,76px);line-height:.95;letter-spacing:-.055em;margin:16px 0 20px;max-width:850px}.lede{font-size:20px;line-height:1.55;max-width:760px;color:#4d4d4d}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:6px;padding:10px 14px;font-weight:600;background:white;color:var(--text)}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.primary:hover{background:var(--accent-hover)}
+.section{padding:48px 0;border-top:1px solid var(--border)}h2{font-size:32px;letter-spacing:-.035em;margin:0 0 12px}.sub{color:#4d4d4d;max-width:760px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px}.metric{font-size:36px;font-weight:750;letter-spacing:-.04em}.label{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:650}.figure{background:white;border:1px solid var(--border);border-radius:12px;padding:20px;margin-top:28px}.figure img{width:100%;height:auto;display:block}.caption{font-size:13px;color:var(--muted);margin-top:10px}
+table{width:100%;border-collapse:collapse;margin-top:24px;font-size:14px}th,td{padding:12px;border-bottom:1px solid var(--border);text-align:right}th:first-child,td:first-child{text-align:left}th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}code,.mono{font-family:"Geist Mono",monospace}.callout{border-left:3px solid var(--accent);background:var(--surface);padding:18px 20px;border-radius:0 12px 12px 0;margin-top:28px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}.list{padding-left:20px;color:#4d4d4d}.footer{padding:40px 0 64px;color:var(--muted);font-size:14px;border-top:1px solid var(--border)}
+@media(max-width:800px){.cards,.grid2{grid-template-columns:1fr}.navlinks{display:none}.hero{padding-top:64px}}
+</style>
+</head>
+<body>
+<nav class="nav wrap"><div class="brand">rotation-geometry</div><div class="navlinks"><a href="README.md">README</a><a href="paper/RESEARCH_NOTE.md">Research note</a><a href="artifacts/SHA256SUMS.txt">Hashes</a></div></nav>
+<header class="hero wrap">
+<div class="eyebrow">Reproducible cryptanalysis note</div>
+<h1>Rotations are not independent.</h1>
+<p class="lede">Exact evidence that coordinate geometry controls rotational amplification in sparse Ring and Module-LWE hybrid attacks. The result corrects estimator methodology without claiming a break of standardized cryptography.</p>
+<div class="actions"><a class="btn primary" href="paper/RESEARCH_NOTE.md">Read the research note</a><a class="btn" href="figures/rotation-explainer.html">Open interactive explainer</a><a class="btn" href="data/paired_weighted_evaluation.json">Inspect data</a></div>
+</header>
+<section class="section wrap">
+<h2>Three findings</h2><p class="sub">The mathematics is real, but the operational conclusion is restrained.</p>
+<div class="cards">
+<div class="card"><div class="label">Exact toy spread</div><div class="metric">2.19×</div><p>Best and worst coordinate sets differ by more than a factor of two in exact hit probability at fixed search cost.</p></div>
+<div class="card"><div class="label">Bad geometry loss</div><div class="metric">4+ bits</div><p>Contiguous attack-scale windows can lose several bits relative to the common independence estimate.</p></div>
+<div class="card"><div class="label">Optimized upside</div><div class="metric mono">≈0.02 bits</div><p>Weighted autocorrelation optimization improves hit probability only slightly because random geometry is already strong.</p></div>
+</div>
+<div class="figure"><img src="figures/hero-rotation.svg" alt="Contiguous versus spread circular guessing geometry"><div class="caption">Toy circular illustration. Clustered guesses overlap heavily after rotation; spread guesses decorrelate rotational trials.</div></div>
+</section>
+<section class="section wrap">
+<h2>Exact counterexample</h2><p class="sub">For <span class="mono">n=16, h=6, ζ=4, hg=0</span>, all coordinate sets and secrets were enumerated.</p>
+<div class="figure"><img src="figures/exact-toy-results.svg" alt="Exact toy enumeration results"></div>
+<table><thead><tr><th>Geometry</th><th>Hit probability</th><th>Interpretation</th></tr></thead><tbody><tr><td>Worst periodic</td><td class="mono">0.440559</td><td>independence overestimates</td></tr><tr><td>Independence</td><td class="mono">0.859372</td><td>baseline approximation</td></tr><tr><td>Best spread</td><td class="mono">0.965035</td><td>independence underestimates</td></tr></tbody></table>
+</section>
+<section class="section wrap grid2">
+<div><h2>What is corrected</h2><ul class="list"><li>Rotational hit events are not independent lottery tickets.</li><li>Coordinate-set geometry must be specified in reproducible attacks.</li><li>Pairwise dependence is controlled by overlap-weighted cyclic autocorrelation.</li><li>Autocorrelation is not sufficient to determine exact hit count.</li></ul></div>
+<div><h2>What is not claimed</h2><ul class="list"><li>No break of ML-KEM or ML-DSA.</li><li>No attack on deployed infrastructure.</li><li>No evidence current random implementations are catastrophically wrong.</li><li>No production parameter security revision yet.</li></ul></div>
+</section>
+<section class="section wrap">
+<h2>Attack-scale result</h2><p class="sub">The optimized gains are statistically detectable, but cryptographically tiny. This negative result is central.</p>
+<div class="figure"><img src="figures/attack-scale-comparison.svg" alt="Random versus optimized attack-scale results"></div>
+<div class="callout"><strong>Accurate headline:</strong> rotational independence is false exactly, sometimes badly wrong for poor geometry, but already a good approximation for random geometry used in practice.</div>
+</section>
+<section class="section wrap">
+<h2>Reproduce</h2>
+<p class="sub">Install requirements, then run the verification harness.</p>
+<div class="card mono" style="margin-top:20px">python -m venv .venv<br>.venv/bin/pip install -r requirements.txt<br>.venv/bin/python code/verify_artifacts.py</div>
+</section>
+<footer class="footer wrap">Research artifact. Text, figures and data CC BY 4.0. Code MIT. No deployed cryptosystem was tested or broken.</footer>
+</body>
+</html>

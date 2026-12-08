@@ -1,0 +1,24 @@
+ok dossier-exists 
+ok dossier-length 
+ok exact-best-hits 7728
+ok exact-worst-hits 3528
+ok contiguous-1024-hg4 0.0032
+ok random-1024-hg4 0.0664
+ok decode-config-count 15
+ok covariance-profile-n16 0.00146
+ok decode-independence-n16 0.01105
+ok covariance-profile-n24 0.00213
+ok decode-independence-n24 -0.00769
+ok covariance-profile-n32 0.0013
+ok decode-independence-n32 0.00037
+ok primal-lattice-relation 
+ok inclusion-exclusion-validation 
+ok autocorrelation-counterexamples-present 4
+ok autocorrelation-counterexample-recomputed [True, True]
+ok paired-weighted-hg5-significant (2.618456048635766, 0.26491, 0.26126)
+ok paired-weighted-hg5-small-gain 0.020016045640201763
+ok z128-contiguous-catastrophic 0.08996
+ok z128-weighted-small-gain (0.8077, 0.800365, 0.01316145991294008)
+ok fast-hit-counter-matches-bruteforce 
+ok pair-law-sanity (0.0002965685513204879, 8.304948312831767e-08)
+all verification checks passed

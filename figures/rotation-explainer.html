@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap" rel="stylesheet">
+<title>Rotation Geometry Explainer</title>
+<style>
+:root{--blue:#006bff;--dark:#111827;--muted:#6b7280;--line:#e5e7eb;--teal:#059669;--red:#d92d20}
+body{margin:0;font-family:"Geist",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f8fafc;color:var(--dark)}
+main{max-width:1120px;margin:0 auto;padding:48px 24px}
+h1{font-size:42px;letter-spacing:-.03em;margin:0 0 8px}p{line-height:1.55;color:var(--muted)}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:28px;box-shadow:0 20px 60px rgb(15 23 42/.07);margin-top:24px}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 8px}button{border:1px solid var(--line);border-radius:9999px;background:white;padding:10px 16px;font-weight:700;cursor:pointer}button.active{background:var(--blue);border-color:var(--blue);color:white}
+svg{width:100%;height:auto;display:block}.slot{fill:#cbd5e1}.guess{fill:var(--blue)}.marker{fill:var(--teal);transition:opacity .2s}.hit{fill:var(--teal)}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}.stat{font-size:38px;font-weight:800;letter-spacing:-.03em}.label{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800}.note{font-size:14px;border-left:4px solid var(--blue);padding-left:14px;margin-top:18px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}h1{font-size:32px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Why rotation geometry matters</h1>
+<p>Interactive toy illustration. It is not a cryptographic benchmark. Blue positions are guessed. The green marker shows the current rotation. A hit occurs when the rotated secret support avoids enough guessed positions.</p>
+<div class="panel"><div class="grid"><div>
+<div class="controls">
+<button data-mode="contiguous" class="active">Contiguous</button><button data-mode="random">Random</button><button data-mode="spread">Spread</button><button id="pause">Pause</button>
+</div>
+<svg id="ring" viewBox="0 0 640 640" role="img" aria-label="Animated circular guessing geometry"></svg>
+</div><div>
+<div class="label">Current geometry</div><div class="stat" id="modeName">Contiguous</div>
+<p id="description">Clustered positions overlap heavily after small rotations. Many rotational trials repeat nearly the same event.</p>
+<div class="label">Illustrative decorrelation score</div><div class="stat" id="score">Low</div>
+<p class="note">Research result: clustered or periodic choices can lose several bits of rotational amplification. Random or well-spread choices avoid most of that loss. In attack-like regimes, random sets are already close to optimized sets.</p>
+</div></div></div>
+</main>
+<script>
+const svg=document.getElementById('ring');const N=48,cx=320,cy=320,r=220;let mode='contiguous',running=true,angle=0;
+const modes={contiguous:{name:'Contiguous',score:'Low',desc:'Clustered positions overlap heavily after small rotations. Many rotational trials repeat nearly the same event.',positions:i=>i<14},random:{name:'Random',score:'Medium',desc:'Random positions usually have moderate overlap. At large scale they are already close to optimal.',positions:i=>[2,5,7,11,14,17,21,25,29,32,36,39,43,46].includes(i)},spread:{name:'Spread',score:'High',desc:'Evenly spread positions reduce repeated structure. Exact optimum depends on hit threshold and higher-order combinatorics.',positions:i=>i%4===0||i%4===1&&i<20}};
+function point(i,rr=r){const a=2*Math.PI*i/N-Math.PI/2;return[cx+rr*Math.cos(a),cy+rr*Math.sin(a)]}
+function draw(){svg.innerHTML='';const circ=document.createElementNS('http://www.w3.org/2000/svg','circle');circ.setAttribute('cx',cx);circ.setAttribute('cy',cy);circ.setAttribute('r',r);circ.setAttribute('fill','none');circ.setAttribute('stroke','#e5e7eb');circ.setAttribute('stroke-width','2');svg.appendChild(circ);for(let i=0;i<N;i++){const[x,y]=point(i);const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',modes[mode].positions(i)?10:5);c.setAttribute('class',modes[mode].positions(i)?'guess':'slot');svg.appendChild(c)}const ma=angle*Math.PI/180-Math.PI/2;const mx=cx+(r+34)*Math.cos(ma),my=cy+(r+34)*Math.sin(ma);const m=document.createElementNS('http://www.w3.org/2000/svg','circle');m.setAttribute('cx',mx);m.setAttribute('cy',my);m.setAttribute('r',13);m.setAttribute('class','marker');svg.appendChild(m)}
+function tick(){if(running){angle=(angle+1.2)%360;draw()}requestAnimationFrame(tick)}
+document.querySelectorAll('button[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;document.querySelectorAll('button[data-mode]').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('modeName').textContent=modes[mode].name;document.getElementById('description').textContent=modes[mode].desc;document.getElementById('score').textContent=modes[mode].score;draw()}));
+document.getElementById('pause').addEventListener('click',e=>{running=!running;e.target.textContent=running?'Pause':'Play'});draw();tick();
+</script>
+</body>
+</html>

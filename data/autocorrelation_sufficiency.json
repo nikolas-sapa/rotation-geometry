@@ -1,0 +1,45 @@
+[
+  {
+    "parameters": {
+      "n": 16,
+      "zeta": 5,
+      "h": 5,
+      "hg": 0
+    },
+    "sets": 4368,
+    "profiles": 137,
+    "profiles_with_multiple_hit_counts": 4,
+    "counterexamples": {
+      "[5, 2, 1, 2, 1, 1, 1, 1, 2, 1, 1, 1, 1, 2, 1, 2]": [
+        4128,
+        4160
+      ],
+      "[5, 2, 1, 1, 1, 2, 1, 1, 2, 1, 1, 2, 1, 1, 1, 2]": [
+        4128,
+        4160
+      ],
+      "[5, 1, 1, 2, 1, 1, 1, 2, 2, 2, 1, 1, 1, 2, 1, 1]": [
+        4128,
+        4160
+      ],
+      "[5, 1, 1, 1, 1, 2, 1, 2, 2, 2, 1, 2, 1, 1, 1, 1]": [
+        4128,
+        4160
+      ]
+    },
+    "max_outcomes_per_profile": 2
+  },
+  {
+    "parameters": {
+      "n": 16,
+      "zeta": 5,
+      "h": 5,
+      "hg": 1
+    },
+    "sets": 4368,
+    "profiles": 137,
+    "profiles_with_multiple_hit_counts": 0,
+    "counterexamples": {},
+    "max_outcomes_per_profile": 1
+  }
+]

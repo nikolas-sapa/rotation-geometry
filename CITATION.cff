@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "Rotations Are Not Independent: Coordinate Geometry in Hybrid Attacks on Ring/Module-LWE"
+authors:
+  - name: "Rotation Geometry Research Authors"
+date-released: 2026-12-08
+license: MIT AND CC-BY-4.0
+repository-code: "https://example.invalid/TODO/rotation-geometry"
+keywords:
+  - lattice cryptography
+  - Ring-LWE
+  - Module-LWE
+  - hybrid attacks
+  - autocorrelation
+  - cryptanalysis
+type: software
+notes: "Replace the author and repository fields before public archival publication."
