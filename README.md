@@ -110,6 +110,10 @@ This distinction matters. A wrong independence assumption does not automatically
 
 ![Research scorecard](figures/research-scorecard.svg)
 
+## Archival DOI
+
+Zenodo DOI: [10.5281/zenodo.25014883](https://doi.org/10.5281/zenodo.25014883). This DOI archives release `v1.0.1`.
+
 ## Main artifacts
 
 | Path | Contents |
@@ -165,7 +169,7 @@ Full experiment scripts are listed in `RESEARCH_DOSSIER.md`. Some weighted optim
 
 ## Suggested citation
 
-See `CITATION.cff`. Until this package has an archival DOI, cite it as a reproducible research note and include the commit hash of the public repository.
+See `CITATION.cff`. Cite archival release `v1.0.1` using DOI [10.5281/zenodo.25014883](https://doi.org/10.5281/zenodo.25014883).
 
 ## Honest bottom line
 

@@ -4,7 +4,7 @@ Prepared 2026-12-09. This file is operational metadata, not part of the research
 
 ## Zenodo
 
-Recommended action: archive the GitHub release as a DOI-backed software/research artifact.
+Completed: release `v1.0.1` is archived as DOI [10.5281/zenodo.25014883](https://doi.org/10.5281/zenodo.25014883).
 
 Metadata is already prepared in `../.zenodo.json` (repository root as `.zenodo.json`).
 
@@ -113,7 +113,7 @@ This matches the paper/data license. Code remains MIT in the repository.
 ### Details / additional public notes
 
 ```text
-Reproducible artifacts, data, figures, verification harnesses, production-row audit, and integrity hashes are available at https://github.com/nikolas-sapa/rotation-geometry and https://nikolas-sapa.github.io/rotation-geometry/.
+Reproducible artifacts, data, figures, verification harnesses, production-row audit, and integrity hashes are available at https://github.com/nikolas-sapa/rotation-geometry and https://nikolas-sapa.github.io/rotation-geometry/. Archival release v1.0.1 is available at https://doi.org/10.5281/zenodo.25014883.
 ```
 
 ### Message to editors
@@ -131,4 +131,3 @@ paper/rotation-geometry-note.pdf
 ## Remaining hard blockers
 
 1. Manually submit through IACR ePrint.
-2. Manually authorize Zenodo or upload the release archive.
