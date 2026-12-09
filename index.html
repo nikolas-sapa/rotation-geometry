@@ -53,6 +53,11 @@ table{width:100%;border-collapse:collapse;margin-top:24px;font-size:14px}th,td{p
 <div class="callout"><strong>Accurate headline:</strong> rotational independence is false exactly, sometimes badly wrong for poor geometry, but already a good approximation for random geometry used in practice.</div>
 </section>
 <section class="section wrap">
+<h2>Production-row audit</h2><p class="sub">Four published enhanced-hybrid rows were tested under the implementation's actual all-rotation behavior. Random dropped-column geometry matches independence within about ±0.05 bits; contiguous stress geometry loses 2.5–4.8 bits.</p>
+<table><thead><tr><th>Production row</th><th>Random</th><th>Independence</th><th>Correction</th></tr></thead><tbody><tr><td class="mono">n=256,k=2,ζ=409,h=11</td><td class="mono">0.00392</td><td class="mono">0.00393</td><td class="mono">+0.004 bits</td></tr><tr><td class="mono">n=256,k=2,ζ=288,h=17</td><td class="mono">0.03800</td><td class="mono">0.03930</td><td class="mono">+0.049 bits</td></tr><tr><td class="mono">n=1024,k=1,ζ=809,h=9</td><td class="mono">0.33928</td><td class="mono">0.33882</td><td class="mono">−0.002 bits</td></tr><tr><td class="mono">n=1024,k=1,ζ=789,h=9</td><td class="mono">0.52884</td><td class="mono">0.52558</td><td class="mono">−0.009 bits</td></tr></tbody></table>
+<div class="callout"><strong>Sharpened negative result:</strong> bad geometry can be catastrophic, but the located implementation's random geometry is already close to the independence approximation.</div>
+</section>
+<section class="section wrap">
 <h2>Reproduce</h2>
 <p class="sub">Install requirements, then run the verification harness.</p>
 <div class="card mono" style="margin-top:20px">python -m venv .venv<br>.venv/bin/pip install -r requirements.txt<br>.venv/bin/python code/verify_artifacts.py</div>

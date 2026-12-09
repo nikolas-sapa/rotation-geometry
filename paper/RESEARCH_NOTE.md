@@ -2,13 +2,13 @@
 
 **Exact counterexamples, autocorrelation diagnostics, and the limited upside of optimized guessing sets**
 
-Status: research note draft, 8 December 2026  
+Status: research note draft, 9 December 2026  
 Author: Nikolas Sapalidis  
 Artifacts: `code/`, `data/`, `RESEARCH_DOSSIER.md`
 
 ## Abstract
 
-Rotation-amplified hybrid attacks against Ring/Module-LWE use the fact that multiplication by a monomial in a power-of-two cyclotomic ring rotates secret coefficients while preserving the attack instance. Estimators commonly approximate the probability that at least one of `n` rotations succeeds as `1-(1-p)^n`. We show that this expression is not an exact theorem: rotational hit events share the same secret and their joint distribution depends on the cyclic geometry of the guessed coordinates. For one exactly enumerable sparse-secret model, exhaustive evaluation shows hit probabilities from `0.4406` to `0.9650` at fixed search-space size, while the independence approximation is `0.8594`. We derive an exact inclusion-exclusion formula for hit threshold zero and an exact overlap-dependent pair law for positive thresholds. This yields a weighted-autocorrelation objective for optimizing coordinate sets. We also exhibit explicit homometric coordinate sets with identical cyclic autocorrelation but different hit counts, proving that autocorrelation is not a complete invariant. Paired attack-scale experiments then give the central negative result: random coordinate sets are already close to optimal. Pair-law optimized sets improve hit probability by statistically detectable but small amounts, at most approximately `0.02` bits of repeat-cost proxy in tested attack-like regimes. The correct interpretation is therefore methodological rather than operational: coordinate geometry must be specified and audited, but current random implementations are not catastrophically wrong.
+Rotation-amplified hybrid attacks against Ring/Module-LWE use the fact that multiplication by a monomial in a power-of-two cyclotomic ring rotates secret coefficients while preserving the attack instance. Estimators commonly approximate the probability that at least one of `n` rotations succeeds as `1-(1-p)^n`. We show that this expression is not an exact theorem: rotational hit events share the same secret and their joint distribution depends on the cyclic geometry of the guessed coordinates. For one exactly enumerable sparse-secret model, exhaustive evaluation shows hit probabilities from `0.4406` to `0.9650` at fixed search-space size, while the independence approximation is `0.8594`. We derive an exact inclusion-exclusion formula for hit threshold zero and an exact overlap-dependent pair law for positive thresholds. This yields a weighted-autocorrelation objective for optimizing coordinate sets. We also exhibit explicit homometric coordinate sets with identical cyclic autocorrelation but different hit counts, proving that autocorrelation is not a complete invariant. Paired attack-scale experiments then give the central negative result: random coordinate sets are already close to optimal. Pair-law optimized sets improve hit probability by statistically detectable but small amounts, at most approximately `0.02` bits of repeat-cost proxy in tested attack-like regimes. A production-row audit of the located enhanced-hybrid implementation sharpens that conclusion: under its actual all-rotation random-column behavior, independence matches within about `0.05` bits on four published rows, while contiguous stress geometry loses `2.5–4.8` bits. The correct interpretation is therefore methodological rather than operational: coordinate geometry must be specified and audited, but current random implementations are not catastrophically wrong.
 
 ## 1. Introduction
 
@@ -168,6 +168,7 @@ The improvements are statistically real in several rows. They are also small. In
 
 This is the central negative result. Bad coordinate geometry can lose multiple bits, but random geometry is already close enough to optimal that better geometry does not yield a meaningful new attack improvement.
 
+
 ### 6.3 Random-set concentration
 
 Random-geometry dispersion experiments evaluated multiple independent random coordinate sets against shared secrets. At `(n,ζ,h)=(1024,256,64)`, random hit probability dispersion was close to binomial Monte Carlo error. Thus random geometry is not a lucky isolated choice. It is a concentrated baseline.
@@ -180,6 +181,22 @@ At `(n,ζ,h,hg)=(1024,256,64,5)`, the pairwise Bonferroni lower bound was approx
 - weighted optimized candidate: `0.2601`
 
 Paired measurements were `0.26126` and `0.26491`. The pairwise model therefore captures the direction and rough magnitude of the improvement, while higher-order terms remain necessary for exact prediction.
+
+### 6.5 Production-row implementation audit
+
+The final audit step used the published enhanced-hybrid attack rows themselves rather than generic attack-like parameters. The implementation chooses uniformly random dropped columns across the unstructured dimension and then loops over all `n` rotations. We reproduced that support geometry with 50,000 Monte Carlo secrets per design. Signs in the negacyclic rotations do not affect support hit counts. For module instances, rotations are synchronous inside each block.
+
+| Production row | Random geometry | Full-rotation independence | Bit correction | Contiguous stress loss |
+|---|---:|---:|---:|---:|
+| `n=256,k=2,ζ=409,h=11,hg=2` | 0.00392 | 0.00393 | +0.004 bits | 2.53 bits |
+| `n=256,k=2,ζ=288,h=17,hg=2` | 0.03800 | 0.03930 | +0.049 bits | 3.12 bits |
+| `n=1024,k=1,ζ=809,h=9,hg=2` | 0.33928 | 0.33882 | −0.002 bits | 4.78 bits |
+| `n=1024,k=1,ζ=789,h=9,hg=2` | 0.52884 | 0.52558 | −0.009 bits | 4.70 bits |
+
+The random-row corrections are small: at most `0.049` bits in absolute value, and two rows are slightly negative. In contrast, contiguous-per-block stress geometry loses `2.53` to `4.78` bits. This is direct evidence for the paper's central interpretation: coordinate geometry must be specified because bad geometry can fail catastrophically, but the located implementation's random coordinate selection is already close to the independence approximation.
+
+This is still not a full production cost recomputation. The upstream estimator does not expose its effective rotation bound or the marginal cost of batched multi-target evaluation. The audit therefore covers support-hit probability under the implementation's all-rotation behavior, not a revised bit-security claim.
+
 
 ## 7. Decode-side experiments
 
@@ -210,10 +227,10 @@ The work is therefore best framed as estimator methodology and exact attack-comb
 3. Module-rank coordinate design is not solved.
 4. The optimizer is stochastic and not certified globally optimal.
 5. Decode-side lattice evidence is toy-scale.
-6. No production sparse-FHE parameter row has yet been recomputed end-to-end.
+6. Production rows are audited for support-hit geometry, but no end-to-end sparse-FHE cost row has been recomputed.
 7. Repeat-cost implications are proxies; a full estimator must include integer repetition, MITM cost, duplicate guesses, sign assignments and decoding success.
 
-The most important next mathematical problem is a tractable third-order or full union law for positive hit thresholds. The most important cryptographic problem is integration into a production estimator and recomputation of the exact parameter rows used in recent sparse-RLWE analyses.
+The most important next mathematical problem is a tractable third-order or full union law for positive hit thresholds. The most important cryptographic problem is a transparent cost model for batched rotation evaluation and end-to-end recomputation of the exact parameter rows used in recent sparse-RLWE analyses.
 
 ## 10. Reproducibility
 

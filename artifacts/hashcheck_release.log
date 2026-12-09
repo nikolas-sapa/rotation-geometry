@@ -18,6 +18,7 @@ code/inclusion_exclusion_geometry.py: OK
 code/optimize_guess_geometry.py: OK
 code/paired_weighted_evaluation.py: OK
 code/pairwise_bonferroni_predictions.py: OK
+code/production_row_audit.py: OK
 code/rotation_experiments.py: OK
 code/run_rotation_focused.py: OK
 code/test_autocorrelation_sufficiency.py: OK
@@ -39,6 +40,7 @@ data/inclusion_exclusion_geometry.json: OK
 data/low_autocorrelation_designs.json: OK
 data/paired_weighted_evaluation.json: OK
 data/pairwise_bonferroni_predictions.json: OK
+data/production_row_audit.json: OK
 data/rotation_results_v1.json: OK
 data/rotation_results_v2.json: OK
 data/weighted_autocorrelation_designs.json: OK

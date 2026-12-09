@@ -79,6 +79,16 @@ z128row=z128['paired_comparisons'][1]['thresholds']['1']
 check('z128-contiguous-catastrophic',z128['designs']['contiguous']['evaluation']['1']['p_any']<0.1,str(z128['designs']['contiguous']['evaluation']['1']['p_any']))
 check('z128-weighted-small-gain',z128row['optimized_p']>z128row['random_p'] and z128row['log2_ratio']<0.02,str((z128row['optimized_p'],z128row['random_p'],z128row['log2_ratio'])))
 
+
+# Production-row implementation audit.
+prod=json.load(open(root/'data/production_row_audit.json'))
+check('production-row-count',len(prod['rows'])==4,str(len(prod['rows'])))
+for row in prod['rows']:
+    random_eval=row['designs']['fixed-random']
+    contiguous_eval=row['designs']['contiguous-per-block']
+    check(f"production-random-close-{row['row']}",abs(random_eval['bit_correction_vs_independence'])<0.06,str(random_eval['bit_correction_vs_independence']))
+    check(f"production-contiguous-bad-{row['row']}",contiguous_eval['bit_correction_vs_independence']>2.4,str(contiguous_eval['bit_correction_vs_independence']))
+
 # Sparse bit-count cross-correlation evaluator agrees with brute-force rotations.
 from design_weighted_autocorrelation import pair_count, single_prob
 from rotation_experiments import rotl_mask

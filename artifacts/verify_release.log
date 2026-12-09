@@ -19,6 +19,15 @@ ok paired-weighted-hg5-significant (2.618456048635766, 0.26491, 0.26126)
 ok paired-weighted-hg5-small-gain 0.020016045640201763
 ok z128-contiguous-catastrophic 0.08996
 ok z128-weighted-small-gain (0.8077, 0.800365, 0.01316145991294008)
+ok production-row-count 4
+ok production-random-close-binomial-n256-kdim2-q3329-w11 0.003986067679253498
+ok production-contiguous-bad-binomial-n256-kdim2-q3329-w11 2.531233070544122
+ok production-random-close-binomial-n256-kdim2-q179067461-w17 0.048608827660560815
+ok production-contiguous-bad-binomial-n256-kdim2-q179067461-w17 3.1202135684636834
+ok production-random-close-ternary-n1024-kdim1-q41223389-w9 -0.0019743440389823276
+ok production-contiguous-bad-ternary-n1024-kdim1-q41223389-w9 4.78377182333085
+ok production-random-close-ternary-n1024-kdim1-q274887787-w9 -0.00891755274625418
+ok production-contiguous-bad-ternary-n1024-kdim1-q274887787-w9 4.698632554558028
 ok fast-hit-counter-matches-bruteforce 
 ok pair-law-sanity (0.0002965685513204879, 8.304948312831767e-08)
 all verification checks passed

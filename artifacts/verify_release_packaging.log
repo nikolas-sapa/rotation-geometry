@@ -30,6 +30,7 @@ ok json-inclusion_exclusion_geometry.json
 ok json-low_autocorrelation_designs.json 
 ok json-paired_weighted_evaluation.json 
 ok json-pairwise_bonferroni_predictions.json 
+ok json-production_row_audit.json 
 ok json-rotation_results_v1.json 
 ok json-rotation_results_v2.json 
 ok json-weighted_autocorrelation_designs.json 
@@ -53,6 +54,7 @@ ok python-syntax-inclusion_exclusion_geometry.py
 ok python-syntax-optimize_guess_geometry.py 
 ok python-syntax-paired_weighted_evaluation.py 
 ok python-syntax-pairwise_bonferroni_predictions.py 
+ok python-syntax-production_row_audit.py 
 ok python-syntax-rotation_experiments.py 
 ok python-syntax-run_rotation_focused.py 
 ok python-syntax-test_autocorrelation_sufficiency.py 
@@ -61,14 +63,14 @@ ok python-syntax-verify_artifacts.py
 ok python-syntax-verify_release.py 
 ok python-syntax-generate_figures.py 
 ok pdf-header 
-ok pdf-nontrivial-size 52269
+ok pdf-nontrivial-size 56838
 ok markdown-links-README.md 
 ok markdown-links-RESEARCH_DOSSIER.md 
 ok markdown-links-paper/RESEARCH_NOTE.md 
 ok markdown-links-artifacts/ARTIFACT_INDEX.md 
 ok html-links-index.html 
 ok sha256-manifest 
-ok sha256-entry-count 57
+ok sha256-entry-count 59
 ok responsible-not-a-break-disclaimer 
 ok negative-result-present 
 release verification passed

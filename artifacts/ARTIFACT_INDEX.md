@@ -17,6 +17,7 @@ All paths are relative to the repository root. Machine-readable outputs are JSON
 | `data/geometry_dispersion.json` | Concentration measurements across independent random coordinate sets |
 | `data/z128_regime.json` | Additional paired comparison for `n=1024,ζ=128,h=64,hg=1` |
 | `data/pairwise_bonferroni_predictions.json` | Pairwise Bonferroni predictions compared with paired measurements |
+| `data/production_row_audit.json` | Exact enhanced-hybrid production-row audit: random implementation geometry versus contiguous stress geometry under all-rotation support-hit evaluation |
 
 ## Decode-side evidence
 

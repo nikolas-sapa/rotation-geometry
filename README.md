@@ -26,6 +26,7 @@ We found:
 4. **Autocorrelation does not determine the whole union distribution.**
 5. **Random attack-scale coordinate sets are already close to optimal.**
 6. **Optimized geometry gives statistically real but tiny gains, roughly 0.01–0.03 bits in tested regimes.**
+7. **On exact enhanced-hybrid production rows, the implementation’s random-column geometry matches full-rotation independence within about ±0.05 bits.**
 
 ## Visual summary
 
@@ -56,6 +57,20 @@ The important point is not the toy parameters themselves. It is that the search 
 
 The optimized gains are real but small. The catastrophic case is different: contiguous windows can lose several bits relative to the independence estimate.
 
+
+### Exact production-row audit
+
+The enhanced hybrid attack implementation chooses dropped columns pseudorandomly and then evaluates all `n` rotation offsets. The new artifact `data/production_row_audit.json` reproduces that geometry model for four published attack rows, using 50,000 paired secrets per design.
+
+| Production row | Random geometry | Full-rotation independence | Bit correction | Contiguous stress loss |
+|---|---:|---:|---:|---:|
+| `n=256,k=2,ζ=409,h=11,hg=2` | 0.00392 | 0.00393 | +0.004 bits | 2.53 bits |
+| `n=256,k=2,ζ=288,h=17,hg=2` | 0.03800 | 0.03930 | +0.049 bits | 3.12 bits |
+| `n=1024,k=1,ζ=809,h=9,hg=2` | 0.33928 | 0.33882 | −0.002 bits | 4.78 bits |
+| `n=1024,k=1,ζ=789,h=9,hg=2` | 0.52884 | 0.52558 | −0.009 bits | 4.70 bits |
+
+Interpretation: geometry is not irrelevant. A contiguous-per-block stress layout loses 2.5–4.8 bits. But the implementation’s random-column behavior is close to the independence approximation, within about ±0.05 bits on these rows. This strengthens the central negative result: the correction matters mathematically, yet current random implementations are not shown to be materially wrong.
+
 ### Mechanism
 
 ![Autocorrelation mechanism](figures/autocorrelation-mechanism.svg)
@@ -85,7 +100,7 @@ The animation is pedagogical, not evidence. The evidence is in `data/` and `pape
 
 - No break of ML-KEM or ML-DSA.
 - No attack on deployed infrastructure.
-- No revised production security estimate.
+- No revised production security estimate or end-to-end cost model.
 - No evidence that current random implementations are catastrophically wrong.
 - No large optimized attack speedup.
 
