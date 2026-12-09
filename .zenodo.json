@@ -1,0 +1,39 @@
+{
+  "title": "Rotations Are Not Independent: Coordinate Geometry in Hybrid Attacks on Ring/Module-LWE",
+  "description": "Reproducible research artifact showing that rotational amplification in sparse Ring/Module-LWE hybrid attacks is not mathematically independent, while random coordinate implementations are already close to optimal. Includes research note, exact enumerations, Monte Carlo data, production-row audit, figures, interactive explainer, verification harnesses, and hashes.",
+  "upload_type": "publication",
+  "publication_type": "workingpaper",
+  "creators": [
+    {
+      "name": "Sapalidis, Nikolas",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "keywords": [
+    "lattice cryptography",
+    "Ring-LWE",
+    "Module-LWE",
+    "hybrid attacks",
+    "cryptanalysis",
+    "autocorrelation",
+    "post-quantum cryptography"
+  ],
+  "license": {
+    "id": "CC-BY-4.0"
+  },
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/nikolas-sapa/rotation-geometry",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://nikolas-sapa.github.io/rotation-geometry/",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Text, figures and data are CC BY 4.0; original source code is MIT. No deployed cryptosystem was tested or broken.",
+  "version": "1.0.0",
+  "publication_date": "2026-12-09"
+}

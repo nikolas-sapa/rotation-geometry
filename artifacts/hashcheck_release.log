@@ -1,4 +1,5 @@
 .gitignore: OK
+.zenodo.json: OK
 CITATION.cff: OK
 LICENSE.md: OK
 README.md: OK
@@ -55,5 +56,7 @@ figures/research-scorecard.svg: OK
 figures/rotation-explainer.html: OK
 index.html: OK
 paper/RESEARCH_NOTE.md: OK
+paper/SUBMISSION_PACKAGE.md: OK
+paper/eprint-abstract.txt: OK
 paper/rotation-geometry-note.pdf: OK
 requirements.txt: OK

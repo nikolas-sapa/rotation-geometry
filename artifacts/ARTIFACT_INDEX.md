@@ -39,6 +39,15 @@ All paths are relative to the repository root. Machine-readable outputs are JSON
 
 Earlier artifacts are retained so the paper's negative results and course corrections remain auditable. Final interpretation is based primarily on exact enumeration, inclusion-exclusion validation, weighted pair-law optimization and paired Monte Carlo evaluation.
 
+
+## Publication metadata
+
+| Artifact | Role |
+|---|---|
+| `.zenodo.json` | Zenodo DOI metadata for archiving the release |
+| `paper/eprint-abstract.txt` | Plain-text abstract prepared for IACR ePrint submission |
+| `paper/SUBMISSION_PACKAGE.md` | Copy/paste submission metadata and remaining account-gated steps |
+
 ## Verification outputs
 
 | Artifact | Role |

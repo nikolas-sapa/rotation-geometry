@@ -1,107 +1,104 @@
 warning: texput.tex:107: Underfull \hbox (badness 5119) in paragraph at lines 107--107
-warning: texput.tex:163: 
+warning: texput.tex:165: 
 Missing character: There is no ��� (U+2248) in font [lmmono10-regular]:!
 warning: could not represent character "≈" (0x2248) in font "[lmmono10-regular]:"
 warning:   you may need to load the `fontspec` package and use (e.g.) \setmainfont to
 warning:   choose a different font that covers the unrepresentable character(s)
-warning: texput.tex:185: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
+warning: texput.tex:187: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
-warning: texput.tex:191: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
+warning: texput.tex:193: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
 warning: could not represent character "∩" (0x2229) in font "[lmmono10-regular]:"
-warning: texput.tex:191: Missing character: There is no ��� (U+2264) in font [lmmono10-regular]:!
+warning: texput.tex:193: Missing character: There is no ��� (U+2264) in font [lmmono10-regular]:!
 warning: could not represent character "≤" (0x2264) in font "[lmmono10-regular]:"
-warning: texput.tex:195: Missing character: There is no ��� (U+222A) in font [lmmono10-regular]:!
+warning: texput.tex:197: Missing character: There is no ��� (U+222A) in font [lmmono10-regular]:!
 warning: could not represent character "∪" (0x222a) in font "[lmmono10-regular]:"
-warning: texput.tex:200: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
+warning: texput.tex:202: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
-warning: texput.tex:200: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
+warning: texput.tex:202: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
-warning: texput.tex:221: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
+warning: texput.tex:223: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
 warning: could not represent character "∩" (0x2229) in font "[lmmono10-regular]:"
-warning: texput.tex:229: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
+warning: texput.tex:231: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
 warning: could not represent character "∩" (0x2229) in font "[lmmono10-regular]:"
-warning: texput.tex:229: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
+warning: texput.tex:231: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
 warning: could not represent character "∩" (0x2229) in font "[lmmono10-regular]:"
-warning: texput.tex:229: Missing character: There is no ��� (U+222A) in font [lmmono10-regular]:!
+warning: texput.tex:231: Missing character: There is no ��� (U+222A) in font [lmmono10-regular]:!
 warning: could not represent character "∪" (0x222a) in font "[lmmono10-regular]:"
-warning: texput.tex:237: Missing character: There is no ��� (U+222A) in font [lmmono10-regular]:!
-warning: could not represent character "∪" (0x222a) in font "[lmmono10-regular]:"
-warning: texput.tex:246: 
+warning: texput.tex:239: 
 Missing character: There is no ��� (U+222A) in font [lmmono10-regular]:!
 warning: could not represent character "∪" (0x222a) in font "[lmmono10-regular]:"
 warning: texput.tex:248: Missing character: There is no ��� (U+222A) in font [lmmono10-regular]:!
 warning: could not represent character "∪" (0x222a) in font "[lmmono10-regular]:"
-warning: texput.tex:272: Overfull \hbox (27.28001pt too wide) in paragraph at lines 269--272
-warning: texput.tex:277: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
+warning: texput.tex:250: Missing character: There is no ��� (U+222A) in font [lmmono10-regular]:!
+warning: could not represent character "∪" (0x222a) in font "[lmmono10-regular]:"
+warning: texput.tex:274: Overfull \hbox (27.28001pt too wide) in paragraph at lines 271--274
+warning: texput.tex:279: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
-warning: texput.tex:278: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
+warning: texput.tex:280: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
 warning: could not represent character "∩" (0x2229) in font "[lmmono10-regular]:"
-warning: texput.tex:279: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
+warning: texput.tex:281: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
 warning: could not represent character "∩" (0x2229) in font "[lmmono10-regular]:"
-warning: texput.tex:284: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
+warning: texput.tex:286: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
 warning: could not represent character "∩" (0x2229) in font "[lmmono10-regular]:"
-warning: texput.tex:286: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
-warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
 warning: texput.tex:288: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
 warning: texput.tex:290: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
-warning: texput.tex:298: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
+warning: texput.tex:292: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
-warning: texput.tex:298: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
+warning: texput.tex:300: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
-warning: texput.tex:298: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
+warning: texput.tex:300: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
-warning: texput.tex:303: Missing character: There is no ��� (U+2264) in font [lmmono10-regular]:!
+warning: texput.tex:300: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
+warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
+warning: texput.tex:305: Missing character: There is no ��� (U+2264) in font [lmmono10-regular]:!
 warning: could not represent character "≤" (0x2264) in font "[lmmono10-regular]:"
-warning: texput.tex:303: Missing character: There is no ��� (U+2264) in font [lmmono10-regular]:!
+warning: texput.tex:305: Missing character: There is no ��� (U+2264) in font [lmmono10-regular]:!
 warning: could not represent character "≤" (0x2264) in font "[lmmono10-regular]:"
-warning: texput.tex:310: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
+warning: texput.tex:312: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
 warning: could not represent character "∩" (0x2229) in font "[lmmono10-regular]:"
-warning: texput.tex:311: Missing character: There is no ��� (U+2264) in font [lmmono10-regular]:!
+warning: texput.tex:313: Missing character: There is no ��� (U+2264) in font [lmmono10-regular]:!
 warning: could not represent character "≤" (0x2264) in font "[lmmono10-regular]:"
-warning: texput.tex:311: Missing character: There is no ��� (U+2264) in font [lmmono10-regular]:!
+warning: texput.tex:313: Missing character: There is no ��� (U+2264) in font [lmmono10-regular]:!
 warning: could not represent character "≤" (0x2264) in font "[lmmono10-regular]:"
-warning: texput.tex:319: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
+warning: texput.tex:321: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
-warning: texput.tex:326: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
+warning: texput.tex:328: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
-warning: texput.tex:357: 
+warning: texput.tex:359: 
 Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
-warning: texput.tex:397: Missing character: There is no �� (U+03B6) in font [lmroman10-regular]:mapping=tex-text;!
-warning: could not represent character "ζ" (0x3b6) in font "[lmroman10-regular]:mapping=tex-text;"
-warning: texput.tex:398: Missing character: There is no �� (U+03B6) in font [lmroman10-regular]:mapping=tex-text;!
-warning: could not represent character "ζ" (0x3b6) in font "[lmroman10-regular]:mapping=tex-text;"
 warning: texput.tex:399: Missing character: There is no �� (U+03B6) in font [lmroman10-regular]:mapping=tex-text;!
 warning: could not represent character "ζ" (0x3b6) in font "[lmroman10-regular]:mapping=tex-text;"
 warning: texput.tex:400: Missing character: There is no �� (U+03B6) in font [lmroman10-regular]:mapping=tex-text;!
 warning: could not represent character "ζ" (0x3b6) in font "[lmroman10-regular]:mapping=tex-text;"
-warning: texput.tex:401: Overfull \hbox (0.74007pt too wide) in alignment at lines 396--401
-warning: texput.tex:427: Overfull \hbox (18.10991pt too wide) in paragraph at lines 426--427
-warning: texput.tex:433: Overfull \hbox (2.3482pt too wide) in paragraph at lines 432--433
-warning: texput.tex:435: Overfull \hbox (0.97821pt too wide) in paragraph at lines 434--435
-warning: texput.tex:437: Overfull \hbox (2.16821pt too wide) in paragraph at lines 436--437
-warning: texput.tex:444: Missing character: There is no �� (U+03B6) in font [lmroman10-regular]:mapping=tex-text;!
+warning: texput.tex:401: Missing character: There is no �� (U+03B6) in font [lmroman10-regular]:mapping=tex-text;!
 warning: could not represent character "ζ" (0x3b6) in font "[lmroman10-regular]:mapping=tex-text;"
+warning: texput.tex:402: Missing character: There is no �� (U+03B6) in font [lmroman10-regular]:mapping=tex-text;!
+warning: could not represent character "ζ" (0x3b6) in font "[lmroman10-regular]:mapping=tex-text;"
+warning: texput.tex:403: Overfull \hbox (0.74007pt too wide) in alignment at lines 398--403
+warning: texput.tex:429: Overfull \hbox (18.10991pt too wide) in paragraph at lines 428--429
+warning: texput.tex:435: Overfull \hbox (2.3482pt too wide) in paragraph at lines 434--435
+warning: texput.tex:437: Overfull \hbox (0.97821pt too wide) in paragraph at lines 436--437
+warning: texput.tex:439: Overfull \hbox (2.16821pt too wide) in paragraph at lines 438--439
 warning: texput.tex:446: Missing character: There is no �� (U+03B6) in font [lmroman10-regular]:mapping=tex-text;!
 warning: could not represent character "ζ" (0x3b6) in font "[lmroman10-regular]:mapping=tex-text;"
-warning: texput.tex:446: Overfull \hbox (4.3999pt too wide) in paragraph at lines 446--446
 warning: texput.tex:448: Missing character: There is no �� (U+03B6) in font [lmroman10-regular]:mapping=tex-text;!
 warning: could not represent character "ζ" (0x3b6) in font "[lmroman10-regular]:mapping=tex-text;"
 warning: texput.tex:448: Overfull \hbox (4.3999pt too wide) in paragraph at lines 448--448
 warning: texput.tex:450: Missing character: There is no �� (U+03B6) in font [lmroman10-regular]:mapping=tex-text;!
 warning: could not represent character "ζ" (0x3b6) in font "[lmroman10-regular]:mapping=tex-text;"
 warning: texput.tex:450: Overfull \hbox (4.3999pt too wide) in paragraph at lines 450--450
-warning: texput.tex:470: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
+warning: texput.tex:452: Missing character: There is no �� (U+03B6) in font [lmroman10-regular]:mapping=tex-text;!
+warning: could not represent character "ζ" (0x3b6) in font "[lmroman10-regular]:mapping=tex-text;"
+warning: texput.tex:452: Overfull \hbox (4.3999pt too wide) in paragraph at lines 452--452
+warning: texput.tex:472: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
-warning: texput.tex:476: 
+warning: texput.tex:478: 
 Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
-warning: texput.tex:514: Overfull \hbox (1.90431pt too wide) in paragraph at lines 513--514
-warning: texput.tex:527: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
-warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
-warning: texput.tex:527: Overfull \hbox (81.90431pt too wide) in paragraph at lines 527--527
+warning: texput.tex:516: Overfull \hbox (1.90431pt too wide) in paragraph at lines 515--516
 warning: texput.tex:529: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
 warning: texput.tex:529: Overfull \hbox (81.90431pt too wide) in paragraph at lines 529--529
@@ -111,119 +108,119 @@ warning: texput.tex:531: Overfull \hbox (81.90431pt too wide) in paragraph at li
 warning: texput.tex:533: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
 warning: texput.tex:533: Overfull \hbox (81.90431pt too wide) in paragraph at lines 533--533
-warning: texput.tex:563: 
+warning: texput.tex:535: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
+warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
+warning: texput.tex:535: Overfull \hbox (81.90431pt too wide) in paragraph at lines 535--535
+warning: texput.tex:565: 
 Missing character: There is no �� (U+03B2) in font [lmroman10-regular]:mapping=tex-text;!
 warning: could not represent character "β" (0x3b2) in font "[lmroman10-regular]:mapping=tex-text;"
-warning: texput.tex:652: Underfull \hbox (badness 2865) in paragraph at lines 648--652
-warning: texput.tex:655: Overfull \hbox (170.722pt too wide) in paragraph at lines 652--655
-warning: texput.tex:658: Overfull \hbox (181.282pt too wide) in paragraph at lines 655--658
-warning: texput.tex:662: Overfull \hbox (36.75204pt too wide) in paragraph at lines 658--662
+warning: texput.tex:654: Underfull \hbox (badness 2865) in paragraph at lines 650--654
+warning: texput.tex:657: Overfull \hbox (170.722pt too wide) in paragraph at lines 654--657
+warning: texput.tex:660: Overfull \hbox (181.282pt too wide) in paragraph at lines 657--660
+warning: texput.tex:664: Overfull \hbox (36.75204pt too wide) in paragraph at lines 660--664
 warning: texput.tex:107: Underfull \hbox (badness 5119) in paragraph at lines 107--107
-warning: texput.tex:163: 
+warning: texput.tex:165: 
 Missing character: There is no ��� (U+2248) in font [lmmono10-regular]:!
 warning: could not represent character "≈" (0x2248) in font "[lmmono10-regular]:"
 warning:   you may need to load the `fontspec` package and use (e.g.) \setmainfont to
 warning:   choose a different font that covers the unrepresentable character(s)
-warning: texput.tex:185: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
+warning: texput.tex:187: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
-warning: texput.tex:191: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
+warning: texput.tex:193: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
 warning: could not represent character "∩" (0x2229) in font "[lmmono10-regular]:"
-warning: texput.tex:191: Missing character: There is no ��� (U+2264) in font [lmmono10-regular]:!
+warning: texput.tex:193: Missing character: There is no ��� (U+2264) in font [lmmono10-regular]:!
 warning: could not represent character "≤" (0x2264) in font "[lmmono10-regular]:"
-warning: texput.tex:195: Missing character: There is no ��� (U+222A) in font [lmmono10-regular]:!
+warning: texput.tex:197: Missing character: There is no ��� (U+222A) in font [lmmono10-regular]:!
 warning: could not represent character "∪" (0x222a) in font "[lmmono10-regular]:"
-warning: texput.tex:200: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
+warning: texput.tex:202: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
-warning: texput.tex:200: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
+warning: texput.tex:202: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
-warning: texput.tex:221: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
+warning: texput.tex:223: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
 warning: could not represent character "∩" (0x2229) in font "[lmmono10-regular]:"
-warning: texput.tex:229: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
+warning: texput.tex:231: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
 warning: could not represent character "∩" (0x2229) in font "[lmmono10-regular]:"
-warning: texput.tex:229: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
+warning: texput.tex:231: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
 warning: could not represent character "∩" (0x2229) in font "[lmmono10-regular]:"
-warning: texput.tex:229: Missing character: There is no ��� (U+222A) in font [lmmono10-regular]:!
+warning: texput.tex:231: Missing character: There is no ��� (U+222A) in font [lmmono10-regular]:!
 warning: could not represent character "∪" (0x222a) in font "[lmmono10-regular]:"
-warning: texput.tex:237: Missing character: There is no ��� (U+222A) in font [lmmono10-regular]:!
-warning: could not represent character "∪" (0x222a) in font "[lmmono10-regular]:"
-warning: texput.tex:246: 
+warning: texput.tex:239: 
 Missing character: There is no ��� (U+222A) in font [lmmono10-regular]:!
 warning: could not represent character "∪" (0x222a) in font "[lmmono10-regular]:"
 warning: texput.tex:248: Missing character: There is no ��� (U+222A) in font [lmmono10-regular]:!
 warning: could not represent character "∪" (0x222a) in font "[lmmono10-regular]:"
-warning: texput.tex:272: Overfull \hbox (27.28001pt too wide) in paragraph at lines 269--272
-warning: texput.tex:277: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
+warning: texput.tex:250: Missing character: There is no ��� (U+222A) in font [lmmono10-regular]:!
+warning: could not represent character "∪" (0x222a) in font "[lmmono10-regular]:"
+warning: texput.tex:274: Overfull \hbox (27.28001pt too wide) in paragraph at lines 271--274
+warning: texput.tex:279: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
-warning: texput.tex:278: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
+warning: texput.tex:280: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
 warning: could not represent character "∩" (0x2229) in font "[lmmono10-regular]:"
-warning: texput.tex:279: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
+warning: texput.tex:281: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
 warning: could not represent character "∩" (0x2229) in font "[lmmono10-regular]:"
-warning: texput.tex:284: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
+warning: texput.tex:286: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
 warning: could not represent character "∩" (0x2229) in font "[lmmono10-regular]:"
-warning: texput.tex:286: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
-warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
 warning: texput.tex:288: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
 warning: texput.tex:290: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
-warning: texput.tex:298: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
+warning: texput.tex:292: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
-warning: texput.tex:298: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
+warning: texput.tex:300: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
-warning: texput.tex:298: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
+warning: texput.tex:300: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
-warning: texput.tex:303: Missing character: There is no ��� (U+2264) in font [lmmono10-regular]:!
+warning: texput.tex:300: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
+warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
+warning: texput.tex:305: Missing character: There is no ��� (U+2264) in font [lmmono10-regular]:!
 warning: could not represent character "≤" (0x2264) in font "[lmmono10-regular]:"
-warning: texput.tex:303: Missing character: There is no ��� (U+2264) in font [lmmono10-regular]:!
+warning: texput.tex:305: Missing character: There is no ��� (U+2264) in font [lmmono10-regular]:!
 warning: could not represent character "≤" (0x2264) in font "[lmmono10-regular]:"
-warning: texput.tex:310: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
+warning: texput.tex:312: Missing character: There is no ��� (U+2229) in font [lmmono10-regular]:!
 warning: could not represent character "∩" (0x2229) in font "[lmmono10-regular]:"
-warning: texput.tex:311: Missing character: There is no ��� (U+2264) in font [lmmono10-regular]:!
+warning: texput.tex:313: Missing character: There is no ��� (U+2264) in font [lmmono10-regular]:!
 warning: could not represent character "≤" (0x2264) in font "[lmmono10-regular]:"
-warning: texput.tex:311: Missing character: There is no ��� (U+2264) in font [lmmono10-regular]:!
+warning: texput.tex:313: Missing character: There is no ��� (U+2264) in font [lmmono10-regular]:!
 warning: could not represent character "≤" (0x2264) in font "[lmmono10-regular]:"
-warning: texput.tex:319: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
+warning: texput.tex:321: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
-warning: texput.tex:326: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
+warning: texput.tex:328: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
-warning: texput.tex:357: 
+warning: texput.tex:359: 
 Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
-warning: texput.tex:394: Overfull \hbox (0.74007pt too wide) in alignment at lines 390--394
-warning: texput.tex:396: Overfull \hbox (0.74007pt too wide) in alignment at lines 394--396
-warning: texput.tex:397: Missing character: There is no �� (U+03B6) in font [lmroman10-regular]:mapping=tex-text;!
-warning: could not represent character "ζ" (0x3b6) in font "[lmroman10-regular]:mapping=tex-text;"
-warning: texput.tex:398: Missing character: There is no �� (U+03B6) in font [lmroman10-regular]:mapping=tex-text;!
-warning: could not represent character "ζ" (0x3b6) in font "[lmroman10-regular]:mapping=tex-text;"
+warning: texput.tex:396: Overfull \hbox (0.74007pt too wide) in alignment at lines 392--396
+warning: texput.tex:398: Overfull \hbox (0.74007pt too wide) in alignment at lines 396--398
 warning: texput.tex:399: Missing character: There is no �� (U+03B6) in font [lmroman10-regular]:mapping=tex-text;!
 warning: could not represent character "ζ" (0x3b6) in font "[lmroman10-regular]:mapping=tex-text;"
 warning: texput.tex:400: Missing character: There is no �� (U+03B6) in font [lmroman10-regular]:mapping=tex-text;!
 warning: could not represent character "ζ" (0x3b6) in font "[lmroman10-regular]:mapping=tex-text;"
-warning: texput.tex:401: Overfull \hbox (0.74007pt too wide) in alignment at lines 396--401
-warning: texput.tex:427: Overfull \hbox (18.10991pt too wide) in paragraph at lines 426--427
-warning: texput.tex:433: Overfull \hbox (2.3482pt too wide) in paragraph at lines 432--433
-warning: texput.tex:435: Overfull \hbox (0.97821pt too wide) in paragraph at lines 434--435
-warning: texput.tex:437: Overfull \hbox (2.16821pt too wide) in paragraph at lines 436--437
-warning: texput.tex:444: Missing character: There is no �� (U+03B6) in font [lmroman10-regular]:mapping=tex-text;!
+warning: texput.tex:401: Missing character: There is no �� (U+03B6) in font [lmroman10-regular]:mapping=tex-text;!
 warning: could not represent character "ζ" (0x3b6) in font "[lmroman10-regular]:mapping=tex-text;"
+warning: texput.tex:402: Missing character: There is no �� (U+03B6) in font [lmroman10-regular]:mapping=tex-text;!
+warning: could not represent character "ζ" (0x3b6) in font "[lmroman10-regular]:mapping=tex-text;"
+warning: texput.tex:403: Overfull \hbox (0.74007pt too wide) in alignment at lines 398--403
+warning: texput.tex:429: Overfull \hbox (18.10991pt too wide) in paragraph at lines 428--429
+warning: texput.tex:435: Overfull \hbox (2.3482pt too wide) in paragraph at lines 434--435
+warning: texput.tex:437: Overfull \hbox (0.97821pt too wide) in paragraph at lines 436--437
+warning: texput.tex:439: Overfull \hbox (2.16821pt too wide) in paragraph at lines 438--439
 warning: texput.tex:446: Missing character: There is no �� (U+03B6) in font [lmroman10-regular]:mapping=tex-text;!
 warning: could not represent character "ζ" (0x3b6) in font "[lmroman10-regular]:mapping=tex-text;"
-warning: texput.tex:446: Overfull \hbox (4.3999pt too wide) in paragraph at lines 446--446
 warning: texput.tex:448: Missing character: There is no �� (U+03B6) in font [lmroman10-regular]:mapping=tex-text;!
 warning: could not represent character "ζ" (0x3b6) in font "[lmroman10-regular]:mapping=tex-text;"
 warning: texput.tex:448: Overfull \hbox (4.3999pt too wide) in paragraph at lines 448--448
 warning: texput.tex:450: Missing character: There is no �� (U+03B6) in font [lmroman10-regular]:mapping=tex-text;!
 warning: could not represent character "ζ" (0x3b6) in font "[lmroman10-regular]:mapping=tex-text;"
 warning: texput.tex:450: Overfull \hbox (4.3999pt too wide) in paragraph at lines 450--450
-warning: texput.tex:470: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
+warning: texput.tex:452: Missing character: There is no �� (U+03B6) in font [lmroman10-regular]:mapping=tex-text;!
+warning: could not represent character "ζ" (0x3b6) in font "[lmroman10-regular]:mapping=tex-text;"
+warning: texput.tex:452: Overfull \hbox (4.3999pt too wide) in paragraph at lines 452--452
+warning: texput.tex:472: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
-warning: texput.tex:476: 
+warning: texput.tex:478: 
 Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
-warning: texput.tex:514: Overfull \hbox (1.90431pt too wide) in paragraph at lines 513--514
-warning: texput.tex:527: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
-warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
-warning: texput.tex:527: Overfull \hbox (81.90431pt too wide) in paragraph at lines 527--527
+warning: texput.tex:516: Overfull \hbox (1.90431pt too wide) in paragraph at lines 515--516
 warning: texput.tex:529: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
 warning: texput.tex:529: Overfull \hbox (81.90431pt too wide) in paragraph at lines 529--529
@@ -233,11 +230,14 @@ warning: texput.tex:531: Overfull \hbox (81.90431pt too wide) in paragraph at li
 warning: texput.tex:533: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
 warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
 warning: texput.tex:533: Overfull \hbox (81.90431pt too wide) in paragraph at lines 533--533
-warning: texput.tex:563: 
+warning: texput.tex:535: Missing character: There is no �� (U+03B6) in font [lmmono10-regular]:!
+warning: could not represent character "ζ" (0x3b6) in font "[lmmono10-regular]:"
+warning: texput.tex:535: Overfull \hbox (81.90431pt too wide) in paragraph at lines 535--535
+warning: texput.tex:565: 
 Missing character: There is no �� (U+03B2) in font [lmroman10-regular]:mapping=tex-text;!
 warning: could not represent character "β" (0x3b2) in font "[lmroman10-regular]:mapping=tex-text;"
-warning: texput.tex:652: Underfull \hbox (badness 2865) in paragraph at lines 648--652
-warning: texput.tex:655: Overfull \hbox (170.722pt too wide) in paragraph at lines 652--655
-warning: texput.tex:658: Overfull \hbox (181.282pt too wide) in paragraph at lines 655--658
-warning: texput.tex:662: Overfull \hbox (36.75204pt too wide) in paragraph at lines 658--662
+warning: texput.tex:654: Underfull \hbox (badness 2865) in paragraph at lines 650--654
+warning: texput.tex:657: Overfull \hbox (170.722pt too wide) in paragraph at lines 654--657
+warning: texput.tex:660: Overfull \hbox (181.282pt too wide) in paragraph at lines 657--660
+warning: texput.tex:664: Overfull \hbox (36.75204pt too wide) in paragraph at lines 660--664
 warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.

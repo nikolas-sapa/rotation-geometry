@@ -4,6 +4,8 @@
 
 Status: research note draft, 9 December 2026  
 Author: Nikolas Sapalidis  
+Affiliation: Independent researcher  
+Contact: nikolas.sapalidis@gmail.com  
 Artifacts: `code/`, `data/`, `RESEARCH_DOSSIER.md`
 
 ## Abstract

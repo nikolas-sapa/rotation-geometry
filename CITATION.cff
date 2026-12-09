@@ -4,7 +4,9 @@ title: "Rotations Are Not Independent: Coordinate Geometry in Hybrid Attacks on 
 authors:
   - family-names: "Sapalidis"
     given-names: "Nikolas"
-date-released: 2026-12-08
+    email: "nikolas.sapalidis@gmail.com"
+date-released: 2026-12-09
+version: 1.0.0
 license:
   - MIT
   - CC-BY-4.0

@@ -63,14 +63,14 @@ ok python-syntax-verify_artifacts.py
 ok python-syntax-verify_release.py 
 ok python-syntax-generate_figures.py 
 ok pdf-header 
-ok pdf-nontrivial-size 56838
+ok pdf-nontrivial-size 57098
 ok markdown-links-README.md 
 ok markdown-links-RESEARCH_DOSSIER.md 
 ok markdown-links-paper/RESEARCH_NOTE.md 
 ok markdown-links-artifacts/ARTIFACT_INDEX.md 
 ok html-links-index.html 
 ok sha256-manifest 
-ok sha256-entry-count 59
+ok sha256-entry-count 62
 ok responsible-not-a-break-disclaimer 
 ok negative-result-present 
 release verification passed
