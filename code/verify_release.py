@@ -16,7 +16,8 @@ def check(name, cond, detail=''):
 
 required = [
     'README.md', 'index.html', 'RESEARCH_DOSSIER.md', 'LICENSE.md', 'CITATION.cff',
-    'requirements.txt', 'paper/RESEARCH_NOTE.md', 'paper/rotation-geometry-note.pdf',
+    '.zenodo.json', 'requirements.txt', 'paper/RESEARCH_NOTE.md', 'paper/rotation-geometry-note.pdf',
+    'paper/SUBMISSION_PACKAGE.md', 'paper/eprint-abstract.txt', 'paper/pandoc-style.tex',
     'artifacts/ARTIFACT_INDEX.md', 'artifacts/SHA256SUMS.txt',
     'figures/rotation-explainer.html', 'figures/hero-rotation.svg',
     'figures/exact-toy-results.svg', 'figures/attack-scale-comparison.svg',

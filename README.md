@@ -115,7 +115,7 @@ This distinction matters. A wrong independence assumption does not automatically
 | Path | Contents |
 |---|---|
 | `paper/RESEARCH_NOTE.md` | publication-style research note |
-| `paper/rotation-geometry-note.pdf` | compiled five-page PDF version |
+| `paper/rotation-geometry-note.pdf` | compiled eight-page PDF version |
 | `RESEARCH_DOSSIER.md` | full landscape, literature review, scoring, negative results |
 | `code/` | exact enumeration, lattice experiments, optimizers, verification |
 | `data/` | JSON experiment outputs |
@@ -148,6 +148,18 @@ Expected final lines:
 all verification checks passed
 release verification passed
 ```
+
+
+PDF rebuild used for this release:
+
+```sh
+pandoc paper/RESEARCH_NOTE.md --pdf-engine=tectonic \
+  -V mathfont='STIX Two Math' \
+  -H paper/pandoc-style.tex \
+  -o paper/rotation-geometry-note.pdf
+```
+
+`STIX Two Math` is available on macOS. On other systems, substitute an installed OpenType math font such as Latin Modern Math.
 
 Full experiment scripts are listed in `RESEARCH_DOSSIER.md`. Some weighted optimization and paired Monte Carlo runs take longer because they use 100k–200k trials.
 

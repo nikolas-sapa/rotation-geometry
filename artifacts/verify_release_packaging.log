@@ -3,9 +3,13 @@ ok required-index.html
 ok required-RESEARCH_DOSSIER.md 
 ok required-LICENSE.md 
 ok required-CITATION.cff 
+ok required-.zenodo.json 
 ok required-requirements.txt 
 ok required-paper/RESEARCH_NOTE.md 
 ok required-paper/rotation-geometry-note.pdf 
+ok required-paper/SUBMISSION_PACKAGE.md 
+ok required-paper/eprint-abstract.txt 
+ok required-paper/pandoc-style.tex 
 ok required-artifacts/ARTIFACT_INDEX.md 
 ok required-artifacts/SHA256SUMS.txt 
 ok required-figures/rotation-explainer.html 
@@ -63,14 +67,14 @@ ok python-syntax-verify_artifacts.py
 ok python-syntax-verify_release.py 
 ok python-syntax-generate_figures.py 
 ok pdf-header 
-ok pdf-nontrivial-size 57098
+ok pdf-nontrivial-size 72714
 ok markdown-links-README.md 
 ok markdown-links-RESEARCH_DOSSIER.md 
 ok markdown-links-paper/RESEARCH_NOTE.md 
 ok markdown-links-artifacts/ARTIFACT_INDEX.md 
 ok html-links-index.html 
 ok sha256-manifest 
-ok sha256-entry-count 62
+ok sha256-entry-count 63
 ok responsible-not-a-break-disclaimer 
 ok negative-result-present 
 release verification passed

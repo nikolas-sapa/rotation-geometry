@@ -58,5 +58,6 @@ index.html: OK
 paper/RESEARCH_NOTE.md: OK
 paper/SUBMISSION_PACKAGE.md: OK
 paper/eprint-abstract.txt: OK
+paper/pandoc-style.tex: OK
 paper/rotation-geometry-note.pdf: OK
 requirements.txt: OK

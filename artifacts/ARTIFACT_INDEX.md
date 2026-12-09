@@ -47,6 +47,7 @@ Earlier artifacts are retained so the paper's negative results and course correc
 | `.zenodo.json` | Zenodo DOI metadata for archiving the release |
 | `paper/eprint-abstract.txt` | Plain-text abstract prepared for IACR ePrint submission |
 | `paper/SUBMISSION_PACKAGE.md` | Copy/paste submission metadata and remaining account-gated steps |
+| `paper/pandoc-style.tex` | PDF table typography configuration used by the release build |
 
 ## Verification outputs
 
