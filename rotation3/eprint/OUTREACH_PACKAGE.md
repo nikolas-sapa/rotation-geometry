@@ -2,7 +2,9 @@
 
 Supersedes Parts 3–4 of `rotation2/eprint/SUBMISSION_GUIDE.md` — updated to cover both papers (Rotation-II cost audit + Rotation-III implementation audit).
 
-**Timing rule (from venue strategy):** author emails go out the day the ePrint(s) post — not before. The lattice-estimator issue waits ~2 weeks or until any author replies. No press, ever, on this framing: no break exists, and the community punishes overclaiming permanently.
+**Timing rule (from venue strategy):** author emails go out the day Rotation-II (`xxxx/114284`) posts publicly — not before. Do NOT wait for Rotation-III to post: every Rotation-III artifact referenced below is already public at the repository and Zenodo DOI `10.5281/zenodo.25238770`, so the emails are complete and accurate regardless of Rotation-III editorial state. If Rotation-III has an ePrint number by send time, fill the optional bracket; otherwise omit that clause. The lattice-estimator issue waits ~2 weeks or until any author replies. No press, ever, on this framing: no break exists, and the community punishes overclaiming permanently.
+
+**Note on the Gmail drafts:** versions that describe Rotation-II only are missing the implementation-audit content below, which is the part these specific authors most need to see (the oracle-path clarification for Hou–Jiang; the CodedDualAttack hygiene note for Ogilvie). Use the versions in this file.
 
 Fill in bracketed bits before sending.
 
@@ -47,10 +49,13 @@ rotations are counted is unspecified — a modeling decision that seemed worth
 surfacing, especially since Ogilvie's estimator charges the full degree with
 no cap, and neither paper documents the difference.
 
-The preprints: Rotation-II [ePrint number, or GitHub release v2.0.0],
-Rotation-III [ePrint number, or GitHub release v3.0.1]. All code, data, audit
-registries, and reproduction logs are public and pinned. I'd welcome any
-comments, and I'd be glad to correct anything I got wrong.
+The preprint is Rotation-II [ePrint number once public], with the artifact
+archived at DOI 10.5281/zenodo.25238476. The implementation audit is public
+now at the same repository (release v3.0.1, DOI 10.5281/zenodo.25238770)
+[optional, omit if unknown: and is in editorial review as xxxx/NNNNNN].
+All code, data, audit registries, and reproduction logs are public and pinned.
+I would welcome any comments, and I would be glad to correct anything I got
+wrong.
 
 Best,
 Nikolas Sapalidis
@@ -91,9 +96,11 @@ quietly price the same amplification for what are effectively two different
 attackers. I've published a machine-readable registry mapping which estimator
 rows assume independence, which cap rotations, and which ignore them.
 
-The preprints: Rotation-II [ePrint number, or GitHub release v2.0.0],
-Rotation-III [ePrint number, or GitHub release v3.0.1]. Everything is public
-and pinned. Happy to hear any thoughts or correct anything.
+The preprint is Rotation-II [ePrint number once public], artifact archived
+at DOI 10.5281/zenodo.25238476. The implementation audit is public now at
+the same repository (release v3.0.1, DOI 10.5281/zenodo.25238770)
+[optional, omit if unknown: and is in editorial review as xxxx/NNNNNN].
+Everything is pinned. Happy to hear any thoughts or correct anything.
 
 Best,
 Nikolas Sapalidis
