@@ -1,0 +1,13 @@
+rop log2 128.8011416897568
+red log2 128.74343630351535
+svp log2 124.12846859108087
+beta float 328.0
+eta float 21.0
+zeta float 3627.0
+hw float 7.0
+d float 58142.0
+prob log2 -0.0043357463689604765
+repetitions float 1.0
+Traceback (most recent call last):
+  File "<stdin>", line 15, in <module>
+AttributeError: 'int' object has no attribute 'log2'

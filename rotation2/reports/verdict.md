@@ -92,3 +92,16 @@ Primary output: `rotation2/data/ter1024_w9_end_to_end.json`
 Canonical JSON sha256: `2a0f58d954d96cbb0f8ab9090cc906d9270b106449b2f4fa0e03508ffc7205eb`
 
 Plot: `rotation2/plots/ter1024_cost_vs_rotations.svg`
+
+
+## Phase 2 update: large sparse-FHE row `c25_param_15`
+
+The phase-1 verdict is strengthened by a large Hou-Jiang FHE row (`n=2^15, q=2^767, h=192`), the regime where the published enhanced-hybrid gaps originate.
+
+- Transparent replica of the enhanced estimator validated against real Sage at the exact optimum (rop log2 `128.8011417` both sides).
+- Full optimization: egv `128.801` vs published `128.83`; gv `139.520` vs published `139.60`.
+- This row is a pure rotation-union stress test: no Babai dilution, success probability `0.9970` under independence, only `0.007` above the repetition-doubling threshold.
+- Paired Monte Carlo (60k secrets): random implementations `0.9969-0.9973`, statistically indistinguishable from independence; repetitions stay 1; frozen and fully reoptimized corrected costs are bit-identical `2^128.8011`, delta `0.0` bits.
+- Contiguous stress geometry: union `0.01835`, 249 repetitions, cost `2^136.7611`, **+7.96 bits end-to-end**.
+
+Combined verdict across both rows: **negative for random implementations, with a precisely characterized contiguous/periodic implementation boundary**. The boundary effect grows with ring degree and tail depth. See `rotation2/reports/fhe_row_report.md`.

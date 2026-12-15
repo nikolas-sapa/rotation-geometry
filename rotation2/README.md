@@ -45,6 +45,10 @@ Primary output canonical JSON sha256:
 
 The exact-small control reproduces the v1.0.1 toy periodic hit probability `0.4405594405594406`.
 
+## Phase 2: large FHE row
+
+`c25_param_15` (n=2^15) audited end-to-end with a validated fast estimator replica: random geometry absorbed exactly (delta 0.0 bits frozen and reoptimized), contiguous boundary +7.96 bits. See `rotation2/reports/fhe_row_report.md`.
+
 ## Known limitations
 
 - The transparent replica freezes lattice reduction, Babai decoding, beta, zeta, d, and search-space optimization at the exact reproduced baseline row.

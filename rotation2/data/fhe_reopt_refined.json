@@ -1,0 +1,32 @@
+{
+  "random-impl-0": {
+    "fail_ratio": 1.0163959844977588,
+    "reopt_cost": 128.8011416897568,
+    "beta": 328,
+    "zeta": 3627,
+    "hw": 7,
+    "reps": 1,
+    "prob": 0.99695,
+    "delta": 0.0
+  },
+  "random-dispersion-1": {
+    "fail_ratio": 0.9053144561373601,
+    "reopt_cost": 128.8011416897568,
+    "beta": 328,
+    "zeta": 3627,
+    "hw": 7,
+    "reps": 1,
+    "prob": 0.9972833333333333,
+    "delta": 0.0
+  },
+  "random-dispersion-2": {
+    "fail_ratio": 1.0386122901698385,
+    "reopt_cost": 128.8011416897568,
+    "beta": 328,
+    "zeta": 3627,
+    "hw": 7,
+    "reps": 1,
+    "prob": 0.9968833333333333,
+    "delta": 0.0
+  }
+}

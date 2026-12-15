@@ -30,3 +30,37 @@ Workspace `/Users/nikolassapalidis/scratch/rotation-ii-worktree`, branch `rotati
 - Distinguish support-hit probability from total attack cost.
 - If consecutive-prefix rotation subset lowers hit probability enough to change integer repetition count, correction may survive cost accounting for implementation-faithful truncation. If attacker can choose random rotation subsets, effect likely absorbed. Verdict may be boundary because estimator truncates rotations but does not specify subset geometry.
 - Full rotation count R=N is invariant to rotation-subset ordering; geometry differences there arise only from dropped-column layout.
+
+## PHASE 2 PLAN (user approved: "do the remaining things")
+
+Phase 1 committed at `200b8b4`. Verdict: negative for Ter_1024_26_w9, contiguous boundary +5.06 bits.
+
+Phase 2 objectives in priority order:
+1. Fast pure-Python replica of Hou `enhanced_lattice-estimator` cost model (GSA shape, MATZOV/Kyber NN_AGPS list_decoding-classical, LLL, prob_drop, prob_babai, babai_cost). Deviations documented: float64 vs Sage exact arithmetic, own deterministic grid search instead of local_minimum.
+2. Validate replica vs real Sage in Docker at fixed points, including FHE-row fixed points.
+3. Full optimization (beta, zeta, h' shells, d) in replica for FHE rows. First `c25_param_15` (n=2^15, q=2^767, SparseTernary(96) so hw=192, Xe D3.19; published egv=128.83 gv=139.6 in `FHE_paper_estimate_results.csv`). Then if feasible `ccs23_param_15` (n=2^15, q=2^680, SparseTernary(64) hw=128; egv 136.53 gv 148.65) and `ec25_q_13` (n=8192, q=2^55, SparseTernary(15,16) hw=31; egv 130.48 gv 137.51).
+4. Validate replica final fixed point in real Sage Docker; compare to published CSV.
+5. Geometry-corrected recompute for FHE row: paired MC (implementation random vs contiguous stress), effective bound cap, integer repetitions, frozen AND fully reoptimized costs. egv/gv are mitm=False so ssf(x)=x, decoding cost linear in search space. ehg/hg use mitm=True, babai=True.
+6. Ogilvie-lineage row if time permits (`mlwe-hybrids`, different estimator base commit 6019056, different cost accounting).
+7. Memory/parallelism qualitative section, rotation-subset selection audit, 20+ random dispersion sets, sign/duplicate note.
+8. Update verdict.md + README, commit phase 2 selectively.
+
+Key FHE estimator facts (`enhanced_lattice-estimator` fork):
+- `FHE_paper_estimate.py` egv call: `LWE.primal_hybrid(params, mitm=False, babai=False, red_cost_model=RC.MATZOV, deg_ring=params.n, structure_leverage=True)`. gv same without structure_leverage/deg_ring. Default red shape: check `estimator/conf.py` (likely gsa).
+- zeta scan: coarse `range(0, min(zeta_max,n)+1, n//100)` then fine +-25 step 10, all with optimize_d=False. cost_zeta optimizes beta via `local_minimum(40, baseline_beta+1, precision=2)`; d optimization only when optimize_d=True. CHECK whether FHE fork ever sets optimize_d=True in final pass; the vendored benchmark fork never does.
+- bound cap: `bound=deg_ring`; if `bkz_cost/svp_cost < bound` then `bound=int(ratio)+1`. Cost multiplied by `ssf(search_space)*bound`; probability `1-(1-p)^bound`; repetitions `prob_amplify(0.99, prob)`.
+- Docker image local: `sagemath/sagemath:latest` amd64 digest `sha256:310dfe23fc786f3a5a06a7b0387c60201ec79b32c0db941b7624505ee5edb565`. Run pattern needs `-i` for stdin scripts.
+- `.venv` has numpy 2.4.6 on python3.11.
+- Deletion policy: trash only. Commit selectively; never commit `rotation2/upstream` or `rotation2/papers`.
+
+
+## PHASE 2 PROGRESS SNAPSHOT
+- `rotation2/code/hj_replica.py` COMPLETE and VALIDATED: float64 replica of enhanced fork cost model. Validated vs real Sage Docker at 5 fixed points with EXACT agreement: A n1024 egv (rop 53.6361), B n1024 ehg (48.5187 incl mitm factor), C/D n8192 degenerate points, and crucially c25_param_15 optimum fixed point beta328 zeta3627: Sage rop log2 128.8011416897568 = replica 128.801142. eta21 zeta3627 hw7 d58142 prob_log2 -0.0043357 reps1 all exact.
+- scipy 1.17.1 installed in .venv (betainc C-speed; 1ms/eval). numpy 2.4.6.
+- `rotation2/code/fhe_row_baseline.py` full optimization c25_param_15: egv 128.801 (published CSV 128.83), gv 139.520 (published 139.6). 15s total. Output `rotation2/data/fhe_baseline_replica.json`. Deviations: finer zeta refinement can only lower cost slightly; float64.
+- c25_param_15 egv optimum: zeta 3627/32768 (11% dropped), h=192, hw shell 7, mean overlap per rotation 21.25, eta21 so NO prob_babai multiplication (eta<=20 fails): probability is PURE amplified shell hit union. p_shell exact 0.00017725713691620342, independence amplified 0.9969992010530156, reps=1.
+- CRITICAL REGIME FINDING: reps=1 requires union>=0.99; independence gives 0.9970, margin only 0.007. reps=2 if union<0.99 doubles cost (+1 bit). So c25_param_15 egv is exactly at the integer-repeat boundary: even a ~0.7% relative geometry correction flips a full bit. This is the ideal stress row.
+- gv optimum: beta350 zeta2319 hw10 d60752 prob 0.19411 reps22 rop 139.52.
+- bound for egv = 32768 FULL (cap not triggered because single-SVP cost tiny vs BKZ: ratio huge).
+- NEXT IMMEDIATE: paired MC union probability measurement n=32768 zeta3627 h192 hg7 over all 32768 rotations, designs: fixed random (implementation), contiguous stress, dispersion randoms. Precision needed +-0.001 on complement (failure ~0.003) so 100k trials planned. Write script `rotation2/code/fhe_geometry_mc.py`, output `rotation2/data/fhe_geometry_mc.json`. THEN: corrected frozen cost, reoptimized scan with union_prob_override correction ratio, verdict update, commit phase 2.
+- REPLICA SEARCH DEVIATION NOTE: optimize_beta in replica uses coarse step20 then +-20 step1 refine (not upstream local_minimum). zeta scan matches upstream coarse n//100 + fine +-25 step10, plus extra +-12 step1 refinement (can only lower cost).

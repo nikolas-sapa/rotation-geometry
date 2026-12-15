@@ -18,8 +18,8 @@
     },
     {
       "path": "rotation2/README.md",
-      "bytes": 2847,
-      "sha256": "80a658dfb360024b763df63027b8422e9ad7008dd727d7ee6f61f579ba869b76"
+      "bytes": 3108,
+      "sha256": "53fa886ce3d0ac0815f2ff22a670556452679b4752add0b9ec99ca22139f7f18"
     },
     {
       "path": "rotation2/reports/literature_audit.md",
@@ -33,8 +33,8 @@
     },
     {
       "path": "rotation2/reports/verdict.md",
-      "bytes": 6090,
-      "sha256": "798c0cf998bb821edac2c8834cf643b5b12ffe15ef43d4c1865932a31ba76b9c"
+      "bytes": 7311,
+      "sha256": "7e9d77e2fc948999a9446658ef8a296e88c0e6772093c1b59478d361b3a4c2f0"
     },
     {
       "path": "rotation2/logs/sage-fixed-cost.log",
@@ -50,6 +50,66 @@
       "path": "rotation2/logs/cost-model-run4.log",
       "bytes": 238,
       "sha256": "346a5e2bfc41d0efca7373f19e673f02c72dcfb40ad8f2cf73a6ceec7162761d"
+    },
+    {
+      "path": "rotation2/code/hj_replica.py",
+      "bytes": 15931,
+      "sha256": "11a42fb6d349c86cdb56bee241272034067361e98239f6ec77c7878de7dea638"
+    },
+    {
+      "path": "rotation2/code/fhe_row_baseline.py",
+      "bytes": 2507,
+      "sha256": "d81660e9c61ff0c4752e66378580da7a9b7fa1ff625fe71410b7721ec09bdc84"
+    },
+    {
+      "path": "rotation2/code/fhe_geometry_mc.py",
+      "bytes": 2945,
+      "sha256": "58047b29986a4d13df812ca138423b2735c5f55fb8d80809e6e9a53ea0f8675e"
+    },
+    {
+      "path": "rotation2/code/fhe_corrected_cost.py",
+      "bytes": 4475,
+      "sha256": "573d78f84d1b69f10a4af1e9cfe04d89ec45562ebbe050cec08a8f5513fe71f6"
+    },
+    {
+      "path": "rotation2/data/fhe_baseline_replica.json",
+      "bytes": 1283,
+      "sha256": "70d320fd87985bbe8251694bc06292d8f3fcef2d717772de3a572b6212c37019"
+    },
+    {
+      "path": "rotation2/data/fhe_geometry_mc.json",
+      "bytes": 913,
+      "sha256": "c65a83ddbf87b7474928db06e66884d84387ffb8d59c5b1ce9d4d7cd4f03c778"
+    },
+    {
+      "path": "rotation2/data/fhe_corrected_cost.json",
+      "bytes": 1945,
+      "sha256": "cbe78448d97b2401c47feed55b9972d30c7562a45ed47837ac88956cfbbb0fa2"
+    },
+    {
+      "path": "rotation2/data/fhe_reopt_refined.json",
+      "bytes": 642,
+      "sha256": "fc43a45bca21a5e94aa93a192e520125639b0105e51740c22c0bdcb6d530996a"
+    },
+    {
+      "path": "rotation2/reports/fhe_row_report.md",
+      "bytes": 5718,
+      "sha256": "8ef2d1acb2c82ef0771ee741ab652d8e8adb94129a8c7cc08f6af8d115afe004"
+    },
+    {
+      "path": "rotation2/logs/sage-fhe-fixedpoint.log",
+      "bytes": 344,
+      "sha256": "911de8935895cdeaf36801ce40ba8548a36cf2709985646e1a40ff7af0e231bb"
+    },
+    {
+      "path": "rotation2/logs/fhe-geometry-mc.log",
+      "bytes": 192,
+      "sha256": "b6e969ef5bf4a4a63314e963aa660c552a4a878792f695c0c767162bcea0725f"
+    },
+    {
+      "path": "rotation2/logs/sage-fixedpoints.log",
+      "bytes": 1432,
+      "sha256": "f5955eebe56da8a0650525800db8f4a63435aeec72164ff0cc197fe514093e8c"
     }
   ],
   "upstream_repositories": [
@@ -74,5 +134,6 @@
       "size_bytes_local": 4760000000,
       "redownloadable": true
     }
-  ]
+  ],
+  "phase2_added_utc": "2026-12-15T11:39:02Z"
 }
