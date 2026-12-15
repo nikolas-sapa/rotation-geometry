@@ -1,5 +1,8 @@
 # Rotations Are Not Independent
 
+> **Rotation-II now available (branch `rotation-ii/end-to-end-cost`):** the end-to-end cost audit. Two real parameter rows recomputed with full cost accounting: random implementations absorb the geometry correction exactly (0.0 bits), structured layouts lose 5-8 bits. Start at **[`rotation2/README.md`](rotation2/README.md)**, verdict in **[`rotation2/reports/verdict.md`](rotation2/reports/verdict.md)**, dissemination plan in **[`rotation2/reports/venue_strategy.md`](rotation2/reports/venue_strategy.md)**.
+
+
 **Coordinate geometry in hybrid attacks on Ring/Module-LWE**
 
 A reproducible research package showing that rotational amplification in sparse Ring/Module-LWE hybrid attacks is not mathematically independent, that guessing-set geometry controls the leading dependence term, and that random coordinate sets are nevertheless already close to optimal at attack-like scale.

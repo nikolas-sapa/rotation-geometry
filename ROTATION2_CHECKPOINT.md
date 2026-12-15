@@ -64,3 +64,12 @@ Key FHE estimator facts (`enhanced_lattice-estimator` fork):
 - bound for egv = 32768 FULL (cap not triggered because single-SVP cost tiny vs BKZ: ratio huge).
 - NEXT IMMEDIATE: paired MC union probability measurement n=32768 zeta3627 h192 hg7 over all 32768 rotations, designs: fixed random (implementation), contiguous stress, dispersion randoms. Precision needed +-0.001 on complement (failure ~0.003) so 100k trials planned. Write script `rotation2/code/fhe_geometry_mc.py`, output `rotation2/data/fhe_geometry_mc.json`. THEN: corrected frozen cost, reoptimized scan with union_prob_override correction ratio, verdict update, commit phase 2.
 - REPLICA SEARCH DEVIATION NOTE: optimize_beta in replica uses coarse step20 then +-20 step1 refine (not upstream local_minimum). zeta scan matches upstream coarse n//100 + fine +-25 step10, plus extra +-12 step1 refinement (can only lower cost).
+
+
+## PHASE 3 (user: importance + remaining research + repo + venues, no rush)
+Commits: 200b8b4 phase1, f190db0 phase2.
+Phase 3 tasks:
+1. Ogilvie-lineage row analysis. KEY INSIGHT: her sparse_estimates.txt prints full cost dicts, so anchored analysis possible WITHOUT porting her estimator: freeze lattice-side red/svp, correct union prob via MC, recompute integer reps. Target row logn=13 logq=55 h=31 sigma3.2 (n=8192): ring_no_mitm rop130.7 beta195 zeta~2^12.7 |S|2^63.3 d2790 prob2^-40.5 reps2^42.7; ring_estimator_mitm 117.5; ring_square_root 113.0. ANTI-SATURATED regime: prob tiny, reps huge, cost scales ~continuously with probability — the regime where geometry corrections can bite hardest, UNLIKE both previous rows. Must reverse-engineer exact zeta/hg from printed |S| and prob.
+2. Her model: S_rot size n|S_plain|, hit prob 1-(1-p)^n full n rotations NO cap, MITM variants square-root vs estimator. Files PrimalHybrid/lwe_rot_primal.py, sparse_estimates.py, sparse_estimates.txt, sparse_gap.txt.
+3. Then: venue/press strategy doc (academic: ePrint note user owns decision, workshops CHES/PKC rump, crypto mailing lists; press realistic assessment), repo polish.
+4. User asked about creating repo — outward-facing, confirm public vs private before pushing. DO NOT push without explicit confirmation of visibility. Mission says do not submit or revise ePrint — venue list only, no submission.
