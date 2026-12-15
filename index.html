@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rotations Are Not Independent</title>
-<meta name="description" content="Coordinate geometry in hybrid attacks on Ring and Module-LWE: exact counterexamples, autocorrelation diagnostics and reproducible attack-scale evidence.">
+<title>Rotation Geometry in Lattice Hybrid Attacks</title>
+<meta name="description" content="Reproducible audit of rotation independence, end-to-end attack cost, and real implementation geometry in Ring and Module-LWE hybrid attacks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap" rel="stylesheet">
@@ -22,45 +22,51 @@ table{width:100%;border-collapse:collapse;margin-top:24px;font-size:14px}th,td{p
 </style>
 </head>
 <body>
-<nav class="nav wrap"><div class="brand">rotation-geometry</div><div class="navlinks"><a href="https://github.com/nikolas-sapa/rotation-geometry#readme">README</a><a href="https://github.com/nikolas-sapa/rotation-geometry/blob/main/paper/RESEARCH_NOTE.md">Research note</a><a href="https://github.com/nikolas-sapa/rotation-geometry/blob/main/artifacts/SHA256SUMS.txt">Hashes</a></div></nav>
+<nav class="nav wrap"><div class="brand">rotation-geometry</div><div class="navlinks"><a href="https://github.com/nikolas-sapa/rotation-geometry#readme">README</a><a href="https://github.com/nikolas-sapa/rotation-geometry/releases/tag/v3.0.0">Release v3.0.0</a><a href="rotation3/reports/implementation_audit_report.md">Rotation-III report</a></div></nav>
 <header class="hero wrap">
-<div class="eyebrow">Reproducible cryptanalysis note</div>
-<h1>Rotations are not independent.</h1>
-<p class="lede">Exact evidence that coordinate geometry controls rotational amplification in sparse Ring and Module-LWE hybrid attacks. The result corrects estimator methodology without claiming a break of standardized cryptography.</p>
-<div class="actions"><a class="btn primary" href="paper/rotation-geometry-note.pdf">Read the PDF note</a><a class="btn" href="figures/rotation-explainer.html">Open interactive explainer</a><a class="btn" href="data/paired_weighted_evaluation.json">Inspect data</a></div>
+<div class="eyebrow">Reproducible cryptographic audit</div>
+<h1>Rotation independence fails mathematically, but not in the implementations we audited.</h1>
+<p class="lede">A three-phase audit of rotation-amplified hybrid attacks on Ring and Module-LWE: exact dependence, end-to-end cost truth, and the implementation reality check. No deployed cryptosystem is broken.</p>
+<div class="actions"><a class="btn primary" href="https://github.com/nikolas-sapa/rotation-geometry/releases/tag/v3.0.0">Read release v3.0.0</a><a class="btn" href="rotation2/reports/verdict.md">Rotation-II verdict</a><a class="btn" href="rotation3/reports/implementation_audit_report.md">Rotation-III audit</a></div>
 </header>
 <section class="section wrap">
-<h2>Three findings</h2><p class="sub">The mathematics is real, but the operational conclusion is restrained.</p>
+<h2>The three-phase verdict</h2><p class="sub">The mathematics is real, the cost correction is bounded, and the audited production implementations do not trigger the dangerous regime.</p>
 <div class="cards">
-<div class="card"><div class="label">Exact toy spread</div><div class="metric">2.19×</div><p>Best and worst coordinate sets differ by more than a factor of two in exact hit probability at fixed search cost.</p></div>
-<div class="card"><div class="label">Bad geometry loss</div><div class="metric">4+ bits</div><p>Contiguous attack-scale windows can lose several bits relative to the common independence estimate.</p></div>
-<div class="card"><div class="label">Optimized upside</div><div class="metric mono">≈0.02 bits</div><p>Weighted autocorrelation optimization improves hit probability only slightly because random geometry is already strong.</p></div>
+<div class="card"><div class="label">Rotation-I</div><div class="metric">Not independent</div><p>Exact enumeration proves rotational hit events share the same secret and coordinate geometry. Independence is false as mathematics.</p></div>
+<div class="card"><div class="label">Rotation-II</div><div class="metric">5–8 bits</div><p>Structured stress layouts lose 5.06 to 7.96 bits end-to-end. Random implementations remain exact or absorbed across three regimes.</p></div>
+<div class="card"><div class="label">Rotation-III</div><div class="metric mono">0 rows affected</div><p>No audited production rotation-exploiting attack uses structured dropped columns. No published cost row requires correction.</p></div>
 </div>
-<div class="figure"><img src="figures/hero-rotation.svg" alt="Contiguous versus spread circular guessing geometry"><div class="caption">Toy circular illustration. Clustered guesses overlap heavily after rotation; spread guesses decorrelate rotational trials.</div></div>
+<div class="figure"><img src="rotation2/figures/three-regimes.svg" alt="Three regimes and the Rotation-II verdict"><div class="caption">Rotation-II end-to-end cost audit across saturated, anti-saturated, and near-threshold regimes.</div></div>
 </section>
 <section class="section wrap">
-<h2>Exact counterexample</h2><p class="sub">For <span class="mono">n=16, h=6, ζ=4, hg=0</span>, all coordinate sets and secrets were enumerated.</p>
-<div class="figure"><img src="figures/exact-toy-results.svg" alt="Exact toy enumeration results"></div>
-<table><thead><tr><th>Geometry</th><th>Hit probability</th><th>Interpretation</th></tr></thead><tbody><tr><td>Worst periodic</td><td class="mono">0.440559</td><td>independence overestimates</td></tr><tr><td>Independence</td><td class="mono">0.859372</td><td>baseline approximation</td></tr><tr><td>Best spread</td><td class="mono">0.965035</td><td>independence underestimates</td></tr></tbody></table>
+<h2>End-to-end cost truth</h2><p class="sub">Published estimator rows were reproduced exactly, then recomputed with geometry-corrected probabilities, integer repetitions, and full attack-cost accounting.</p>
+<table><thead><tr><th>Row</th><th>Regime</th><th>Random implementation</th><th>Contiguous stress layout</th></tr></thead><tbody><tr><td class="mono">Ter_1024 benchmark</td><td>saturated</td><td class="mono">0.0 bits</td><td class="mono">+5.06 bits</td></tr><tr><td class="mono">Ogilvie SHIP, logn 13</td><td>anti-saturated</td><td class="mono">exact to 1 in 10^13</td><td class="mono">expansion collapses</td></tr><tr><td class="mono">c25_param_15 FHE</td><td>near-threshold</td><td class="mono">0.0 bits</td><td class="mono">+7.96 bits</td></tr></tbody></table>
+<div class="callout"><strong>Boundary result:</strong> independence is safe for the random implementations everyone uses, but only as an implementation fact. Structured coordinate geometry can silently enter the bad regime.</div>
 </section>
 <section class="section wrap grid2">
-<div><h2>What is corrected</h2><ul class="list"><li>Rotational hit events are not independent lottery tickets.</li><li>Coordinate-set geometry must be specified in reproducible attacks.</li><li>Pairwise dependence is controlled by overlap-weighted cyclic autocorrelation.</li><li>Autocorrelation is not sufficient to determine exact hit count.</li></ul></div>
-<div><h2>What is not claimed</h2><ul class="list"><li>No break of ML-KEM or ML-DSA.</li><li>No attack on deployed infrastructure.</li><li>No evidence current random implementations are catastrophically wrong.</li><li>No production parameter security revision yet.</li></ul></div>
+<div><h2>What Rotation-III audited</h2><ul class="list"><li>Hou–Jiang enhanced GPU attack and variants.</li><li>Ogilvie primal and dual rotation simulations.</li><li>GPUPrimalHybrid, plvie/LWE_attack, g6k_hybrid, PrimalMeetLWE, and classic estimator lineage.</li><li>rlwe-params, OpenFHE, HElib, Lattigo, SEAL, and lattice-estimator forks.</li></ul></div>
+<div><h2>What it found</h2><ul class="list"><li>Production rotation geometry is random, not structured.</li><li>Secret-conditioned selection exists only in oracle validation code.</li><li>Two structured layouts exist in nonrotating implementations and act as negative controls.</li><li>Estimator rotation handling differs materially across lineages.</li></ul></div>
 </section>
 <section class="section wrap">
-<h2>Attack-scale result</h2><p class="sub">The optimized gains are statistically detectable, but cryptographically tiny. This negative result is central.</p>
-<div class="figure"><img src="figures/attack-scale-comparison.svg" alt="Random versus optimized attack-scale results"></div>
-<div class="callout"><strong>Accurate headline:</strong> rotational independence is false exactly, sometimes badly wrong for poor geometry, but already a good approximation for random geometry used in practice.</div>
+<h2>Structured negative controls</h2><p class="sub">The audit did find real contiguous coordinate engineering, just not in a rotation-amplified production path.</p>
+<table><thead><tr><th>Artifact</th><th>Structured layout</th><th>Uses rotations?</th><th>Cost consequence</th></tr></thead><tbody><tr><td class="mono">g6k_hybrid</td><td>terminal contiguous guessed-coordinate suffix</td><td class="mono">no</td><td class="mono">none</td></tr><tr><td class="mono">coded dual attack harness</td><td>contiguous FFT/lattice prefix-suffix split</td><td class="mono">no</td><td class="mono">none</td></tr></tbody></table>
+<div class="callout"><strong>Implementation warning:</strong> if these layouts are ever composed with cyclic rotation amplification, Rotation-II's measured 5–8 bit loss becomes live.</div>
 </section>
 <section class="section wrap">
-<h2>Production-row audit</h2><p class="sub">Four published enhanced-hybrid rows were tested under the implementation's actual all-rotation behavior. Random dropped-column geometry matches independence within about ±0.05 bits; contiguous stress geometry loses 2.5–4.8 bits.</p>
-<table><thead><tr><th>Production row</th><th>Random</th><th>Independence</th><th>Correction</th></tr></thead><tbody><tr><td class="mono">n=256,k=2,ζ=409,h=11</td><td class="mono">0.00392</td><td class="mono">0.00393</td><td class="mono">+0.004 bits</td></tr><tr><td class="mono">n=256,k=2,ζ=288,h=17</td><td class="mono">0.03800</td><td class="mono">0.03930</td><td class="mono">+0.049 bits</td></tr><tr><td class="mono">n=1024,k=1,ζ=809,h=9</td><td class="mono">0.33928</td><td class="mono">0.33882</td><td class="mono">−0.002 bits</td></tr><tr><td class="mono">n=1024,k=1,ζ=789,h=9</td><td class="mono">0.52884</td><td class="mono">0.52558</td><td class="mono">−0.009 bits</td></tr></tbody></table>
-<div class="callout"><strong>Sharpened negative result:</strong> bad geometry can be catastrophic, but the located implementation's random geometry is already close to the independence approximation.</div>
+<h2>Machine-readable registries</h2><p class="sub">Rotation-III is not only a paper result. It is public infrastructure for future estimator and implementer audits.</p>
+<div class="cards">
+<div class="card"><div class="label">Implementations</div><p><a href="rotation3/data/implementation_audit_registry.json">implementation_audit_registry.json</a></p><p class="caption">Coordinate selection, rotation order, secret dependence, evidence lines, and classifications.</p></div>
+<div class="card"><div class="label">Estimators</div><p><a href="rotation3/data/estimator_archaeology_registry.json">estimator_archaeology_registry.json</a></p><p class="caption">Which cost rows assume independence, cap rotations, inherit a backend, or ignore rotations.</p></div>
+<div class="card"><div class="label">Verification</div><p><a href="rotation3/data/verification_manifest.json">verification_manifest.json</a></p><p class="caption">SHA-256 hashes for the audit outputs, with upstream commits pinned in audit_targets.json.</p></div>
+</div>
+</section>
+<section class="section wrap">
+<h2>What is not claimed</h2><ul class="list"><li>No break of ML-KEM, ML-DSA, FHE parameters, or deployed encryption.</li><li>No claim that any published parameter set is weaker than believed.</li><li>No claim that structured nonrotating implementations are insecure.</li><li>No public disclosure issue: no real affected parameter set was found.</li></ul>
 </section>
 <section class="section wrap">
 <h2>Reproduce</h2>
-<p class="sub">Install requirements, then run the verification harness.</p>
-<div class="card mono" style="margin-top:20px">python -m venv .venv<br>.venv/bin/pip install -r requirements.txt<br>.venv/bin/python code/verify_artifacts.py</div>
+<p class="sub">Start with the reports, then inspect the pinned data and hash manifests.</p>
+<div class="card mono" style="margin-top:20px">rotation2/reports/verdict.md<br>rotation2/hashes/rotation2-manifest.json<br>rotation3/reports/implementation_audit_report.md<br>rotation3/data/verification_manifest.json</div>
 </section>
 <footer class="footer wrap">Research artifact. Text, figures and data CC BY 4.0. Code MIT. No deployed cryptosystem was tested or broken.</footer>
 </body>
