@@ -1,0 +1,79 @@
+{
+  "row": "ogilvie-ship-logn13-logq55-h31-ring_no_mitm",
+  "params": {
+    "n": 8192,
+    "zeta": 6744,
+    "h": 31,
+    "hg": 4
+  },
+  "designs": {
+    "random-0": {
+      "label": "random-0",
+      "p_shell": 5.897936333537273e-17,
+      "S1_np": 4.831589444433734e-13,
+      "S2_geom": 1.1595748233580868e-25,
+      "S2_indep": 1.1670703459435085e-25,
+      "npairs": 33550336,
+      "ratio_S2_geom_over_indep": 0.9935774886137116,
+      "u_indep_exact": 4.831589444432566e-13,
+      "u_geom_2nd_lower": 4.831589444432575e-13,
+      "u_indep_2nd": 4.831589444432566e-13,
+      "union_ratio_2ndorder": 1.0000000000000018,
+      "cost_shift_bits_2ndorder": -2.40256987786119e-15,
+      "mean_overlap": 5551.7997802466125,
+      "max_overlap": 5596,
+      "seconds": 9.650917768478394
+    },
+    "random-1": {
+      "label": "random-1",
+      "p_shell": 5.897936333537273e-17,
+      "S1_np": 4.831589444433734e-13,
+      "S2_geom": 1.1221985222992014e-25,
+      "S2_indep": 1.1670703459435085e-25,
+      "npairs": 33550336,
+      "ratio_S2_geom_over_indep": 0.9615517403897099,
+      "u_indep_exact": 4.831589444432566e-13,
+      "u_geom_2nd_lower": 4.831589444432612e-13,
+      "u_indep_2nd": 4.831589444432566e-13,
+      "union_ratio_2ndorder": 1.0000000000000093,
+      "cost_shift_bits_2ndorder": -1.3614562641213464e-14,
+      "mean_overlap": 5551.7997802466125,
+      "max_overlap": 5601,
+      "seconds": 9.243966341018677
+    },
+    "random-2": {
+      "label": "random-2",
+      "p_shell": 5.897936333537273e-17,
+      "S1_np": 4.831589444433734e-13,
+      "S2_geom": 1.1498251040854708e-25,
+      "S2_indep": 1.1670703459435085e-25,
+      "npairs": 33550336,
+      "ratio_S2_geom_over_indep": 0.9852234769583696,
+      "u_indep_exact": 4.831589444432566e-13,
+      "u_geom_2nd_lower": 4.831589444432584e-13,
+      "u_indep_2nd": 4.831589444432566e-13,
+      "union_ratio_2ndorder": 1.0000000000000036,
+      "cost_shift_bits_2ndorder": -5.125482406103878e-15,
+      "mean_overlap": 5551.7997802466125,
+      "max_overlap": 5600,
+      "seconds": 10.222625970840454
+    },
+    "contiguous": {
+      "label": "contiguous",
+      "p_shell": 5.897936333537273e-17,
+      "S1_np": 4.831589444433734e-13,
+      "S2_geom": 2.6747492002954613e-11,
+      "S2_indep": 1.1670703459435085e-25,
+      "npairs": 33550336,
+      "ratio_S2_geom_over_indep": 229184916709804.84,
+      "u_indep_exact": 4.831589444432566e-13,
+      "u_geom_2nd_lower": -2.626433305851124e-11,
+      "u_indep_2nd": 4.831589444432566e-13,
+      "union_ratio_2ndorder": -54.359612629702205,
+      "cost_shift_bits_2ndorder": Infinity,
+      "mean_overlap": 5551.7997802466125,
+      "max_overlap": 6743,
+      "seconds": 103.37400388717651
+    }
+  }
+}

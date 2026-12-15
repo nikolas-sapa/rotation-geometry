@@ -49,6 +49,10 @@ The exact-small control reproduces the v1.0.1 toy periodic hit probability `0.44
 
 `c25_param_15` (n=2^15) audited end-to-end with a validated fast estimator replica: random geometry absorbed exactly (delta 0.0 bits frozen and reoptimized), contiguous boundary +7.96 bits. See `rotation2/reports/fhe_row_report.md`.
 
+## Phase 3: Ogilvie lineage and mechanism
+
+Ogilvie SHIP row reproduced exactly; exact second-order analysis shows independence is exact to 13 digits in the anti-saturated regime (first-order domination). Unified three-regime picture in `rotation2/reports/ogilvie_row_report.md`. Venue strategy in `rotation2/reports/venue_strategy.md`.
+
 ## Known limitations
 
 - The transparent replica freezes lattice reduction, Babai decoding, beta, zeta, d, and search-space optimization at the exact reproduced baseline row.

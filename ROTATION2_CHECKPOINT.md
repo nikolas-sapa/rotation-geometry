@@ -73,3 +73,12 @@ Phase 3 tasks:
 2. Her model: S_rot size n|S_plain|, hit prob 1-(1-p)^n full n rotations NO cap, MITM variants square-root vs estimator. Files PrimalHybrid/lwe_rot_primal.py, sparse_estimates.py, sparse_estimates.txt, sparse_gap.txt.
 3. Then: venue/press strategy doc (academic: ePrint note user owns decision, workshops CHES/PKC rump, crypto mailing lists; press realistic assessment), repo polish.
 4. User asked about creating repo — outward-facing, confirm public vs private before pushing. DO NOT push without explicit confirmation of visibility. Mission says do not submit or revise ePrint — venue list only, no submission.
+
+
+## PHASE 3 PROGRESS
+- User decisions: repo PUBLIC now (pushed branch rotation-ii/end-to-end-cost to github.com/nikolas-sapa/rotation-geometry, commits up to cd91524), full autonomy on venues. Venue strategy written `rotation2/reports/venue_strategy.md` (ePrint package prep, author engagement first, lattice-estimator community issue, rump talks, press realistic assessment).
+- Ogilvie submodule initialized: lattice_estimator pinned exactly at 6019056011d10d7e9c30a0d5da2d2f729fbc2eec confirming lineage.
+- Ogilvie row logn13 logq55 h31 sigma3.2 reproduced EXACTLY in Docker (fast, ~30-60s per mode): ring_no_mitm rop130.6583941050832 beta195 eta2 zeta6744 d2790 prob_log2 -40.458341687844204 reps6956969625788 |S|1.1290452354897027e19; ring_estimator_mitm 117.479790415457 zeta6941; ring_square_root_mitm 113.04088693804012 zeta7027. hg reverse-engineered = 4 exactly (|S|/n/binom match).
+- Anti-saturated regime: prob tiny so cost scales ~continuously with union probability, no integer-repeat absorption. Direct MC impossible (events ~2^-40). Using EXACT pair-law second-order analysis instead: `rotation2/code/ogilvie_exact_pairs.py` running in background shell e93fed, output `rotation2/data/ogilvie_exact_pairs.json`. Computes S1=np, exact S2 over all rotation pairs via autocorrelation overlaps + exact pair_hit_prob, compares vs independence expansion, union ratio and cost shift in bits.
+- Key science question being answered: does positive correlation of overlapping rotations inflate S2 enough to reduce union materially in the small-p regime.
+- NEXT: read ogilvie_exact_pairs results, write phase 3 report (ogilvie_row_report.md), update verdict.md/README/manifest, commit+push, final summary. Also mention third-order caveat: 2nd-order lower bound, higher orders estimated small in small-p regime but state honestly.

@@ -105,3 +105,12 @@ The phase-1 verdict is strengthened by a large Hou-Jiang FHE row (`n=2^15, q=2^7
 - Contiguous stress geometry: union `0.01835`, 249 repetitions, cost `2^136.7611`, **+7.96 bits end-to-end**.
 
 Combined verdict across both rows: **negative for random implementations, with a precisely characterized contiguous/periodic implementation boundary**. The boundary effect grows with ring degree and tail depth. See `rotation2/reports/fhe_row_report.md`.
+
+
+## Phase 3 update: Ogilvie-lineage row and regime unification
+
+Ogilvie SHIP row (n=8192, h=31) reproduced exactly with her own estimator at the exact pinned submodule commit (ring_no_mitm 2^130.6583941, ring_estimator_mitm 2^117.4797904, ring_square_root_mitm 2^113.0408869 — all matching her published prints). This is the anti-saturated regime: tiny probabilities, continuous cost scaling, no integer-repeat absorption. Exact second-order union analysis shows the independence model is exact to one part in 10^13 for random geometry, because the union is dominated by the geometry-independent first-order term np. Contiguous geometry inflates pair terms by 10^14 and collapses the expansion itself.
+
+**Final verdict across three rows, three regimes, two estimator lineages: negative for random implementations everywhere, with a precisely characterized structured-layout boundary (5-8 bits, growing with ring degree).** The independence assumption is mathematically false everywhere and operationally exact-or-absorbed in every regime where random implementations live: saturated (threshold absorption), near-threshold (measured margin), anti-saturated (first-order domination). See `rotation2/reports/ogilvie_row_report.md` for the unified regime table.
+
+Publication recommendation upgraded: the negative audit now covers both estimator lineages and explains the absorption mechanism, making it a complete methodological paper rather than a note. The strongest remaining optional addition is scanning real hybrid-attack implementations for structured dropped-column usage, which would decide whether the boundary is merely theoretical or actively exploitable in the wild.

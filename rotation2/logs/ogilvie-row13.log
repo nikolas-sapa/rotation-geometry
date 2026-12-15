@@ -1,0 +1,39 @@
+ROW ring_no_mitm seconds 30.610726594924927
+rop log2 130.6583941050832
+red log2 130.17520403702986
+svp float 6.114203033244153e+38
+beta float 195.0
+eta float 2.0
+zeta float 6744.0
+d float 2790.0
+prob log2 -40.458341687844204
+repetitions float 6956969625788.0
+|S| float 1.1290452354897027e+19
+hw err 'hw'
+ENDROW
+ROW ring_estimator_mitm seconds 63.86021304130554
+rop log2 117.479790415457
+red log2 115.73026348030047
+svp log2 116.97056737340112
+beta float 194.0
+eta float 2.0
+zeta float 6941.0
+d float 2589.0
+prob log2 -26.404620282328846
+repetitions float 409098994.0
+|S| float 4.302529037151476e+35
+hw err 'hw'
+ENDROW
+ROW ring_square_root_mitm seconds 23.48780870437622
+rop log2 113.04088693804012
+red log2 111.42838827536566
+svp log2 112.46949790416024
+beta float 171.0
+eta float 2.0
+zeta float 7027.0
+d float 2405.0
+prob log2 -28.53628270228435
+repetitions float 1792762428.0
+|S| float 4.80705538907757e+35
+hw err 'hw'
+ENDROW
