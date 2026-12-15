@@ -1,0 +1,11 @@
+Submodule 'estimator' (https://bitbucket.org/malb/lwe-estimator) registered for path 'estimator'
+Submodule 'hybrid_dual' (https://bitbucket.org/bencrts/lwe-estimator) registered for path 'hybrid_dual'
+Cloning into '/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/hybrid_attacks/estimator'...
+Cloning into '/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/hybrid_attacks/hybrid_dual'...
+fatal: could not read Username for 'https://bitbucket.org': terminal prompts disabled
+fatal: clone of 'https://bitbucket.org/bencrts/lwe-estimator' into submodule path '/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/hybrid_attacks/hybrid_dual' failed
+Failed to clone 'hybrid_dual'. Retry scheduled
+Cloning into '/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/hybrid_attacks/hybrid_dual'...
+fatal: could not read Username for 'https://bitbucket.org': terminal prompts disabled
+fatal: clone of 'https://bitbucket.org/bencrts/lwe-estimator' into submodule path '/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/hybrid_attacks/hybrid_dual' failed
+Failed to clone 'hybrid_dual' a second time, aborting

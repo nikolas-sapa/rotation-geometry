@@ -1,0 +1,227 @@
+{
+  "generated_utc": "2026-12-15T12:26:20Z",
+  "notes": [
+    "This registry classifies the rotation model exposed by each cost artifact. It does not claim implementation insecurity.",
+    "OpenFHE, HElib, Lattigo, and SEAL entries are parameter/security artifacts, not attack implementations. Homomorphic evaluation rotations are unrelated and excluded."
+  ],
+  "rows": [
+    {
+      "artifact": "malb/lattice-estimator",
+      "cap": false,
+      "commit": "67e4e7d7f658b572128c22698a0fb6226e1e8358",
+      "cost_rotation_multiplier": "not_applicable_helper",
+      "evidence": [
+        {
+          "file": "estimator/prob.py",
+          "lines": "130-151",
+          "note": "rotations option returns 1-(1-prob_drop)^N"
+        }
+      ],
+      "registry_class": "assumes_independence",
+      "rotation_count": "N",
+      "rotation_probability_model": "independence_1_minus_1_minus_p_to_N",
+      "scope": "prob.drop rotations=True / NTRU helper"
+    },
+    {
+      "artifact": "identitymapping/enhanced_lattice-estimator",
+      "cap": true,
+      "commit": "f8968ad9cba1d6fe0aeaa825d7ad6e39ea3551a3",
+      "cost_rotation_multiplier": "ssf(search_space)*bound",
+      "evidence": [
+        {
+          "file": "estimator/lwe_primal.py",
+          "lines": "559-564",
+          "note": "bound initialized deg_ring then cost-balancing cap"
+        },
+        {
+          "file": "estimator/lwe_primal.py",
+          "lines": "585-586",
+          "note": "comment: amplify over bound rotations as 1-(1-p_S)^N"
+        }
+      ],
+      "registry_class": "assumes_independence_and_silently_caps",
+      "rotation_count": "min(deg_ring, floor(bkz_cost/svp_cost)+1)",
+      "rotation_probability_model": "independence_1_minus_1_minus_p_to_bound",
+      "scope": "PrimalHybrid structure_leverage=True"
+    },
+    {
+      "artifact": "TabOg/mlwe-hybrids RotPrimalHybrid",
+      "cap": false,
+      "commit": "a92f335665eef69927d2d8f49832bd595a6dac32",
+      "cost_rotation_multiplier": "search space multiplied by poly_degree; MITM variant determines square-root charging",
+      "evidence": [
+        {
+          "file": "PrimalHybrid/lwe_rot_primal.py",
+          "lines": "31-44",
+          "note": "rot_search_space=search_space*poly_degree; rot_hit_probability independence"
+        },
+        {
+          "file": "PrimalHybrid/lwe_rot_primal.py",
+          "lines": "308-310",
+          "note": "poly_degree defaults to params.n"
+        }
+      ],
+      "registry_class": "assumes_independence_no_cap",
+      "rotation_count": "poly_degree (default n)",
+      "rotation_probability_model": "independence_1_minus_1_minus_p_to_poly_degree",
+      "scope": "all ring_no_mitm, ring_estimator_mitm, ring_square_root_mitm rows"
+    },
+    {
+      "artifact": "ludopulles/lattice-estimator primal-meet-hybrid-mlwe",
+      "cap": false,
+      "commit": "f966e5f70356a19660e6d40383f123b6e3f64fa7",
+      "cost_rotation_multiplier": "meet cost multiplied by ringdeg",
+      "evidence": [
+        {
+          "file": "estimator/lwe_primal_meet.py",
+          "lines": "190-195",
+          "note": "comment assumes rotations independent; prob exponent and meet_reps ringdeg"
+        }
+      ],
+      "registry_class": "assumes_independence_no_cap",
+      "rotation_count": "ringdeg",
+      "rotation_probability_model": "independence_1_minus_1_minus_p_to_ringdeg",
+      "scope": "rotated primal Meet-LWE hybrid"
+    },
+    {
+      "artifact": "jdumezy/rlwe-params tables",
+      "cap": "backend-dependent",
+      "commit": "11ebc9c387339423b288830fb341471542bb4498",
+      "cost_rotation_multiplier": "backend-dependent",
+      "evidence": [
+        {
+          "file": "rlwe_params/adapters/tabog.py",
+          "lines": "1-140",
+          "note": "TabOg backend"
+        },
+        {
+          "file": "rlwe_params/adapters/pulles.py",
+          "lines": "1-130",
+          "note": "Pulles backend"
+        }
+      ],
+      "registry_class": "inherited_mixed_registry",
+      "rotation_count": "backend-dependent",
+      "rotation_probability_model": "inherits selected backend model",
+      "scope": "precomputed RLWE/FHE sparse-secret security tables"
+    },
+    {
+      "artifact": "lducas/LatRedHybrid",
+      "cap": false,
+      "commit": "f6bf829880b72814c0a5e0e085d06f5c2eaa31a5",
+      "cost_rotation_multiplier": "embedded in estimator-specific loop size",
+      "evidence": [
+        {
+          "file": "classical_hybrid/under/NTRUprime_under.sage",
+          "lines": "32-35",
+          "note": "comment assumes n-t good rotations; p_succ=max(1-(1-p_S)^(n-t),p_S)"
+        },
+        {
+          "file": "classical_hybrid/over/NTRUprime_over.sage",
+          "lines": "31-35",
+          "note": "comment references n-t good rotations"
+        }
+      ],
+      "registry_class": "assumes_independence_legacy",
+      "rotation_count": "n-t in audited lines",
+      "rotation_probability_model": "independence/assumed good rotations",
+      "scope": "NTRUprime classical hybrid estimators"
+    },
+    {
+      "artifact": "openfheorg/openfhe-lattice-estimator",
+      "cap": "not_applicable",
+      "commit": "4f11581ba0f3118f2d4e39ffd8566a2fb42a6188",
+      "cost_rotation_multiplier": "none",
+      "evidence": [
+        {
+          "file": "scripts/paramsestimator/binfhe_params_helper.py",
+          "lines": "44-52",
+          "note": "deny_list removes hybrid attacks"
+        }
+      ],
+      "registry_class": "ignores_rotations_and_hybrids",
+      "rotation_count": "0",
+      "rotation_probability_model": "ignores rotations because all hybrid attacks denied",
+      "scope": "binfhe parameter-generation security calls"
+    },
+    {
+      "artifact": "homenc/HElib Context securityLevel",
+      "cap": "not_applicable",
+      "commit": "3e337a66a91a92d49de6a9505340826b0eb71081",
+      "cost_rotation_multiplier": "none",
+      "evidence": [
+        {
+          "file": "src/Context.cpp",
+          "lines": "34-58",
+          "note": "affine interpolation by Hamming weight"
+        }
+      ],
+      "registry_class": "no_explicit_rotation_model_legacy_affine",
+      "rotation_count": "not_applicable",
+      "rotation_probability_model": "no explicit rotation model",
+      "scope": "library-reported security level"
+    },
+    {
+      "artifact": "openfheorg/openfhe-development parameter tables",
+      "cap": "not_applicable",
+      "commit": "b59e1f291965f14fbee5172cd83a20f5b856204f",
+      "cost_rotation_multiplier": "none",
+      "evidence": [
+        {
+          "file": "src/binfhe/include/binfhe-base-params.h",
+          "lines": "73-78",
+          "note": "parameter validation only"
+        }
+      ],
+      "registry_class": "no_local_rotation_model",
+      "rotation_count": "not_applicable",
+      "rotation_probability_model": "inherits generation-time estimator choices; no local rotation enumeration",
+      "scope": "shipped parameter constants"
+    },
+    {
+      "artifact": "tuneinsight/lattigo",
+      "cap": "not_applicable",
+      "commit": "f78fcfa62615a71b4b3e9246435da2295777ada2",
+      "cost_rotation_multiplier": "none",
+      "evidence": [],
+      "registry_class": "no_local_rotation_model",
+      "rotation_count": "not_applicable",
+      "rotation_probability_model": "no local rotation model; refers users to external lattice-estimator",
+      "scope": "security guidance/parameters"
+    },
+    {
+      "artifact": "microsoft/SEAL",
+      "cap": "not_applicable",
+      "commit": "61cc4c779e4fac2ef13f8d3daab716298d345e2e",
+      "cost_rotation_multiplier": "none",
+      "evidence": [],
+      "registry_class": "no_local_rotation_model",
+      "rotation_count": "not_applicable",
+      "rotation_probability_model": "no local rotation model",
+      "scope": "security guidance/parameters"
+    },
+    {
+      "artifact": "bencrts/hybrid_attacks",
+      "cap": "not_applicable",
+      "commit": "451165dfd0ce99595fb5434a5651583b453099af",
+      "cost_rotation_multiplier": "none",
+      "evidence": [],
+      "registry_class": "ignores_rotations",
+      "rotation_count": "1",
+      "rotation_probability_model": "no cyclic rotation amplification found",
+      "scope": "hybrid decoding/dual estimators"
+    },
+    {
+      "artifact": "yonghaason/SparseLWE-estimator",
+      "cap": "not_applicable",
+      "commit": "25aa7f508863d1a8ca7514836be227a898ccf004",
+      "cost_rotation_multiplier": "none",
+      "evidence": [],
+      "registry_class": "ignores_rotations",
+      "rotation_count": "1",
+      "rotation_probability_model": "no cyclic rotation amplification found",
+      "scope": "sparse LWE hybrid estimators"
+    }
+  ],
+  "schema": "rotation3.estimator-archaeology.v1"
+}
