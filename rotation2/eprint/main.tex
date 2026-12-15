@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\newtheorem{observation}{Observation}
+\newtheorem{finding}{Finding}
+
+\title{Rotation Geometry in Cost Models for Hybrid Attacks on Ring/Module-LWE:\\An End-to-End Audit}
+\author{Nikolas Sapalidis}
+\date{December 2025}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Hybrid attacks on sparse Ring/Module-LWE amplify a single decoding attempt with up to $n$ cyclic rotations of the secret, and cost estimators price this amplification with the independent-union formula $1-(1-p)^n$. Prior work showed that rotation hit events are not independent, but left open whether the error matters operationally. We answer that question end-to-end. We reproduce published estimator rows exactly in the authors' own pinned implementations, then recompute three parameter rows spanning three distinct probabilistic regimes, drawn from two independent estimator lineages (the Hou--Jiang enhanced hybrid attack and Ogilvie's \texttt{mlwe-hybrids}), with geometry-corrected hit probabilities, integer repetition counts, and full cost accounting including lattice reduction, meet-in-the-middle enumeration, and reoptimization. In every regime, random implementations match or slightly beat the independence model: corrected end-to-end cost is bit-identical to the published baseline. We explain why: in the anti-saturated regime the union is dominated by the geometry-independent first-order term $np$ to within one part in $10^{13}$, and in the saturated regime integer repetition thresholds absorb the deviation. However, the correction is not cosmetic in general: structured (contiguous/periodic) dropped-column layouts inflate pair correlations by up to $10^{14}\times$, collapse the union expansion, and lose 5--8 bits of attack cost end-to-end, growing with ring degree. Rotation-independence in hybrid cost models is therefore a silent implementation assumption rather than a theorem. It is safe for the random implementations in use, and fragile for any implementation, present or future, that enumerates coordinates in structured order. We also report that the Hou--Jiang estimator internally caps rotation amplification by cost balancing, an unaudited modeling decision affecting which rotations are counted. No deployed parameter set is shown to be weaker than believed.
+\end{abstract}
+
+\section{Introduction}
+
+Concrete security estimates for lattice cryptography are produced by cost models, and those models embed statistical assumptions. One widespread assumption appears in hybrid attacks \cite{howgrave2007hybrid,murphyplayer19} on sparse Ring/Module-LWE secrets, a setting relevant to FHE parameter selection: after guessing a fraction of the secret coordinates, the attacker's remaining decoding instance can be amplified using the ring structure. Rotating the secret by the $n$ multiplicative shifts of the ring yields up to $n$ statistically dependent chances that the guessed coordinates capture few enough nonzero coefficients for the decoding stage to succeed. Estimators in recent work on hybrid attacks with rotation amplification, including Hou and Jiang's enhanced hybrid attack \cite{houjiang26} and Ogilvie's analysis \cite{ogilvie26} merged into the CRYPTO 2026 paper \emph{Careful with the Ring!}, model the amplified hit probability as
+\begin{equation}\label{eq:indep}
+P(\text{at least one of } n \text{ rotations hits}) \;=\; 1-(1-p)^n,
+\end{equation}
+which treats the rotation hit events as independent.
+
+They are not independent: every rotation acts on the same secret and the same guessed coordinate set. Exact small-parameter counterexamples in prior work \cite{rotationv1} show that the joint hit probability of overlapping rotations deviates from $p^2$, that the deviation is controlled by the cyclic autocorrelation of the guessed coordinate set, and that clustered or periodic coordinate layouts can lose multiple bits of amplification relative to Eq.~\eqref{eq:indep}. What that work did \emph{not} establish is whether the deviation survives the rest of the attack pipeline: hit probability is not attack cost. Between the two sit Babai or MITM decoding probabilities, enumeration search spaces, lattice reduction dominating the runtime, and integer repetition counts with sharp thresholds.
+
+This paper closes that gap with an end-to-end audit. Our question is adversarial toward the prior result: not ``is the dependence real'' (it is) but ``does it move any real number anyone uses.''
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item \textbf{Exact baseline reproduction.} We reproduce published rows of both estimator lineages in the authors' own pinned Sage implementations, including Ogilvie's SHIP row at the exact submodule commit her paper cites (\texttt{6019056}).
+\item \textbf{A transparent end-to-end cost model} incorporating decoding cost, meet-in-the-middle enumeration, sign assignments, BKZ/SVP lattice-reduction cost, integer repetitions, and geometry-dependent union-of-rotations probability, validated against exact Sage fixed points.
+\item \textbf{A three-row, three-regime, two-lineage verdict.} For random dropped-column implementations, corrected end-to-end cost is bit-identical to the independence baseline in all three rows, including full reoptimization of attack parameters.
+\item \textbf{A mechanistic explanation.} Absorption is not accidental. In the anti-saturated regime the union is dominated by the first-order term $np$, which is geometry-independent, making independence exact rather than approximate; in saturated regimes integer repetition thresholds quantize away small deviations.
+\item \textbf{A precisely measured boundary.} Structured layouts lose $5.06$ bits (small benchmark row, $n=1024$) to $7.96$ bits (large FHE row, $n=32768$) end-to-end; in the anti-saturated row they inflate pair-correlation terms by $10^{14}\times$ and collapse the union expansion itself.
+\item \textbf{A modeling discovery.} The Hou--Jiang estimator caps rotation amplification implicitly by a cost-balancing rule, so the number of rotations actually charged depends on a BKZ-vs-SVP cost ratio, an assumption no published row documents.
+\end{enumerate}
+
+\paragraph{Scope.} This is not a break of ML-KEM, ML-DSA, or any FHE parameter set. No published cost estimate is shown to overstate security for the implementations in use. The boundary result is a warning about implementations, not a vulnerability in deployed cryptography.
+
+\section{Background}
+
+\paragraph{Rotation amplification.} In a ring of degree $n$, multiplying the secret polynomial by the shift $x^j$ rotates its coefficient vector. A hybrid attack that guesses $\zeta$ coordinates drops the secret nonzeros falling outside the guessed set; the surviving decoding problem is easier. The attack can be repeated across rotations: a single guessed coordinate set yields $n$ rotated instances, and the attack succeeds if \emph{any} rotation leaves at most $h'$ nonzeros inside the dropped coordinates. Writing $p$ for the single-rotation hit probability, estimators use Eq.~\eqref{eq:indep} for the amplified probability.
+
+\paragraph{Why independence fails.} The hit events of rotations $j$ and $j'$ both depend on the same secret and on overlapping coordinate sets: rotation $j$ of guessed set $J$ overlaps rotation $j'$ of $J$ in $|J \cap (J + (j'-j))|$ coordinates. Exact enumeration on small parameters \cite{rotationv1} shows the pair hit probability deviates from $p^2$ with sign and magnitude controlled by this overlap, hence by the cyclic autocorrelation profile of $J$. Contiguous $J$ maximizes overlap for small shifts; random $J$ concentrates overlaps near $\zeta^2/n$.
+
+\paragraph{The gap.} Whether $1-(1-p)^n$ misprices the attack depends on the full pipeline: the amplified hit probability multiplies a decoding success probability, the reciprocal of the product sets the expected repetition count, repetitions are integers with sharp cost thresholds, and each repetition's cost is dominated by lattice reduction. A hit-probability error can be amplified, absorbed, or inverted by this pipeline. Nothing short of end-to-end recomputation decides which.
+
+\section{Method}
+
+\paragraph{Baseline first.} No correction is credible until the uncorrected baseline reproduces. We pinned the upstream implementations (\texttt{enhanced\_hybrid\_attack} at \texttt{d60cac0}, enhanced lattice-estimator at \texttt{f8968ad}, \texttt{mlwe-hybrids} at \texttt{a92f335} with lattice-estimator submodule exactly at the \texttt{6019056} commit Ogilvie cites) and reproduced published rows in the authors' own Sage code under Docker. Because full optimization runs take hours under emulation, we built a transparent pure-Python replica of the enhanced estimator and validated it against real Sage at five fixed points, all fields matching exactly (e.g., row optimum $\operatorname{rop} = 2^{128.8011417}$ in both).
+
+\paragraph{Cost model.} Total cost separates: single-iteration cost (BKZ reduction plus enumeration/decoding over the search space $\binom{\zeta}{h'} 2^{h'}$, with meet-in-the-middle square root where applicable), success probability per iteration (rotation-amplified hit probability times decoding probability), and integer repetitions to reach 99\% success. We correct only the rotation-amplified hit probability, replacing Eq.~\eqref{eq:indep} with geometry-dependent union estimates, and recompute everything downstream, including reoptimization over $(\beta, \zeta, h')$.
+
+\paragraph{Geometry estimates.} Where hit events are observable we use paired Monte Carlo (same secrets across all coordinate designs) with Wilson confidence intervals: 100{,}000 trials on the benchmark row, 60{,}000 on the large FHE row. Where events are too rare for simulation (order $2^{-40}$), we compute the union expansion's first two orders exactly: $S_1 = np$ plus all pairwise rotation intersections, obtained from the exact positive-threshold pair law and the autocorrelation profile of $J$. Designs compared: implementation-faithful random columns, independent random seeds, and a contiguous stress layout.
+
+\section{Results}
+
+\subsection{Three rows, three regimes}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Row & Regime & $n$ & Baseline cost & Random geometry & Contiguous \\
+\midrule
+Ter\_1024 benchmark & saturated & 1024 & $2^{50.70}$ & $+0.0$ bits & $+5.06$ bits \\
+Ogilvie SHIP ($\log n{=}13$) & anti-saturated & 8192 & $2^{130.66}$ & exact ($10^{-13}$) & expansion collapse \\
+c25\_param\_15 FHE & near-threshold & 32768 & $2^{128.80}$ & $+0.0$ bits & $+7.96$ bits \\
+\bottomrule
+\end{tabular}
+\caption{End-to-end attack-cost shift relative to the independence model, after full cost accounting. Positive means the attack becomes more expensive.}
+\end{table}
+
+\paragraph{Saturated: the benchmark row.} $n{=}1024$, sparse weight 9. Exact reproduction of the upstream fixed point ($\operatorname{rop} = 2^{50.6955}$, probability $0.27198$, 15 repetitions). Paired Monte Carlo: random columns give union $0.3217$ at the effective rotation count versus independence $0.3201$; both require 15 repetitions, cost identical. At full 1024 rotations both require 14 repetitions, cost identical. Contiguous stress: union collapses to $0.0116$, repetitions rise to 467, cost rises $+5.06$ bits.
+
+\paragraph{Near-threshold: the large FHE row.} $n{=}32768$, $q{\approx}2^{767}$, weight 192, the ideal stress test: success probability is a nearly pure rotation union sitting at $0.9970$, only $0.007$ above the threshold where repetitions jump from 1 to 2 and cost doubles. If geometry ever mattered for random implementations, it would matter here. Monte Carlo unions for three random designs scatter in both directions around independence ($0.9969$--$0.9973$ vs.\ $0.9970$); cost is bit-identical, frozen and under reoptimization. Contiguous collapses to $0.0184$: 249 repetitions, $+7.96$ bits.
+
+\paragraph{Anti-saturated: the Ogilvie row.} $n{=}8192$, weight 31, success probability $2^{-40.5}$, repetitions scaling continuously as $1/\mathrm{prob}$: no integer threshold can absorb anything. Exact second-order analysis: for random layouts the union equals the independence value to within one part in $10^{13}$.
+
+\subsection{Why absorption happens}
+
+\begin{finding}[first-order domination]
+In the anti-saturated regime, $\mathrm{union} = np - S_2 + \cdots$ with $np \approx 5\times 10^{-13}$. The pair term $S_2$ is smaller than $S_1$ by factors of order $np$, so even though random pair intersections deviate from the independence value $p^2$ by 1--4\% (downward, interestingly), the union is exactly $np$ at any operationally relevant precision. And $S_1 = np$ is geometry-independent: it does not involve overlaps at all. Independence is not approximately right here; it is exact, because the regime throws away every term that carries geometry.
+\end{finding}
+
+\begin{finding}[threshold quantization]
+In saturated and near-saturated regimes, cost depends on the hit probability only through the integer repetition count $\lceil \log(1-0.99)/\log(1-\mathrm{prob})\rceil$. Small union deviations do not cross integer boundaries. Even the near-threshold FHE row, $0.007$ from a cost doubling, is not crossed by random-geometry deviations of order $10^{-3}$ in either direction.
+\end{finding}
+
+\begin{finding}[the boundary mechanism]
+For contiguous layouts, pair intersections inflate massively: in the Ogilvie row, $S_2$ exceeds the independence value by a factor of $2.3\times 10^{14}$, the second-order Bonferroni bound goes negative (vacuous), and the union leaves the first-order regime entirely. Overlapping rotations of a contiguous window succeed or fail nearly together, so $n$ rotations provide far fewer than $n$ effective independent opportunities. The measured end-to-end loss grows with ring degree: $+5.06$ bits at $n{=}1024$, $+7.96$ bits at $n{=}32768$.
+\end{finding}
+
+\subsection{The estimator rotation cap}
+
+The Hou--Jiang enhanced estimator does not charge all $n$ rotations. With structure leverage enabled, it bounds rotation amplification by $\lfloor C_{\mathrm{BKZ}}/C_{\mathrm{SVP}}\rfloor + 1$: rotations are added only while repeated guessing remains cheaper than reduction. In the benchmark row this cap binds at roughly 954 of 1024 rotations. Which rotations are counted is unspecified and unaudited; the cap also means rotation geometry interacts with cost balancing, not just probability. Ogilvie's estimator applies the full degree with no cap. Neither paper documents this difference.
+
+\section{Discussion}
+
+\paragraph{Verdict.} Rotation-independence in hybrid cost models is mathematically false everywhere and operationally exact-or-absorbed in every regime where random implementations live. The correct interpretation of Eq.~\eqref{eq:indep} is therefore as an implementation assumption: it holds because implementations randomize dropped coordinates, not because the algebra provides it. Implementations that enumerate coordinates in structured order, whether for engineering convenience, memory coalescing, or hardware layout, can silently sit in the bad regime, and the penalty grows with ring degree.
+
+\paragraph{Recommendations.} (1) Cost-model documentation should state the independence assumption explicitly as a property of randomized implementations. (2) Implementations should verify and document their coordinate-selection randomness. (3) The estimator rotation-cap behavior should be documented, including which rotations are counted. (4) Future work should audit real attack implementations for structured coordinate ordering; the present audit bounds the risk but does not measure what deployed code actually does.
+
+\paragraph{Limitations.} Memory and parallelism costs are modeled qualitatively, not measured. Third-order union terms are bounded by the domination argument in the small-$p$ regime but not individually computed. The contiguous boundary magnitude in the anti-saturated row is inferred from mechanism and the two measured rows, since rare-event simulation is infeasible. The audit covers Ring-LWE rows; Module-LWE amplification involves module rotations with different structure and is future work.
+
+\section{Reproducibility}
+
+All code, data, logs, and hashes are public at \url{https://github.com/nikolas-sapa/rotation-geometry} (release v2.0.0). Upstream commits pinned in \texttt{rotation2/reports/literature\_audit.md}; artifact SHA-256 manifest in \texttt{rotation2/hashes/}; raw Sage/Docker reproduction logs in \texttt{rotation2/logs/}. Version 1 of this research program is archived at \url{https://doi.org/10.5281/zenodo.25014883}.
+
+\begin{thebibliography}{9}
+\bibitem{rotationv1} N.~Sapalidis. Rotations Are Not Independent. Zenodo, 2025. \url{https://doi.org/10.5281/zenodo.25014883}
+\bibitem{houjiang26} Z.~Hou, H.~Jiang. Enhanced hybrid attacks on sparse secrets. IACR ePrint 2026/366.
+\bibitem{ogilvie26} T.~Ogilvie. Careful with the ring: MLWE hardness gaps. IACR ePrint 2026/279.
+\bibitem{howgrave2007hybrid} N.~Howgrave-Graham. A hybrid lattice-reduction and meet-in-the-middle attack against NTRU. CRYPTO 2007.
+\bibitem{murphyplayer19} J.~Murphy, R.~Player. A hybrid attack on sparse and ternary LWE. 2019.
+\end{thebibliography}
+
+\end{document}
