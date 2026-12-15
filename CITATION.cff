@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this software or data, please cite it as below."
-title: "Rotations Are Not Independent: Coordinate Geometry in Hybrid Attacks on Ring/Module-LWE"
+title: "Rotation Geometry in Lattice Hybrid Attacks: Independence Failure, Cost Truth, and Implementation Reality"
 authors:
   - family-names: "Sapalidis"
     given-names: "Nikolas"
     email: "nikolas.sapalidis@gmail.com"
-date-released: 2026-12-09
-version: 1.0.1
-doi: 10.5281/zenodo.25014883
+date-released: 2026-12-15
+version: 3.0.0
+doi: 10.5281/zenodo.25014882
 license:
   - MIT
   - CC-BY-4.0
@@ -18,5 +18,6 @@ keywords:
   - Module-LWE
   - hybrid attacks
   - autocorrelation
+  - parameter estimation
   - cryptanalysis
 type: software
