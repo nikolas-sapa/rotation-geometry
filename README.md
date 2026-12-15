@@ -99,7 +99,7 @@ Rotation-Amplified Hybrid Attacks (2025–2026). Reproducible audit package,
 https://github.com/nikolas-sapa/rotation-geometry
 ```
 
-Rotation-III archival DOI: [10.5281/zenodo.25238770](https://doi.org/10.5281/zenodo.25238770) (concept DOI [10.5281/zenodo.25238769](https://doi.org/10.5281/zenodo.25238769)). For v1: `Rotations Are Not Independent`, DOI [10.5281/zenodo.25014883](https://doi.org/10.5281/zenodo.25014883).
+Rotation-II archival DOI: [10.5281/zenodo.25238476](https://doi.org/10.5281/zenodo.25238476). Rotation-III archival DOI: [10.5281/zenodo.25238770](https://doi.org/10.5281/zenodo.25238770) (concept DOI [10.5281/zenodo.25238769](https://doi.org/10.5281/zenodo.25238769)). For v1: `Rotations Are Not Independent`, DOI [10.5281/zenodo.25014883](https://doi.org/10.5281/zenodo.25014883).
 
 ## License
 
