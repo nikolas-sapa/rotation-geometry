@@ -53,6 +53,17 @@ Parameter sets for lattice cryptography are chosen using these estimators. This 
 - **Full cost accounting.** Decoding, meet-in-the-middle enumeration, sign assignments, lattice reduction (BKZ/SVP), integer repetition counts, and reoptimization over `(beta, zeta, hw)`, not frozen parameters.
 - **Adversarial controls.** Exact small-parameter negative controls, contiguous stress geometry, multiple independent random seeds.
 
+## What Rotation-III found
+
+Rotation-II left one implementation question open: does any real attack actually use the structured coordinate geometry that makes rotations dangerous? Rotation-III audits the public implementation ecosystem and answers **no for production rotation-exploiting attacks**.
+
+- The Hou–Jiang enhanced GPU attack uses fresh random dropped columns per iteration and exhaustively scans all rotations. Its secret-dependent column chooser is only a `--correct` oracle validation harness, not an attack capability.
+- Two real structured layouts do exist: `g6k_hybrid` guesses a contiguous terminal suffix, and the coded dual-attack verification harness uses a contiguous FFT/lattice split. Neither implements rotation amplification, so no published rotation-amplified cost row is affected.
+- Estimator archaeology is now machine-readable: Hou–Jiang silently caps rotations by cost balancing; Ogilvie and the Pulles MLWE lineage use all rotations without a cap; OpenFHE's parameter generator excludes hybrid attacks entirely.
+- Adaptive geometry remains a theoretical frontier. No production implementation uses it; the only secret-conditioned implementation path found is explicitly an oracle test harness.
+
+Start with [`rotation3/reports/implementation_audit_report.md`](rotation3/reports/implementation_audit_report.md). Machine-readable registries live in [`rotation3/data/`](rotation3/data/), with pinned upstream commits in `rotation3/data/audit_targets.json` and output hashes in `rotation3/data/verification_manifest.json`.
+
 ## Reproduce it
 
 Everything is pinned, hashed, and scripted:
@@ -76,8 +87,9 @@ The original package (v1.0.1, [Zenodo](https://doi.org/10.5281/zenodo.25014883))
 ## Citation
 
 ```
-Rotation-II: End-to-End Cost Truth for Rotation-Amplified Hybrid Attacks (2025).
-Reproducible audit package, https://github.com/nikolas-sapa/rotation-geometry
+Rotation-II/III: End-to-End Cost Truth and Implementation Reality for
+Rotation-Amplified Hybrid Attacks (2025–2026). Reproducible audit package,
+https://github.com/nikolas-sapa/rotation-geometry
 ```
 
 and for v1: `Rotations Are Not Independent`, DOI [10.5281/zenodo.25014883](https://doi.org/10.5281/zenodo.25014883).
