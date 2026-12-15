@@ -40,6 +40,8 @@ Hybrid attacks on sparse Ring/Module-LWE amplify a single decoding attempt with 
 
 3. Upload the PDF, confirm, done. ePrint posts within a few days (moderated).
 
+> **Superseded:** the unified outreach package covering both papers is at `rotation3/eprint/OUTREACH_PACKAGE.md`. The drafts below are the Rotation-II-only originals, kept for the record.
+
 ## Part 3: Author notification emails
 
 Send these the same day the ePrint posts (or slightly before, with the preprint attached). Fill in the bracketed bits.
