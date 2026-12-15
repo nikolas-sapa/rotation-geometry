@@ -1,0 +1,78 @@
+{
+  "generated_utc": "2026-12-15T11:06:22Z",
+  "files": [
+    {
+      "path": "rotation2/code/rotation2_cost_model.py",
+      "bytes": 13345,
+      "sha256": "543ebcd43f0dae9ced0b4c169037efc3f25c7c2ac68aa4dc747a520c0fb70302"
+    },
+    {
+      "path": "rotation2/data/ter1024_w9_end_to_end.json",
+      "bytes": 43266,
+      "sha256": "5085fbc1b082e166610169a79aaa190bd30fd807d8394c975246045267020b6d"
+    },
+    {
+      "path": "rotation2/plots/ter1024_cost_vs_rotations.svg",
+      "bytes": 5036,
+      "sha256": "0abdd678ab83cde947f6e73b938f01a16cb632e387121eba5e265c9271f437ab"
+    },
+    {
+      "path": "rotation2/README.md",
+      "bytes": 2847,
+      "sha256": "80a658dfb360024b763df63027b8422e9ad7008dd727d7ee6f61f579ba869b76"
+    },
+    {
+      "path": "rotation2/reports/literature_audit.md",
+      "bytes": 4643,
+      "sha256": "9f0fc68842e0d70846e7275912406695508d302bc87e554c11fb4248bcb37a21"
+    },
+    {
+      "path": "rotation2/reports/baseline_reproduction.md",
+      "bytes": 3173,
+      "sha256": "a35d03452f2fecbe7e9c841bc588549eae4caa5f2779bef063ea79d5862ea339"
+    },
+    {
+      "path": "rotation2/reports/verdict.md",
+      "bytes": 6090,
+      "sha256": "798c0cf998bb821edac2c8834cf643b5b12ffe15ef43d4c1865932a31ba76b9c"
+    },
+    {
+      "path": "rotation2/logs/sage-fixed-cost.log",
+      "bytes": 460,
+      "sha256": "4492d4f0561e9d083dfc312b88d3d944a4939ca4deac1fcaf82a6f561e6db578"
+    },
+    {
+      "path": "rotation2/logs/sage-fixed-cost-precise.log",
+      "bytes": 867,
+      "sha256": "9fedadb523e23689a8a8e4c83acf7387d2952e14fc6276831a8f17d43272d49f"
+    },
+    {
+      "path": "rotation2/logs/cost-model-run4.log",
+      "bytes": 238,
+      "sha256": "346a5e2bfc41d0efca7373f19e673f02c72dcfb40ad8f2cf73a6ceec7162761d"
+    }
+  ],
+  "upstream_repositories": [
+    {
+      "path": "rotation2/upstream/enhanced_hybrid_attack",
+      "commit": "d60cac04dea5a397b8489cce7171f3fe38b277d8"
+    },
+    {
+      "path": "rotation2/upstream/enhanced_lattice-estimator",
+      "commit": "f8968ad9cba1d6fe0aeaa825d7ad6e39ea3551a3"
+    },
+    {
+      "path": "rotation2/upstream/mlwe-hybrids",
+      "commit": "a92f335665eef69927d2d8f49832bd595a6dac32"
+    }
+  ],
+  "docker_images": [
+    {
+      "image": "sagemath/sagemath:latest",
+      "platform": "linux/amd64",
+      "digest": "sha256:310dfe23fc786f3a5a06a7b0387c60201ec79b32c0db941b7624505ee5edb565",
+      "size_bytes_local": 4760000000,
+      "redownloadable": true
+    }
+  ]
+}

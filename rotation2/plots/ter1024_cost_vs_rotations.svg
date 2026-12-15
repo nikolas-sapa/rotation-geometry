@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="430" viewBox="0 0 820 430">
+<rect width="100%" height="100%" fill="white"/>
+<line x1="70" y1="350.7" x2="800" y2="350.7" stroke="#e5e5e5"/><text x="62" y="354.7" text-anchor="end" font-size="12" font-family="monospace">50</text>
+<line x1="70" y1="302.1" x2="800" y2="302.1" stroke="#e5e5e5"/><text x="62" y="306.1" text-anchor="end" font-size="12" font-family="monospace">51</text>
+<line x1="70" y1="253.6" x2="800" y2="253.6" stroke="#e5e5e5"/><text x="62" y="257.6" text-anchor="end" font-size="12" font-family="monospace">52</text>
+<line x1="70" y1="205.0" x2="800" y2="205.0" stroke="#e5e5e5"/><text x="62" y="209.0" text-anchor="end" font-size="12" font-family="monospace">53</text>
+<line x1="70" y1="156.4" x2="800" y2="156.4" stroke="#e5e5e5"/><text x="62" y="160.4" text-anchor="end" font-size="12" font-family="monospace">54</text>
+<line x1="70" y1="107.9" x2="800" y2="107.9" stroke="#e5e5e5"/><text x="62" y="111.9" text-anchor="end" font-size="12" font-family="monospace">55</text>
+<line x1="70" y1="59.3" x2="800" y2="59.3" stroke="#e5e5e5"/><text x="62" y="63.3" text-anchor="end" font-size="12" font-family="monospace">56</text>
+<text x="70.0" y="400" text-anchor="middle" font-size="11" font-family="monospace">128</text>
+<text x="174.3" y="400" text-anchor="middle" font-size="11" font-family="monospace">256</text>
+<text x="382.9" y="400" text-anchor="middle" font-size="11" font-family="monospace">512</text>
+<text x="591.4" y="400" text-anchor="middle" font-size="11" font-family="monospace">768</text>
+<text x="743.8" y="400" text-anchor="middle" font-size="11" font-family="monospace">955</text>
+<text x="800.0" y="400" text-anchor="middle" font-size="11" font-family="monospace">1024</text>
+<text x="70.0" y="400" text-anchor="middle" font-size="11" font-family="monospace">128</text>
+<text x="174.3" y="400" text-anchor="middle" font-size="11" font-family="monospace">256</text>
+<text x="382.9" y="400" text-anchor="middle" font-size="11" font-family="monospace">512</text>
+<text x="591.4" y="400" text-anchor="middle" font-size="11" font-family="monospace">768</text>
+<text x="743.8" y="400" text-anchor="middle" font-size="11" font-family="monospace">955</text>
+<text x="800.0" y="400" text-anchor="middle" font-size="11" font-family="monospace">1024</text>
+<text x="70.0" y="400" text-anchor="middle" font-size="11" font-family="monospace">128</text>
+<text x="174.3" y="400" text-anchor="middle" font-size="11" font-family="monospace">256</text>
+<text x="382.9" y="400" text-anchor="middle" font-size="11" font-family="monospace">512</text>
+<text x="591.4" y="400" text-anchor="middle" font-size="11" font-family="monospace">768</text>
+<text x="743.8" y="400" text-anchor="middle" font-size="11" font-family="monospace">955</text>
+<text x="800.0" y="400" text-anchor="middle" font-size="11" font-family="monospace">1024</text>
+<text x="410.0" y="422" text-anchor="middle" font-size="13" font-family="sans-serif">effective rotation count R</text>
+<text x="16" y="215.0" transform="rotate(-90 16 215.0)" text-anchor="middle" font-size="13" font-family="sans-serif">total attack cost, log2 operations</text>
+<path d="M70.0,219.6 L174.3,260.4 L382.9,294.2 L591.4,311.3 L743.8,316.9 L800.0,319.2" fill="none" stroke="#006bff" stroke-width="2.5"/>
+<circle cx="70.0" cy="219.6" r="3.5" fill="#006bff"/>
+<circle cx="174.3" cy="260.4" r="3.5" fill="#006bff"/>
+<circle cx="382.9" cy="294.2" r="3.5" fill="#006bff"/>
+<circle cx="591.4" cy="311.3" r="3.5" fill="#006bff"/>
+<circle cx="743.8" cy="316.9" r="3.5" fill="#006bff"/>
+<circle cx="800.0" cy="319.2" r="3.5" fill="#006bff"/>
+<path d="M70.0,219.6 L174.3,259.1 L382.9,294.2 L591.4,311.3 L743.8,316.9 L800.0,319.2" fill="none" stroke="#111111" stroke-width="2.5"/>
+<circle cx="70.0" cy="219.6" r="3.5" fill="#111111"/>
+<circle cx="174.3" cy="259.1" r="3.5" fill="#111111"/>
+<circle cx="382.9" cy="294.2" r="3.5" fill="#111111"/>
+<circle cx="591.4" cy="311.3" r="3.5" fill="#111111"/>
+<circle cx="743.8" cy="316.9" r="3.5" fill="#111111"/>
+<circle cx="800.0" cy="319.2" r="3.5" fill="#111111"/>
+<path d="M70.0,-7.1 L174.3,22.6 L382.9,51.9 L591.4,66.1 L743.8,73.3 L800.0,73.5" fill="none" stroke="#b00020" stroke-width="2.5"/>
+<circle cx="70.0" cy="-7.1" r="3.5" fill="#b00020"/>
+<circle cx="174.3" cy="22.6" r="3.5" fill="#b00020"/>
+<circle cx="382.9" cy="51.9" r="3.5" fill="#b00020"/>
+<circle cx="591.4" cy="66.1" r="3.5" fill="#b00020"/>
+<circle cx="743.8" cy="73.3" r="3.5" fill="#b00020"/>
+<circle cx="800.0" cy="73.5" r="3.5" fill="#b00020"/>
+<rect x="535" y="13" width="12" height="3" fill="#006bff"/><text x="552" y="18" font-size="12" font-family="sans-serif">independence</text>
+<rect x="535" y="31" width="12" height="3" fill="#111111"/><text x="552" y="36" font-size="12" font-family="sans-serif">implementation random geometry</text>
+<rect x="535" y="49" width="12" height="3" fill="#b00020"/><text x="552" y="54" font-size="12" font-family="sans-serif">contiguous stress geometry</text>
+</svg>

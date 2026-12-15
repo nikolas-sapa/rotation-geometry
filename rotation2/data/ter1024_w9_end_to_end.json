@@ -1,0 +1,1416 @@
+{
+  "experiment": "rotation-ii-ter1024-w9-end-to-end",
+  "generated_utc": "2026-12-15T11:03:10Z",
+  "seconds": 30.522644996643066,
+  "seed": 20261215,
+  "trials": 100000,
+  "row": {
+    "name": "Ter_1024_26_w9",
+    "n": 1024,
+    "kdim": 1,
+    "q": 41223389,
+    "h": 9,
+    "zeta": 809,
+    "hg": 2,
+    "beta": 54,
+    "d": 428,
+    "m": 212,
+    "prob_babai_reported": 0.85,
+    "published_prob": 0.27198059209183156,
+    "published_repetitions": 15,
+    "published_rop_log2": 50.695461851137914,
+    "published_red_log2": 49.69640587291248,
+    "published_svp_log2": 49.694517211241966,
+    "source": "enhanced_hybrid_attack/results/enhanced_attack_results/Ter_1024_26_w9.txt"
+  },
+  "cost_model_assumptions": [
+    "Lattice reduction cost, Babai success probability, lattice dimension, beta, zeta and search space are held fixed at the published implementation row.",
+    "The estimator's effective rotation bound is inferred from reported total probability divided by reported Babai probability.",
+    "Marginal rotation cost is linear in rotation count, consistent with the upstream estimator's bound*|S|*Tbdd term.",
+    "Integer repetitions are recomputed exactly for target success 0.99.",
+    "Memory and parallelism are reported qualitatively; no memory correction is applied because the upstream row does not expose memory use.",
+    "The consecutive-prefix model uses rotations 0..R-1; random-order uses one fixed uniform permutation. Full rotation count is geometry-invariant under rotation-subset choice."
+  ],
+  "baseline_inference": [
+    0.0004039448821218109,
+    0.3199771671668607,
+    954.4644061313585,
+    954
+  ],
+  "costs": {
+    "p_single": 0.0004039448821218109,
+    "inferred_continuous_rotation_bound": 954.4644061313585,
+    "inferred_integer_rotation_bound_R0": 954,
+    "one_iteration_bkz_cost_inferred": 60815962628235.336,
+    "marginal_rotation_cost_inferred": 63664988778.26407,
+    "anchor_note": "C0=2^(published_red_log2)/published_repetitions; marginal=2^(published_svp_log2)/published_repetitions/R0. At R0 this reproduces the exact Sage fixed-cost row up to floating-point rounding.",
+    "scans": {
+      "implementation-random-columns_consecutive-rotations": [
+        {
+          "rotation_count": 128,
+          "probability_model": "independence",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.05040090687892518,
+          "p_total_single_iteration": 0.0428407708470864,
+          "integer_repetitions": 106,
+          "iteration_cost_log2": 45.97093130639993,
+          "total_cost_log2": 52.69885176096314,
+          "hit_probability_cost_bits_vs_independence": 0.0
+        },
+        {
+          "rotation_count": 128,
+          "probability_model": "geometry_mc",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.05004,
+          "p_total_single_iteration": 0.042534,
+          "integer_repetitions": 106,
+          "iteration_cost_log2": 45.97093130639993,
+          "total_cost_log2": 52.69885176096314,
+          "hit_probability_cost_bits_vs_independence": 0.010367903307911439
+        },
+        {
+          "rotation_count": 256,
+          "probability_model": "independence",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.09826156234363226,
+          "p_total_single_iteration": 0.08352232799208742,
+          "integer_repetitions": 53,
+          "iteration_cost_log2": 46.13206177500614,
+          "total_cost_log2": 51.85998222956935,
+          "hit_probability_cost_bits_vs_independence": 0.0
+        },
+        {
+          "rotation_count": 256,
+          "probability_model": "geometry_mc",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.0977,
+          "p_total_single_iteration": 0.083045,
+          "integer_repetitions": 54,
+          "iteration_cost_log2": 46.13206177500614,
+          "total_cost_log2": 51.88694927716961,
+          "hit_probability_cost_bits_vs_independence": 0.008268615705481437
+        },
+        {
+          "rotation_count": 512,
+          "probability_model": "independence",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.1868677900530531,
+          "p_total_single_iteration": 0.15883762154509512,
+          "integer_repetitions": 27,
+          "iteration_cost_log2": 46.40867987591728,
+          "total_cost_log2": 51.16356737808075,
+          "hit_probability_cost_bits_vs_independence": 0.0
+        },
+        {
+          "rotation_count": 512,
+          "probability_model": "geometry_mc",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.18794,
+          "p_total_single_iteration": 0.159749,
+          "integer_repetitions": 27,
+          "iteration_cost_log2": 46.40867987591728,
+          "total_cost_log2": 51.16356737808075,
+          "hit_probability_cost_bits_vs_independence": -0.008254237152837393
+        },
+        {
+          "rotation_count": 768,
+          "probability_model": "independence",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.26676743139437054,
+          "p_total_single_iteration": 0.22675231668521495,
+          "integer_repetitions": 18,
+          "iteration_cost_log2": 46.64069722419213,
+          "total_cost_log2": 50.81062222563445,
+          "hit_probability_cost_bits_vs_independence": 0.0
+        },
+        {
+          "rotation_count": 768,
+          "probability_model": "geometry_mc",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.26737,
+          "p_total_single_iteration": 0.22726449999999998,
+          "integer_repetitions": 18,
+          "iteration_cost_log2": 46.64069722419213,
+          "total_cost_log2": 50.81062222563445,
+          "hit_probability_cost_bits_vs_independence": -0.003255054062200383
+        },
+        {
+          "rotation_count": 955,
+          "probability_model": "independence",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.32012430418267723,
+          "p_total_single_iteration": 0.27210565855527563,
+          "integer_repetitions": 15,
+          "iteration_cost_log2": 46.78932669225477,
+          "total_cost_log2": 50.696217287863284,
+          "hit_probability_cost_bits_vs_independence": 0.0
+        },
+        {
+          "rotation_count": 955,
+          "probability_model": "geometry_mc",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.32169,
+          "p_total_single_iteration": 0.27343649999999997,
+          "integer_repetitions": 15,
+          "iteration_cost_log2": 46.78932669225477,
+          "total_cost_log2": 50.696217287863284,
+          "hit_probability_cost_bits_vs_independence": -0.0070388773117050175
+        },
+        {
+          "rotation_count": 1024,
+          "probability_model": "independence",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.3388160091467942,
+          "p_total_single_iteration": 0.28799360777477506,
+          "integer_repetitions": 14,
+          "iteration_cost_log2": 46.840519090710366,
+          "total_cost_log2": 50.64787401276797,
+          "hit_probability_cost_bits_vs_independence": 0.0
+        },
+        {
+          "rotation_count": 1024,
+          "probability_model": "geometry_mc",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.34018,
+          "p_total_single_iteration": 0.289153,
+          "integer_repetitions": 14,
+          "iteration_cost_log2": 46.840519090710366,
+          "total_cost_log2": 50.64787401276797,
+          "hit_probability_cost_bits_vs_independence": -0.005796279978766129
+        }
+      ],
+      "implementation-random-columns_random-rotation-order": [
+        {
+          "rotation_count": 128,
+          "probability_model": "independence",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.05040090687892518,
+          "p_total_single_iteration": 0.0428407708470864,
+          "integer_repetitions": 106,
+          "iteration_cost_log2": 45.97093130639993,
+          "total_cost_log2": 52.69885176096314,
+          "hit_probability_cost_bits_vs_independence": 0.0
+        },
+        {
+          "rotation_count": 128,
+          "probability_model": "geometry_mc",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.04915,
+          "p_total_single_iteration": 0.041777499999999995,
+          "integer_repetitions": 108,
+          "iteration_cost_log2": 45.97093130639993,
+          "total_cost_log2": 52.7258188085634,
+          "hit_probability_cost_bits_vs_independence": 0.0362582762457882
+        },
+        {
+          "rotation_count": 256,
+          "probability_model": "independence",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.09826156234363226,
+          "p_total_single_iteration": 0.08352232799208742,
+          "integer_repetitions": 53,
+          "iteration_cost_log2": 46.13206177500614,
+          "total_cost_log2": 51.85998222956935,
+          "hit_probability_cost_bits_vs_independence": 0.0
+        },
+        {
+          "rotation_count": 256,
+          "probability_model": "geometry_mc",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.09587,
+          "p_total_single_iteration": 0.08148949999999999,
+          "integer_repetitions": 55,
+          "iteration_cost_log2": 46.13206177500614,
+          "total_cost_log2": 51.91342148853081,
+          "hit_probability_cost_bits_vs_independence": 0.03554774557881802
+        },
+        {
+          "rotation_count": 512,
+          "probability_model": "independence",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.1868677900530531,
+          "p_total_single_iteration": 0.15883762154509512,
+          "integer_repetitions": 27,
+          "iteration_cost_log2": 46.40867987591728,
+          "total_cost_log2": 51.16356737808075,
+          "hit_probability_cost_bits_vs_independence": 0.0
+        },
+        {
+          "rotation_count": 512,
+          "probability_model": "geometry_mc",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.1862,
+          "p_total_single_iteration": 0.15827,
+          "integer_repetitions": 27,
+          "iteration_cost_log2": 46.40867987591728,
+          "total_cost_log2": 51.16356737808075,
+          "hit_probability_cost_bits_vs_independence": 0.005164843776610041
+        },
+        {
+          "rotation_count": 768,
+          "probability_model": "independence",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.26676743139437054,
+          "p_total_single_iteration": 0.22675231668521495,
+          "integer_repetitions": 18,
+          "iteration_cost_log2": 46.64069722419213,
+          "total_cost_log2": 50.81062222563445,
+          "hit_probability_cost_bits_vs_independence": 0.0
+        },
+        {
+          "rotation_count": 768,
+          "probability_model": "geometry_mc",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.26597,
+          "p_total_single_iteration": 0.22607449999999998,
+          "integer_repetitions": 18,
+          "iteration_cost_log2": 46.64069722419213,
+          "total_cost_log2": 50.81062222563445,
+          "hit_probability_cost_bits_vs_independence": 0.004319017623081169
+        },
+        {
+          "rotation_count": 955,
+          "probability_model": "independence",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.32012430418267723,
+          "p_total_single_iteration": 0.27210565855527563,
+          "integer_repetitions": 15,
+          "iteration_cost_log2": 46.78932669225477,
+          "total_cost_log2": 50.696217287863284,
+          "hit_probability_cost_bits_vs_independence": 0.0
+        },
+        {
+          "rotation_count": 955,
+          "probability_model": "geometry_mc",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.32065,
+          "p_total_single_iteration": 0.2725525,
+          "integer_repetitions": 15,
+          "iteration_cost_log2": 46.78932669225477,
+          "total_cost_log2": 50.696217287863284,
+          "hit_probability_cost_bits_vs_independence": -0.0023671951695717073
+        },
+        {
+          "rotation_count": 1024,
+          "probability_model": "independence",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.3388160091467942,
+          "p_total_single_iteration": 0.28799360777477506,
+          "integer_repetitions": 14,
+          "iteration_cost_log2": 46.840519090710366,
+          "total_cost_log2": 50.64787401276797,
+          "hit_probability_cost_bits_vs_independence": 0.0
+        },
+        {
+          "rotation_count": 1024,
+          "probability_model": "geometry_mc",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.34018,
+          "p_total_single_iteration": 0.289153,
+          "integer_repetitions": 14,
+          "iteration_cost_log2": 46.840519090710366,
+          "total_cost_log2": 50.64787401276797,
+          "hit_probability_cost_bits_vs_independence": -0.005796279978766129
+        }
+      ],
+      "contiguous-columns_consecutive-rotations": [
+        {
+          "rotation_count": 128,
+          "probability_model": "independence",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.05040090687892518,
+          "p_total_single_iteration": 0.0428407708470864,
+          "integer_repetitions": 106,
+          "iteration_cost_log2": 45.97093130639993,
+          "total_cost_log2": 52.69885176096314,
+          "hit_probability_cost_bits_vs_independence": 0.0
+        },
+        {
+          "rotation_count": 128,
+          "probability_model": "geometry_mc",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.00201,
+          "p_total_single_iteration": 0.0017085,
+          "integer_repetitions": 2694,
+          "iteration_cost_log2": 45.97093130639993,
+          "total_cost_log2": 57.36646544186224,
+          "hit_probability_cost_bits_vs_independence": 4.648182286294802
+        },
+        {
+          "rotation_count": 256,
+          "probability_model": "independence",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.09826156234363226,
+          "p_total_single_iteration": 0.08352232799208742,
+          "integer_repetitions": 53,
+          "iteration_cost_log2": 46.13206177500614,
+          "total_cost_log2": 51.85998222956935,
+          "hit_probability_cost_bits_vs_independence": 0.0
+        },
+        {
+          "rotation_count": 256,
+          "probability_model": "geometry_mc",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.00343,
+          "p_total_single_iteration": 0.0029154999999999997,
+          "integer_repetitions": 1578,
+          "iteration_cost_log2": 46.13206177500614,
+          "total_cost_log2": 56.7559432650196,
+          "hit_probability_cost_bits_vs_independence": 4.8403466963884165
+        },
+        {
+          "rotation_count": 512,
+          "probability_model": "independence",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.1868677900530531,
+          "p_total_single_iteration": 0.15883762154509512,
+          "integer_repetitions": 27,
+          "iteration_cost_log2": 46.40867987591728,
+          "total_cost_log2": 51.16356737808075,
+          "hit_probability_cost_bits_vs_independence": 0.0
+        },
+        {
+          "rotation_count": 512,
+          "probability_model": "geometry_mc",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.00631,
+          "p_total_single_iteration": 0.005363499999999999,
+          "integer_repetitions": 857,
+          "iteration_cost_log2": 46.40867987591728,
+          "total_cost_log2": 56.15183127002978,
+          "hit_probability_cost_bits_vs_independence": 4.888234101240217
+        },
+        {
+          "rotation_count": 768,
+          "probability_model": "independence",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.26676743139437054,
+          "p_total_single_iteration": 0.22675231668521495,
+          "integer_repetitions": 18,
+          "iteration_cost_log2": 46.64069722419213,
+          "total_cost_log2": 50.81062222563445,
+          "hit_probability_cost_bits_vs_independence": 0.0
+        },
+        {
+          "rotation_count": 768,
+          "probability_model": "geometry_mc",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.00907,
+          "p_total_single_iteration": 0.007709499999999999,
+          "integer_repetitions": 596,
+          "iteration_cost_log2": 46.64069722419213,
+          "total_cost_log2": 55.85986574465429,
+          "hit_probability_cost_bits_vs_independence": 4.8783361832273915
+        },
+        {
+          "rotation_count": 955,
+          "probability_model": "independence",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.32012430418267723,
+          "p_total_single_iteration": 0.27210565855527563,
+          "integer_repetitions": 15,
+          "iteration_cost_log2": 46.78932669225477,
+          "total_cost_log2": 50.696217287863284,
+          "hit_probability_cost_bits_vs_independence": 0.0
+        },
+        {
+          "rotation_count": 955,
+          "probability_model": "geometry_mc",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.01113,
+          "p_total_single_iteration": 0.009460499999999998,
+          "integer_repetitions": 485,
+          "iteration_cost_log2": 46.78932669225477,
+          "total_cost_log2": 55.71116762932926,
+          "hit_probability_cost_bits_vs_independence": 4.846106714213625
+        },
+        {
+          "rotation_count": 1024,
+          "probability_model": "independence",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.3388160091467942,
+          "p_total_single_iteration": 0.28799360777477506,
+          "integer_repetitions": 14,
+          "iteration_cost_log2": 46.840519090710366,
+          "total_cost_log2": 50.64787401276797,
+          "hit_probability_cost_bits_vs_independence": 0.0
+        },
+        {
+          "rotation_count": 1024,
+          "probability_model": "geometry_mc",
+          "p_single": 0.0004039448821218109,
+          "p_guess_union": 0.01156,
+          "p_total_single_iteration": 0.009826,
+          "integer_repetitions": 467,
+          "iteration_cost_log2": 46.840519090710366,
+          "total_cost_log2": 55.70779783042003,
+          "hit_probability_cost_bits_vs_independence": 4.873288741054853
+        }
+      ]
+    }
+  },
+  "geometry": {
+    "implementation-fixed-random": {
+      "consecutive-prefix": {
+        "128": {
+          "hits": 5004,
+          "trials": 100000,
+          "p_union": 0.05004,
+          "se_binomial": 0.0006894635479849533,
+          "wilson95": [
+            0.04870587605887627,
+            0.05140869266939948
+          ]
+        },
+        "256": {
+          "hits": 9770,
+          "trials": 100000,
+          "p_union": 0.0977,
+          "se_binomial": 0.0009389073969247447,
+          "wilson95": [
+            0.0958751993699397,
+            0.09955570782044464
+          ]
+        },
+        "512": {
+          "hits": 18794,
+          "trials": 100000,
+          "p_union": 0.18794,
+          "se_binomial": 0.001235388831097319,
+          "wilson95": [
+            0.18553068641283757,
+            0.19037328797898775
+          ]
+        },
+        "768": {
+          "hits": 26737,
+          "trials": 100000,
+          "p_union": 0.26737,
+          "se_binomial": 0.0013995830918527132,
+          "wilson95": [
+            0.2646358417203218,
+            0.27012203036443866
+          ]
+        },
+        "955": {
+          "hits": 32169,
+          "trials": 100000,
+          "p_union": 0.32169,
+          "se_binomial": 0.0014771782015044765,
+          "wilson95": [
+            0.3188016808737945,
+            0.3245920180104149
+          ]
+        },
+        "1024": {
+          "hits": 34018,
+          "trials": 100000,
+          "p_union": 0.34018,
+          "se_binomial": 0.001498190800932912,
+          "wilson95": [
+            0.33724978915276266,
+            0.3431224892145434
+          ]
+        }
+      },
+      "implementation-order": {
+        "128": {
+          "hits": 5004,
+          "trials": 100000,
+          "p_union": 0.05004,
+          "se_binomial": 0.0006894635479849533,
+          "wilson95": [
+            0.04870587605887627,
+            0.05140869266939948
+          ]
+        },
+        "256": {
+          "hits": 9770,
+          "trials": 100000,
+          "p_union": 0.0977,
+          "se_binomial": 0.0009389073969247447,
+          "wilson95": [
+            0.0958751993699397,
+            0.09955570782044464
+          ]
+        },
+        "512": {
+          "hits": 18794,
+          "trials": 100000,
+          "p_union": 0.18794,
+          "se_binomial": 0.001235388831097319,
+          "wilson95": [
+            0.18553068641283757,
+            0.19037328797898775
+          ]
+        },
+        "768": {
+          "hits": 26737,
+          "trials": 100000,
+          "p_union": 0.26737,
+          "se_binomial": 0.0013995830918527132,
+          "wilson95": [
+            0.2646358417203218,
+            0.27012203036443866
+          ]
+        },
+        "955": {
+          "hits": 32169,
+          "trials": 100000,
+          "p_union": 0.32169,
+          "se_binomial": 0.0014771782015044765,
+          "wilson95": [
+            0.3188016808737945,
+            0.3245920180104149
+          ]
+        },
+        "1024": {
+          "hits": 34018,
+          "trials": 100000,
+          "p_union": 0.34018,
+          "se_binomial": 0.001498190800932912,
+          "wilson95": [
+            0.33724978915276266,
+            0.3431224892145434
+          ]
+        }
+      },
+      "fixed-random-order": {
+        "128": {
+          "hits": 4915,
+          "trials": 100000,
+          "p_union": 0.04915,
+          "se_binomial": 0.000683624732583601,
+          "wilson95": [
+            0.04782735250920428,
+            0.05050728459441185
+          ]
+        },
+        "256": {
+          "hits": 9587,
+          "trials": 100000,
+          "p_union": 0.09587,
+          "se_binomial": 0.0009310152689403112,
+          "wilson95": [
+            0.0940607365087579,
+            0.09771031127361848
+          ]
+        },
+        "512": {
+          "hits": 18620,
+          "trials": 100000,
+          "p_union": 0.1862,
+          "se_binomial": 0.0012309734359440905,
+          "wilson95": [
+            0.18379940666146996,
+            0.18862470140798718
+          ]
+        },
+        "768": {
+          "hits": 26597,
+          "trials": 100000,
+          "p_union": 0.26597,
+          "se_binomial": 0.0013972471474295446,
+          "wilson95": [
+            0.2632404735773375,
+            0.26871750606413813
+          ]
+        },
+        "955": {
+          "hits": 32065,
+          "trials": 100000,
+          "p_union": 0.32065,
+          "se_binomial": 0.001475918620724056,
+          "wilson95": [
+            0.3177641894071958,
+            0.3235495893762878
+          ]
+        },
+        "1024": {
+          "hits": 34018,
+          "trials": 100000,
+          "p_union": 0.34018,
+          "se_binomial": 0.001498190800932912,
+          "wilson95": [
+            0.33724978915276266,
+            0.3431224892145434
+          ]
+        }
+      }
+    },
+    "contiguous-stress": {
+      "consecutive-prefix": {
+        "128": {
+          "hits": 201,
+          "trials": 100000,
+          "p_union": 0.00201,
+          "se_binomial": 0.00014163191377652144,
+          "wilson95": [
+            0.0017508828808154128,
+            0.0023073758110550434
+          ]
+        },
+        "256": {
+          "hits": 343,
+          "trials": 100000,
+          "p_union": 0.00343,
+          "se_binomial": 0.00018488469650027823,
+          "wilson95": [
+            0.0030862127074670668,
+            0.003811936891163653
+          ]
+        },
+        "512": {
+          "hits": 631,
+          "trials": 100000,
+          "p_union": 0.00631,
+          "se_binomial": 0.0002504033526133386,
+          "wilson95": [
+            0.0058378257778591,
+            0.006820102561243144
+          ]
+        },
+        "768": {
+          "hits": 907,
+          "trials": 100000,
+          "p_union": 0.00907,
+          "se_binomial": 0.00029979551531001926,
+          "wilson95": [
+            0.008500978476246807,
+            0.009676737822473977
+          ]
+        },
+        "955": {
+          "hits": 1113,
+          "trials": 100000,
+          "p_union": 0.01113,
+          "se_binomial": 0.0003317547753989383,
+          "wilson95": [
+            0.010498292971401094,
+            0.011799265065295848
+          ]
+        },
+        "1024": {
+          "hits": 1156,
+          "trials": 100000,
+          "p_union": 0.01156,
+          "se_binomial": 0.0003380290875057944,
+          "wilson95": [
+            0.010915984762421307,
+            0.012241540238998816
+          ]
+        }
+      },
+      "implementation-order": {
+        "128": {
+          "hits": 201,
+          "trials": 100000,
+          "p_union": 0.00201,
+          "se_binomial": 0.00014163191377652144,
+          "wilson95": [
+            0.0017508828808154128,
+            0.0023073758110550434
+          ]
+        },
+        "256": {
+          "hits": 343,
+          "trials": 100000,
+          "p_union": 0.00343,
+          "se_binomial": 0.00018488469650027823,
+          "wilson95": [
+            0.0030862127074670668,
+            0.003811936891163653
+          ]
+        },
+        "512": {
+          "hits": 631,
+          "trials": 100000,
+          "p_union": 0.00631,
+          "se_binomial": 0.0002504033526133386,
+          "wilson95": [
+            0.0058378257778591,
+            0.006820102561243144
+          ]
+        },
+        "768": {
+          "hits": 907,
+          "trials": 100000,
+          "p_union": 0.00907,
+          "se_binomial": 0.00029979551531001926,
+          "wilson95": [
+            0.008500978476246807,
+            0.009676737822473977
+          ]
+        },
+        "955": {
+          "hits": 1113,
+          "trials": 100000,
+          "p_union": 0.01113,
+          "se_binomial": 0.0003317547753989383,
+          "wilson95": [
+            0.010498292971401094,
+            0.011799265065295848
+          ]
+        },
+        "1024": {
+          "hits": 1156,
+          "trials": 100000,
+          "p_union": 0.01156,
+          "se_binomial": 0.0003380290875057944,
+          "wilson95": [
+            0.010915984762421307,
+            0.012241540238998816
+          ]
+        }
+      },
+      "fixed-random-order": {
+        "128": {
+          "hits": 965,
+          "trials": 100000,
+          "p_union": 0.00965,
+          "se_binomial": 0.00030914199811737003,
+          "wilson95": [
+            0.009062647614062815,
+            0.010275024125447375
+          ]
+        },
+        "256": {
+          "hits": 1071,
+          "trials": 100000,
+          "p_union": 0.01071,
+          "se_binomial": 0.00032550416126372336,
+          "wilson95": [
+            0.010090554169161447,
+            0.01136703613455007
+          ]
+        },
+        "512": {
+          "hits": 1132,
+          "trials": 100000,
+          "p_union": 0.01132,
+          "se_binomial": 0.0003345423381277772,
+          "wilson95": [
+            0.010682824722403369,
+            0.011994718717310794
+          ]
+        },
+        "768": {
+          "hits": 1148,
+          "trials": 100000,
+          "p_union": 0.01148,
+          "se_binomial": 0.00033687103763903483,
+          "wilson95": [
+            0.010838256527841272,
+            0.012159274619676867
+          ]
+        },
+        "955": {
+          "hits": 1155,
+          "trials": 100000,
+          "p_union": 0.01155,
+          "se_binomial": 0.0003378845586883189,
+          "wilson95": [
+            0.010906268287934682,
+            0.012231257481747691
+          ]
+        },
+        "1024": {
+          "hits": 1156,
+          "trials": 100000,
+          "p_union": 0.01156,
+          "se_binomial": 0.0003380290875057944,
+          "wilson95": [
+            0.010915984762421307,
+            0.012241540238998816
+          ]
+        }
+      }
+    },
+    "random-dispersion-0": {
+      "consecutive-prefix": {
+        "128": {
+          "hits": 5055,
+          "trials": 100000,
+          "p_union": 0.05055,
+          "se_binomial": 0.0006927820544731222,
+          "wilson95": [
+            0.049209353218577036,
+            0.051925176328323865
+          ]
+        },
+        "256": {
+          "hits": 9864,
+          "trials": 100000,
+          "p_union": 0.09864,
+          "se_binomial": 0.000942921791030412,
+          "wilson95": [
+            0.09680729592268518,
+            0.10050353905104752
+          ]
+        },
+        "512": {
+          "hits": 18860,
+          "trials": 100000,
+          "p_union": 0.1886,
+          "se_binomial": 0.001237053111228455,
+          "wilson95": [
+            0.18618739935884984,
+            0.19103652432766685
+          ]
+        },
+        "768": {
+          "hits": 27047,
+          "trials": 100000,
+          "p_union": 0.27047,
+          "se_binomial": 0.001404692062695593,
+          "wilson95": [
+            0.2677257098700228,
+            0.2732319240534396
+          ]
+        },
+        "955": {
+          "hits": 32404,
+          "trials": 100000,
+          "p_union": 0.32404,
+          "se_binomial": 0.00147999350809387,
+          "wilson95": [
+            0.3211460730366061,
+            0.32694744530597425
+          ]
+        },
+        "1024": {
+          "hits": 34272,
+          "trials": 100000,
+          "p_union": 0.34272,
+          "se_binomial": 0.0015008764159650189,
+          "wilson95": [
+            0.3397844281893101,
+            0.3456676550393841
+          ]
+        }
+      },
+      "implementation-order": {
+        "128": {
+          "hits": 5055,
+          "trials": 100000,
+          "p_union": 0.05055,
+          "se_binomial": 0.0006927820544731222,
+          "wilson95": [
+            0.049209353218577036,
+            0.051925176328323865
+          ]
+        },
+        "256": {
+          "hits": 9864,
+          "trials": 100000,
+          "p_union": 0.09864,
+          "se_binomial": 0.000942921791030412,
+          "wilson95": [
+            0.09680729592268518,
+            0.10050353905104752
+          ]
+        },
+        "512": {
+          "hits": 18860,
+          "trials": 100000,
+          "p_union": 0.1886,
+          "se_binomial": 0.001237053111228455,
+          "wilson95": [
+            0.18618739935884984,
+            0.19103652432766685
+          ]
+        },
+        "768": {
+          "hits": 27047,
+          "trials": 100000,
+          "p_union": 0.27047,
+          "se_binomial": 0.001404692062695593,
+          "wilson95": [
+            0.2677257098700228,
+            0.2732319240534396
+          ]
+        },
+        "955": {
+          "hits": 32404,
+          "trials": 100000,
+          "p_union": 0.32404,
+          "se_binomial": 0.00147999350809387,
+          "wilson95": [
+            0.3211460730366061,
+            0.32694744530597425
+          ]
+        },
+        "1024": {
+          "hits": 34272,
+          "trials": 100000,
+          "p_union": 0.34272,
+          "se_binomial": 0.0015008764159650189,
+          "wilson95": [
+            0.3397844281893101,
+            0.3456676550393841
+          ]
+        }
+      },
+      "fixed-random-order": {
+        "128": {
+          "hits": 5115,
+          "trials": 100000,
+          "p_union": 0.05115,
+          "se_binomial": 0.0006966611622589564,
+          "wilson95": [
+            0.04980172830749521,
+            0.05253275514367059
+          ]
+        },
+        "256": {
+          "hits": 9840,
+          "trials": 100000,
+          "p_union": 0.0984,
+          "se_binomial": 0.0009418993576810634,
+          "wilson95": [
+            0.0965693088890641,
+            0.10026154452296261
+          ]
+        },
+        "512": {
+          "hits": 18959,
+          "trials": 100000,
+          "p_union": 0.18959,
+          "se_binomial": 0.0012395387525204688,
+          "wilson95": [
+            0.18717248990214555,
+            0.19203135772640825
+          ]
+        },
+        "768": {
+          "hits": 27053,
+          "trials": 100000,
+          "p_union": 0.27053,
+          "se_binomial": 0.0014047900878779006,
+          "wilson95": [
+            0.2677855154514641,
+            0.2732921138624248
+          ]
+        },
+        "955": {
+          "hits": 32380,
+          "trials": 100000,
+          "p_union": 0.3238,
+          "se_binomial": 0.0014797079441565488,
+          "wilson95": [
+            0.32090664191701457,
+            0.32670689486385973
+          ]
+        },
+        "1024": {
+          "hits": 34272,
+          "trials": 100000,
+          "p_union": 0.34272,
+          "se_binomial": 0.0015008764159650189,
+          "wilson95": [
+            0.3397844281893101,
+            0.3456676550393841
+          ]
+        }
+      }
+    },
+    "random-dispersion-1": {
+      "consecutive-prefix": {
+        "128": {
+          "hits": 5017,
+          "trials": 100000,
+          "p_union": 0.05017,
+          "se_binomial": 0.000690311314553079,
+          "wilson95": [
+            0.048834209704664615,
+            0.05154034903620185
+          ]
+        },
+        "256": {
+          "hits": 9921,
+          "trials": 100000,
+          "p_union": 0.09921,
+          "se_binomial": 0.0009453431964107004,
+          "wilson95": [
+            0.09737252859780308,
+            0.10107826258498125
+          ]
+        },
+        "512": {
+          "hits": 18745,
+          "trials": 100000,
+          "p_union": 0.18745,
+          "se_binomial": 0.0012341494945913157,
+          "wilson95": [
+            0.18504313412037637,
+            0.18988087791629932
+          ]
+        },
+        "768": {
+          "hits": 26801,
+          "trials": 100000,
+          "p_union": 0.26801,
+          "se_binomial": 0.0014006449939224428,
+          "wilson95": [
+            0.26527373597704446,
+            0.270764086938932
+          ]
+        },
+        "955": {
+          "hits": 32274,
+          "trials": 100000,
+          "p_union": 0.32274,
+          "se_binomial": 0.0014784413833493703,
+          "wilson95": [
+            0.319849164898639,
+            0.32564445331803404
+          ]
+        },
+        "1024": {
+          "hits": 34082,
+          "trials": 100000,
+          "p_union": 0.34082,
+          "se_binomial": 0.0014988720012062405,
+          "wilson95": [
+            0.33788842952020254,
+            0.34376379967831955
+          ]
+        }
+      },
+      "implementation-order": {
+        "128": {
+          "hits": 5017,
+          "trials": 100000,
+          "p_union": 0.05017,
+          "se_binomial": 0.000690311314553079,
+          "wilson95": [
+            0.048834209704664615,
+            0.05154034903620185
+          ]
+        },
+        "256": {
+          "hits": 9921,
+          "trials": 100000,
+          "p_union": 0.09921,
+          "se_binomial": 0.0009453431964107004,
+          "wilson95": [
+            0.09737252859780308,
+            0.10107826258498125
+          ]
+        },
+        "512": {
+          "hits": 18745,
+          "trials": 100000,
+          "p_union": 0.18745,
+          "se_binomial": 0.0012341494945913157,
+          "wilson95": [
+            0.18504313412037637,
+            0.18988087791629932
+          ]
+        },
+        "768": {
+          "hits": 26801,
+          "trials": 100000,
+          "p_union": 0.26801,
+          "se_binomial": 0.0014006449939224428,
+          "wilson95": [
+            0.26527373597704446,
+            0.270764086938932
+          ]
+        },
+        "955": {
+          "hits": 32274,
+          "trials": 100000,
+          "p_union": 0.32274,
+          "se_binomial": 0.0014784413833493703,
+          "wilson95": [
+            0.319849164898639,
+            0.32564445331803404
+          ]
+        },
+        "1024": {
+          "hits": 34082,
+          "trials": 100000,
+          "p_union": 0.34082,
+          "se_binomial": 0.0014988720012062405,
+          "wilson95": [
+            0.33788842952020254,
+            0.34376379967831955
+          ]
+        }
+      },
+      "fixed-random-order": {
+        "128": {
+          "hits": 5057,
+          "trials": 100000,
+          "p_union": 0.05057,
+          "se_binomial": 0.0006929117916445065,
+          "wilson95": [
+            0.049229098205330044,
+            0.05194542980504635
+          ]
+        },
+        "256": {
+          "hits": 9704,
+          "trials": 100000,
+          "p_union": 0.09704,
+          "se_binomial": 0.0009360728518657082,
+          "wilson95": [
+            0.09522077981191814,
+            0.0988901780837748
+          ]
+        },
+        "512": {
+          "hits": 18691,
+          "trials": 100000,
+          "p_union": 0.18691,
+          "se_binomial": 0.0012327799961874787,
+          "wilson95": [
+            0.18450583884319016,
+            0.18933821467964707
+          ]
+        },
+        "768": {
+          "hits": 26677,
+          "trials": 100000,
+          "p_union": 0.26677,
+          "se_binomial": 0.0013985841665770423,
+          "wilson95": [
+            0.26403782250252056,
+            0.269520095677975
+          ]
+        },
+        "955": {
+          "hits": 32155,
+          "trials": 100000,
+          "p_union": 0.32155,
+          "se_binomial": 0.001477009131657621,
+          "wilson95": [
+            0.3186620176024196,
+            0.32445169203746144
+          ]
+        },
+        "1024": {
+          "hits": 34082,
+          "trials": 100000,
+          "p_union": 0.34082,
+          "se_binomial": 0.0014988720012062405,
+          "wilson95": [
+            0.33788842952020254,
+            0.34376379967831955
+          ]
+        }
+      }
+    },
+    "random-dispersion-2": {
+      "consecutive-prefix": {
+        "128": {
+          "hits": 5049,
+          "trials": 100000,
+          "p_union": 0.05049,
+          "se_binomial": 0.000692392662439457,
+          "wilson95": [
+            0.04915011861202358,
+            0.05186441554445084
+          ]
+        },
+        "256": {
+          "hits": 9734,
+          "trials": 100000,
+          "p_union": 0.09734,
+          "se_binomial": 0.0009373629201115223,
+          "wilson95": [
+            0.0955182400361678,
+            0.0991926948116576
+          ]
+        },
+        "512": {
+          "hits": 18609,
+          "trials": 100000,
+          "p_union": 0.18609,
+          "se_binomial": 0.001230692942614038,
+          "wilson95": [
+            0.18368996060519555,
+            0.18851415591514636
+          ]
+        },
+        "768": {
+          "hits": 26713,
+          "trials": 100000,
+          "p_union": 0.26713,
+          "se_binomial": 0.0013991839160739377,
+          "wilson95": [
+            0.2643966332603826,
+            0.2698812572626718
+          ]
+        },
+        "955": {
+          "hits": 32101,
+          "trials": 100000,
+          "p_union": 0.32101,
+          "se_binomial": 0.0014763555801364386,
+          "wilson95": [
+            0.31812331920553394,
+            0.3239104319205086
+          ]
+        },
+        "1024": {
+          "hits": 33981,
+          "trials": 100000,
+          "p_union": 0.33981,
+          "se_binomial": 0.0014977955931968821,
+          "wilson95": [
+            0.33688057791221476,
+            0.3427517288807947
+          ]
+        }
+      },
+      "implementation-order": {
+        "128": {
+          "hits": 5049,
+          "trials": 100000,
+          "p_union": 0.05049,
+          "se_binomial": 0.000692392662439457,
+          "wilson95": [
+            0.04915011861202358,
+            0.05186441554445084
+          ]
+        },
+        "256": {
+          "hits": 9734,
+          "trials": 100000,
+          "p_union": 0.09734,
+          "se_binomial": 0.0009373629201115223,
+          "wilson95": [
+            0.0955182400361678,
+            0.0991926948116576
+          ]
+        },
+        "512": {
+          "hits": 18609,
+          "trials": 100000,
+          "p_union": 0.18609,
+          "se_binomial": 0.001230692942614038,
+          "wilson95": [
+            0.18368996060519555,
+            0.18851415591514636
+          ]
+        },
+        "768": {
+          "hits": 26713,
+          "trials": 100000,
+          "p_union": 0.26713,
+          "se_binomial": 0.0013991839160739377,
+          "wilson95": [
+            0.2643966332603826,
+            0.2698812572626718
+          ]
+        },
+        "955": {
+          "hits": 32101,
+          "trials": 100000,
+          "p_union": 0.32101,
+          "se_binomial": 0.0014763555801364386,
+          "wilson95": [
+            0.31812331920553394,
+            0.3239104319205086
+          ]
+        },
+        "1024": {
+          "hits": 33981,
+          "trials": 100000,
+          "p_union": 0.33981,
+          "se_binomial": 0.0014977955931968821,
+          "wilson95": [
+            0.33688057791221476,
+            0.3427517288807947
+          ]
+        }
+      },
+      "fixed-random-order": {
+        "128": {
+          "hits": 4953,
+          "trials": 100000,
+          "p_union": 0.04953,
+          "se_binomial": 0.0006861252006740461,
+          "wilson95": [
+            0.048202437774691444,
+            0.05089217013495912
+          ]
+        },
+        "256": {
+          "hits": 9837,
+          "trials": 100000,
+          "p_union": 0.09837,
+          "se_binomial": 0.0009417714324611891,
+          "wilson95": [
+            0.09653956074707898,
+            0.10023129496973449
+          ]
+        },
+        "512": {
+          "hits": 18731,
+          "trials": 100000,
+          "p_union": 0.18731,
+          "se_binomial": 0.0012337948123573872,
+          "wilson95": [
+            0.1849038346139929,
+            0.1897401881783543
+          ]
+        },
+        "768": {
+          "hits": 26737,
+          "trials": 100000,
+          "p_union": 0.26737,
+          "se_binomial": 0.0013995830918527132,
+          "wilson95": [
+            0.2646358417203218,
+            0.27012203036443866
+          ]
+        },
+        "955": {
+          "hits": 32099,
+          "trials": 100000,
+          "p_union": 0.32099,
+          "se_binomial": 0.0014763313310364988,
+          "wilson95": [
+            0.3181033674982861,
+            0.323890385164281
+          ]
+        },
+        "1024": {
+          "hits": 33981,
+          "trials": 100000,
+          "p_union": 0.33981,
+          "se_binomial": 0.0014977955931968821,
+          "wilson95": [
+            0.33688057791221476,
+            0.3427517288807947
+          ]
+        }
+      }
+    }
+  },
+  "pair_diagnostics": {
+    "rotation_count": 954,
+    "first_order_np": 0.3853634175442076,
+    "pair_intersection_sum": 0.07210702449557163,
+    "bonferroni_lower": 0.31325639304863595,
+    "bonferroni_upper": 0.3853634175442076,
+    "num_positive_shift_classes": 28
+  },
+  "controls": {
+    "exact_small_control": {
+      "case": "n16_h6_zeta4_hg0_periodic",
+      "exact_hit_probability": 0.4405594405594406,
+      "expected_from_v101": 0.4405594405594406,
+      "independence": 0.8593719972661409,
+      "pass": true
+    }
+  },
+  "environment": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "platform": "macOS-27.0.1-arm64-arm-64bit"
+  }
+}

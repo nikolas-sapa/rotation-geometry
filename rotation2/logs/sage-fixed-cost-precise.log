@@ -1,0 +1,20 @@
+rop float 1823285428840489.5 log2 50.695461851137914
+red float 912239439423529.5 log2 49.69640587291248
+svp repr 911045989416960
+beta repr 54
+eta repr 2
+zeta repr 809
+|S| repr 1307344
+h_ repr 2
+prob_babai repr 0.85
+d repr 428
+prob float 0.27198059209183156 log2 -1.8784243871317536
+single_prob float 0.27198059209183156 log2 -1.8784243871317536
+repetitions repr 15
+pre_repeat_red_log2 45.78951527730396
+Traceback (most recent call last):
+  File "<stdin>", line 14, in <module>
+  File "sage/structure/element.pyx", line 494, in sage.structure.element.Element.__getattr__
+  File "sage/structure/element.pyx", line 507, in sage.structure.element.Element.getattr_from_category
+  File "sage/cpython/getattr.pyx", line 362, in sage.cpython.getattr.getattr_from_other_class
+AttributeError: 'sage.rings.rational.Rational' object has no attribute 'log2'. Did you mean: 'log'?

@@ -1,0 +1,16 @@
+FIXED_COST_BEGIN
+         rop: ≈2^50.7
+         red: ≈2^49.7
+         svp: ≈2^49.7
+           β:       54
+           η:        2
+           ζ:      809
+         |S|: ≈2^20.3
+          h_:        2
+  prob_babai:    0.850
+           d:      428
+        prob:    0.272
+ single_prob:    0.272
+           ↻:       15
+FIXED_COST_END
+keys ['beta', 'd', 'eta', 'h_', 'prob', 'prob_babai', 'red', 'repetitions', 'rop', 'single_prob', 'svp', 'zeta', '|S|']
