@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\emergencystretch=1.5em
+
+\newtheorem{observation}{Observation}
+\newtheorem{finding}{Finding}
+
+\title{Rotation Geometry in Implementations of Hybrid Attacks on Ring/Module-LWE:\\An Implementation Reality Audit}
+\author{Nikolas Sapalidis}
+\date{December 2025}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Cost estimators for rotation-amplified hybrid attacks on sparse Ring/Module-LWE price the amplified hit probability with the independent-union formula $1-(1-p)^n$. Prior work established that this formula is mathematically false but operationally exact-or-absorbed for random dropped-column implementations, while structured (contiguous/periodic) layouts lose 5--8 bits of attack cost end-to-end. That result left one decisive question open: does any real hybrid-attack implementation actually use structured coordinate geometry? We answer it by auditing 23 pinned upstream targets spanning the attack, simulation, estimator, and parameter-selection ecosystem: the Hou--Jiang rotation-exploiting GPU attack, the Pulles GPU primal hybrid lineage, Ogilvie's \texttt{mlwe-hybrids} simulations, the \texttt{g6k} hybrid artifact, the coded dual attack verification harness, four estimator lineages, and the parameter-selection tooling of OpenFHE, HElib, Lattigo, and SEAL. Every coordinate-selection and rotation-ordering logic found is classified as random, pseudorandom, structured, or adaptive, with file, line, and commit evidence. The verdict is negative in the strong sense: no audited production rotation-exploiting implementation uses structured or adaptive dropped-coordinate geometry. The only rotation-exploiting attack implementation in the wild chooses fresh random columns per iteration and scans all rotations exhaustively; its secret-dependent column selection exists solely inside an oracle validation harness that no real attacker can instantiate. Two genuinely structured layouts do exist in the ecosystem, a contiguous guessed suffix in the \texttt{g6k} hybrid and a contiguous FFT/lattice split in the coded dual attack, but neither implements rotation amplification, so the measured 5--8 bit boundary remains a counterfactual. If those engineering layouts are ever composed with rotation amplification, the boundary becomes live with no further mathematical obstruction. We additionally formalize the adaptive-geometry frontier, in which coordinate selection depends on public samples or decoding transcripts, and show it lies outside the static absorption theorem while being absent from every audited production path. Finally, we publish a machine-readable estimator archaeology registry mapping which cost estimates assume rotation independence, which silently cap rotation counts, and which ignore rotations entirely. No published cost row requires correction, and no deployed parameter set is shown to be weaker than believed.
+\end{abstract}
+
+\section{Introduction}
+
+Rotation-amplified hybrid attacks on sparse Ring/Module-LWE secrets price their success probability with the independent-union formula
+\begin{equation}\label{eq:indep}
+P(\text{at least one of } n \text{ rotations hits}) \;=\; 1-(1-p)^n .
+\end{equation}
+The first two parts of this research program established, respectively, that the rotation hit events are not independent \cite{rotationv1}, and that the error is operationally exact-or-absorbed for random dropped-column implementations while structured layouts lose $5.06$ bits (at ring degree $n=1024$) to $7.96$ bits (at $n=32768$) of attack cost end-to-end \cite{rotation2}. The second result ended with an explicit open problem, quoted from its discussion section: ``Future work should audit real attack implementations for structured coordinate ordering; the present audit bounds the risk but does not measure what deployed code actually does.''
+
+This paper is that audit. The question is decisive for the interpretation of the whole program. If some real implementation, benchmark harness, or parameter-selection artifact enumerates dropped coordinates or rotations in structured order, then published security estimates for the parameters it touches are wrong in a direction and magnitude that the prior work measured but could not attribute. If none does, the boundary is confirmed as purely theoretical, the negative audit is complete, and Eq.~\eqref{eq:indep} stands as an implementation assumption that the ecosystem happens to satisfy. Either outcome is publishable; only the audit can decide which.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item \textbf{A pinned implementation audit registry.} Twenty-three upstream targets spanning attack implementations, simulation harnesses, estimator lineages, and FHE parameter-selection artifacts, cloned at recorded commits and classified by coordinate geometry and rotation ordering, with file/line/commit evidence for every classification.
+\item \textbf{A negative verdict with positive resolution.} No audited production rotation-exploiting implementation uses structured or adaptive dropped-coordinate geometry. The one rotation-exploiting attack implementation in the wild, Hou and Jiang's enhanced hybrid attack, re-randomizes its dropped columns every iteration and scans all ring rotations exhaustively.
+\item \textbf{Two structured negative controls.} The \texttt{g6k} hybrid artifact guesses a contiguous terminal coordinate suffix, and the coded dual attack verification harness splits contiguous FFT and lattice coordinate blocks. Both are exactly the layout family the boundary analysis warns about, and both are operationally inert for rotation geometry because neither implements rotation amplification. They demonstrate that structured engineering layouts do arise in practice, and hence that the composition risk is real rather than hypothetical.
+\item \textbf{An oracle-path clarification.} The enhanced attack's secret-dependent column selection, a superficially alarming adaptive-geometry candidate, is confined to the \texttt{--correct} oracle validation mode. It is a test harness capability, not an attacker capability, and must not be cited as evidence of adaptive geometry in production attack paths.
+\item \textbf{An adaptive-geometry formalization.} We model coordinate selection as a random variable correlated with the hit events, separate the oracle-adaptive case (which trivially breaks absorption) from the posterior-correlated adaptive case (which lies outside the static theorem), and confirm that no audited production path instantiates either.
+\item \textbf{A public estimator archaeology registry.} A machine-readable map of which cost estimates assume rotation independence, which silently cap the rotation count by cost balancing, and which ignore rotations entirely, covering the Hou--Jiang enhanced estimator, Ogilvie's \texttt{RotPrimalHybrid}, the Pulles MLWE primal-meet branch, \texttt{rlwe-params}, legacy NTRU estimators, mainline lattice-estimator, and the OpenFHE parameter generator.
+\end{enumerate}
+
+\paragraph{Scope.} This is not a break of ML-KEM, ML-DSA, or any FHE parameter set, and it identifies no vulnerable deployed implementation. It is a measurement of what the implementation ecosystem actually does, closing the gap between a cost-model analysis and the code the cost models describe.
+
+\section{Background}
+
+\paragraph{The boundary the audit tests.} In a ring of degree $n$, a hybrid attack that guesses $\zeta$ secret coordinates can repeat its decoding attempt across the $n$ cyclic rotations of the secret, succeeding if any rotation leaves few enough nonzero coefficients inside the dropped set. Rotation-II \cite{rotation2} measured the consequence of geometry for this amplification end-to-end: implementations that choose the dropped set uniformly at random sit at or slightly better than Eq.~\eqref{eq:indep} in every probabilistic regime, because either the union is dominated by the geometry-independent first-order term $np$ (anti-saturated regime) or integer repetition thresholds quantize away small deviations (saturated regime). Contiguous layouts invert the picture: pair correlations inflate by up to $2.3\times 10^{14}$ relative to independence, the union expansion collapses, and end-to-end attack cost rises by $+5.06$ bits at $n{=}1024$ and $+7.96$ bits at $n{=}32768$, growing with ring degree. Independence is therefore not a theorem but a silent implementation assumption. Whether that assumption holds in practice is an empirical question about code, and it is the question this audit answers.
+
+\paragraph{What structured means.} Coordinate selection is \emph{structured} when the dropped positions are determined by index layout rather than fresh randomness: contiguous windows, terminal or initial segments, periodic strides, sorted or secret-correlated orderings. Rotation ordering is structured when a scan selects a structured subset or prefix of the $n$ rotations rather than all of them or a random subset. Selection is \emph{adaptive} when it depends on the observed secret, the public samples, or the outcomes of earlier decoding attempts. Randomized selection re-seeded per iteration is the implementation family Eq.~\eqref{eq:indep} prices faithfully.
+
+\section{Audit method}
+
+\paragraph{Target selection.} Twenty-three targets in four categories. (1) \emph{Attack implementations}: the Hou--Jiang \texttt{enhanced\_hybrid\_attack} (\texttt{d60cac0}), the Pulles \texttt{GPUPrimalHybrid} (\texttt{0798485}) and its public variant \texttt{plvie/LWE\_attack} (\texttt{9b45d7e}), the \texttt{g6k} hybrid artifact (\texttt{bd72687}), and the coded dual attack verification code (\texttt{e2104ca}). (2) \emph{Simulation and estimation harnesses}: Ogilvie's \texttt{mlwe-hybrids} (\texttt{a92f335}) primal and dual rotation simulations. (3) \emph{Estimator lineages}: the Hou--Jiang enhanced lattice-estimator fork (\texttt{f8968ad}), mainline lattice-estimator (\texttt{67e4e7d}), four Pulles primal-meet estimator branches, \texttt{rlwe-params} (\texttt{11ebc9c}), the Curtis hybrid-decoding estimators, the Son--Cheon sparse estimator, and the Wunderer/Player lineage. (4) \emph{Parameter-selection artifacts}: OpenFHE development tree and its lattice-estimator-based parameter generator, HElib, Lattigo, and SEAL. All clones are pinned; the full provenance table with commit hashes, dates, and roles is machine-readable in \texttt{rotation3/data/audit\_targets.json}.
+
+\paragraph{Classification.} For each target we extracted the exact coordinate-selection and rotation-ordering logic and classified it on two axes: coordinate geometry (random / pseudorandom / structured / adaptive) and rotation exploitation (exhaustive scan / sampled rotations / none). Classification is evidence-based: every verdict cites file and line at the pinned commit. Estimator-only artifacts that never instantiate coordinates are classified by their rotation-probability model rather than by geometry.
+
+\paragraph{Integrity constraints.} The audit is source-based and reproducibility-first: shallow clones at pinned commits, machine-readable outputs, and a SHA-256 manifest over all delivered artifacts. Structured ordering chosen for engineering reasons is treated as measurement target, not malpractice. No claim of implementation insecurity is made without end-to-end cost recomputation, and no recomputation was triggered because no structured rotating implementation was found.
+
+\section{Results}
+
+\subsection{The rotation-exploiting implementation is random}
+
+The only production attack implementation found that exploits ring rotations is Hou and Jiang's \texttt{enhanced\_hybrid\_attack} \cite{houjiang26}. Three facts decide its classification, all at the pinned commit:
+
+\begin{enumerate}
+\item \emph{Fresh random geometry per iteration.} \texttt{enhanced\_attack.py} lines 568--573 draw dropped columns as subsets of \texttt{np.random.default\_rng(seed).permutation(n)}, and lines 576--592 pass \texttt{seed=iteration}, so the coordinate geometry is re-randomized across outer iterations rather than fixed or structured. The subsets are sorted after sampling, but sorting is canonical storage order and does not correlate positions with indices.
+\item \emph{Exhaustive rotation scan.} Lines 779--849 construct every rotation index \texttt{rotind in range(n)} before the multi-target solving stage. The scan is sequential because it is exhaustive: ordering an exhaustive scan selects nothing.
+\item \emph{The secret-dependent path is an oracle harness.} Lines 595--621, inside \texttt{drop\_and\_solve\_correct\allowbreak\_guess}, construct dropped columns using knowledge of the secret. This path is reachable only through the \texttt{--correct} validation mode, whose purpose is to verify the solver on a forced correct guess. It is not instantiated in any attack execution and cannot be instantiated by a real attacker, who does not know the secret. We flag it explicitly because it is the kind of line a superficial audit would misread as adaptive geometry.
+\end{enumerate}
+
+\begin{finding}[the central negative result]\label{find:central}
+Every production rotation-exploiting attack path audited uses fresh random dropped-coordinate geometry with an exhaustive rotation scan. The static absorption results of Rotation-II apply to it unchanged, and no published rotation-amplified cost row requires correction.
+\end{finding}
+
+\subsection{Simulations and the GPU attack lineage}
+
+Ogilvie's \texttt{mlwe-hybrids} primal simulation searches guessing weights and evaluates hit probabilities over rotation sets \cite{ogilvie26}. Its guessing sets are drawn with \texttt{np.random.choice(key\_length, size=zeta, replace=False)} and cyclically rotated through all positions, comparing observed probabilities against the independence heuristic: random geometry, exhaustive rotations. The dual simulation draws random sets and random rotation indices rather than structured ones. In the GPU primal hybrid lineage (\texttt{GPUPrimalHybrid} and the \texttt{plvie} variant), \texttt{pick\_columns\_fast} and its ternary counterpart select coordinates as \texttt{rng.permutation(n)[:m]}; the secret-aware logic present in the testing file is commented out or confined to test scaffolding, and the active fallback is uniform random coordinate choice. These implementations do not exploit rotations at all, so even structured geometry in them would sit outside the rotation union model. Their geometry is random regardless.
+
+\subsection{The structured negative controls}\label{sec:controls}
+
+Two genuinely structured layouts exist in the ecosystem, and they matter precisely because they prove structured engineering choices are realistic:
+
+\begin{itemize}
+\item \textbf{\texttt{g6k\_hybrid}} (\texttt{hybrid\_attack.py}, lines 129 and 184): the target vector is split as \texttt{t[:-n\_guess\allowbreak\_coord]} and \texttt{t[-n\_guess\_coord:]}, so the guessed coordinates form a contiguous terminal suffix, the maximal-overlap layout for small cyclic shifts.
+\item \textbf{Coded dual attack} (\texttt{Algorithm.py}, lines 69--71 and 168--170): the first \texttt{n\_fft} columns form the FFT block and the following \texttt{n\_lat} columns the lattice block, a contiguous prefix/suffix split.
+\end{itemize}
+
+Neither implements rotation amplification. The \texttt{g6k} hybrid performs no cyclic rotation scan, and the coded dual attack's structure serves the FFT/lattice decomposition rather than rotation reuse. They are therefore operationally inert for rotation geometry, and we use them as negative controls: if the audit's classification pipeline had failed to detect structured layouts, these two artifacts would have been misclassified, and they were not.
+
+\begin{finding}[the composition risk is concrete, not hypothetical]\label{find:composition}
+Structured contiguous layouts already exist in production-adjacent hybrid-attack code for engineering reasons. Rotation amplification already exists in production attack code. The two have never been composed in any audited artifact, but nothing architectural prevents the composition. If a future implementation guesses a contiguous suffix and amplifies it across cyclic rotations, it lands directly in the measured $+5$ to $+8$ bit loss regime with no further mathematical obstruction.
+\end{finding}
+
+\subsection{Parameter-selection artifacts}
+
+OpenFHE's parameter-generation tooling explicitly denies all hybrid attack variants (\texttt{bdd\_hybrid}, \texttt{bdd\_mitm\_hybrid}, \texttt{dual\_hybrid}, \texttt{dual\_mitm\_hybrid}) and minimizes security over the remaining attack families, so rotation amplification enters none of its generated estimates. HElib, Lattigo, and SEAL ship no local rotation-union cost model. The FHE parameter ecosystem therefore does not currently price rotation amplification into its published tables at all, a different exposure from mispricing it: should estimator maintainers add rotation-amplified hybrids to these pipelines, the geometry assumptions of whichever implementation they model become load-bearing.
+
+\subsection{Summary table}
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Artifact & Rotation role & Coordinate geometry & Verdict \\
+\midrule
+\texttt{enhanced\_hybrid\_attack} & exhaustive scan, multi-target & random per iteration & faithful to independence \\
+\texttt{mlwe-hybrids} primal sim. & exhaustive rotations & random guessing set & random geometry \\
+\texttt{mlwe-hybrids} dual sim. & random rotation per subset & random sets/rotations & random geometry \\
+\texttt{GPUPrimalHybrid}, \texttt{plvie} & none & random pseudorandom subset & outside rotation union \\
+\texttt{g6k\_hybrid} & none & contiguous terminal suffix & structured, nonrotating \\
+CodedDualAttack harness & none & contiguous prefix/suffix split & structured, nonrotating \\
+estimator lineages & model-level rotation counting & none (estimator only) & independence model only \\
+OpenFHE generator & hybrids denied & no attack geometry & ignores rotations \\
+HElib, Lattigo, SEAL & no local rotation model & no attack geometry & no rotation model \\
+\bottomrule
+\end{tabular}
+\caption{Classification of audited artifacts. The only rotation-exploiting production attack path is random; the only structured layouts are nonrotating.}
+\end{table}
+
+\section{Estimator archaeology}
+
+The audit's second registry maps how each estimator lineage prices rotation amplification, independent of any implementation. Highlights:
+
+\begin{itemize}
+\item \textbf{Hou--Jiang enhanced estimator}: independence over a cost-balanced rotation count, $\mathrm{bound} = \min(\deg_{\mathrm{ring}}, \lfloor C_{\mathrm{BKZ}}/C_{\mathrm{SVP}}\rfloor + 1)$. Rotations are added only while repeated guessing remains cheaper than reduction; in the benchmark row the cap binds near 954 of 1024 rotations. Which rotations are counted is unspecified. This silent cap is the same modeling decision Rotation-II flagged; the archaeology confirms it is structural to the estimator, not a row artifact.
+\item \textbf{Ogilvie \texttt{RotPrimalHybrid}}: independence over all $\mathrm{poly\_degree}$ rotations, no cap.
+\item \textbf{Pulles MLWE primal-meet branch}: independence over all $\mathrm{ringdeg}$ rotations, explicitly commented in source, with meet repetition count multiplied by the full ring degree.
+\item \textbf{\texttt{rlwe-params}}: inherits whichever backend estimator row is selected, so its rotation model is backend-dependent and must be read per-row.
+\item \textbf{Legacy NTRU estimators} (Wunderer/Player lineage): assume $n - t$ good rotations under independence, with an explicit rotation-count parameter in the quantum hybrid variant.
+\item \textbf{Mainline lattice-estimator}: the NTRU helper carries an independence option; ordinary LWE hybrid rows do not exploit rotations.
+\item \textbf{OpenFHE parameter generator}: denies hybrid attacks entirely; rotations absent by construction.
+\end{itemize}
+
+The full machine-readable registry, with per-row evidence and source citations, is published as \texttt{estimator\_archaeology\_registry.json} under \texttt{rotation3/data/}. Its purpose is community infrastructure: anyone quoting a hybrid cost estimate can now look up which rotation model produced it.
+
+\begin{observation}[a documentation gap, not an error]
+The capped/uncapped split means two published lineages price the same amplification differently, one charging a cost-balanced subset of rotations and the other charging the full degree. Neither paper documents the difference. Since the audit establishes that real rotating implementations scan exhaustively, the uncapped model is closer to what the implementation does, while the capped model is closer to what a cost-optimizing attacker would do. These are not the same attacker, and the distinction is currently invisible in published rows.
+\end{observation}
+
+\section{The adaptive-geometry frontier}
+
+Rotation-II's absorption theorem is static: it assumes the dropped-coordinate distribution is independent of the secret. The audit encountered one mechanism that violates this assumption and one that merely appears to.
+
+\paragraph{Oracle adaptivity trivially breaks absorption.} If coordinate selection can depend on the secret, the attacker places dropped columns where the nonzeros are and the hit probability ceases to be a small constant. The enhanced attack's \texttt{--correct} harness does exactly this by construction. This establishes the boundary formally, adaptivity can destroy every conclusion of the static analysis, while carrying no attacker meaning, because a real attacker cannot condition on the secret.
+
+\paragraph{Posterior-correlated adaptivity is the real frontier.} A stronger non-oracle attacker selects coordinates using information available before decoding: the public samples, or the transcripts of failed decoding attempts. In that case the geometry becomes a random variable correlated with the hit events, and the static theorem does not apply, not because it is false but because its independence precondition is not instantiated. Whether posterior-correlated selection can actually improve on random geometry enough to matter end-to-end is an open problem: the information available pre-decoding is weak, the search space of coordinate subsets is large, and the hit events are rare. Nothing in the audited ecosystem attempts it.
+
+\begin{finding}[adaptive geometry is absent from practice]
+Across all 23 audited targets, the only secret-conditioned coordinate selection is the oracle validation harness described above. Every production path seeds its geometry independently of the secret, so the static absorption results govern every audited implementation. Adaptive geometry is a frontier research question, not a correction to any published estimate.
+\end{finding}
+
+\section{Discussion}
+
+\paragraph{Verdict.} The implementation reality audit closes the open question of the rotation-geometry program. Random rotating implementations are faithful to the independence model in practice. Structured layouts exist in the wider hybrid ecosystem, but only in nonrotating attack paths. Adaptive geometry exists only inside oracle test harnesses. Consequently no published rotation-amplified cost estimate requires correction, and the 5--8 bit structured-layout loss remains a precisely measured counterfactual boundary rather than a live exposure. Eq.~\eqref{eq:indep} is confirmed as an implementation assumption that the ecosystem currently satisfies.
+
+\paragraph{Why this negative result is load-bearing.} The audit transforms the interpretation of the boundary result. Before it, the 5--8 bit loss was a warning about an unmeasured population. After it, the warning has a precise shape: the dangerous composition, structured layouts times rotation amplification, is one engineering decision away at all times, because both ingredients already exist separately in production-adjacent code. The negative audit is therefore not the end of the story but its monitoring baseline.
+
+\paragraph{Recommendations.}
+(1) Implementations that exploit rotation amplification should document their coordinate-selection randomness explicitly; the enhanced attack's re-seeding per iteration is the correct reference behavior.
+(2) Nonrotating implementations with structured layouts, the \texttt{g6k} suffix guess being the clearest case, should document that the layout is safe \emph{because} the implementation does not rotate, so that future contributors do not add rotation amplification on top of a contiguous layout unknowingly.
+(3) Estimator documentation should state which rotation model each row uses, including the Hou--Jiang cost-balancing cap and which rotations it counts.
+(4) Parameter-selection pipelines that currently deny hybrid attacks should record why, so that future inclusion of rotation-amplified hybrids triggers an explicit geometry review.
+(5) Re-audit when the ecosystem moves: new GPU/FPGA implementations with memory-layout-driven coordinate ordering are the most likely place for the dangerous composition to appear, since coalesced access patterns reward contiguous indexing.
+
+\paragraph{Limitations.} The audit is source-based; proprietary or unpublished attack code cannot be audited, and state-level or commercial cryptanalytic implementations are outside its reach. Historical Bitbucket submodules of the classic hybrid-attacks lineage could not be recovered at exact pins, though this does not affect conclusions because those estimators do not implement cyclic rotation geometry. Vendor libraries were audited for parameter and estimator coordinate enumeration, not line-by-line for unrelated homomorphic evaluation rotations, which are a different object entirely. The adaptive frontier analysis is a formal boundary, not a quantitative attack: measuring how much posterior-correlated selection could gain is future work.
+
+\section{Reproducibility}
+
+All audit artifacts, registries, and reports are public at \url{https://github.com/nikolas-sapa/rotation-geometry} (release v3.0.1, archived at \url{https://doi.org/10.5281/zenodo.25238770}). Target provenance with pinned commits in \texttt{audit\_targets.json}; the implementation registry, estimator archaeology registry, structured-case analysis, and adaptive-geometry analysis as machine-readable JSON in the same directory (\texttt{rotation3/data/}); the human-readable audit report in \texttt{rotation3/reports/}; a SHA-256 manifest over all outputs in \texttt{verification\_manifest.json}. Part one of this program is archived at \url{https://doi.org/10.5281/zenodo.25014883}; part two is submitted concurrently as \cite{rotation2}.
+
+\begin{thebibliography}{9}
+\bibitem{rotationv1} N.~Sapalidis. Rotations Are Not Independent. Zenodo, 2025. \url{https://doi.org/10.5281/zenodo.25014883}
+\bibitem{rotation2} N.~Sapalidis. Rotation Geometry in Cost Models for Hybrid Attacks on Ring/Module-LWE: An End-to-End Audit. IACR Cryptology ePrint Archive, submitted December 2025. Public artifact: \url{https://github.com/nikolas-sapa/rotation-geometry}, release v2.0.0.
+\bibitem{houjiang26} Z.~Hou, H.~Jiang. Enhanced hybrid attacks on sparse secrets. IACR ePrint 2026/366.
+\bibitem{ogilvie26} T.~Ogilvie. Careful with the ring: MLWE hardness gaps. IACR ePrint 2026/279.
+\bibitem{howgrave2007hybrid} N.~Howgrave-Graham. A hybrid lattice-reduction and meet-in-the-middle attack against NTRU. CRYPTO 2007.
+\bibitem{murphyplayer19} J.~Murphy, R.~Player. A hybrid attack on sparse and ternary LWE. 2019.
+\bibitem{g6khybrid} E.~Kirshanova et al. \texttt{g6k\_hybrid} artifact. \url{https://github.com/ElenaKirshanova/g6k_hybrid}, commit \texttt{bd72687}.
+\bibitem{codeddual} T.~Ogilvie. Coded dual attack verification artifact. \url{https://github.com/TabOg/CodedDualAttack}, commit \texttt{e2104ca}.
+\end{thebibliography}
+
+\end{document}
