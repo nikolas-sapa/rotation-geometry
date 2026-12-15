@@ -1,0 +1,502 @@
+{
+  "classification_version": "2026-12-15",
+  "entries": [
+    {
+      "adaptive_secret_dependence": "oracle_validation_only",
+      "affected_rotation_cost_rows": false,
+      "artifact_type": "rotation-exploiting GPU attack implementation",
+      "assessment": "Production attack geometry is uniform random dropped columns plus all rotations. Sorting is canonical storage, not structure; sequential ordering is exhaustive and therefore creates no subset geometry. Secret-dependent geometry exists only in an oracle test harness, not the attack.",
+      "commit": "d60cac04dea5a397b8489cce7171f3fe38b277d8",
+      "coordinate_selection": "random_pseudorandom_uniform_subset",
+      "evidence": [
+        {
+          "file": "enhanced_attack.py",
+          "lines": "568-573",
+          "note": "pick_columns uses np.random.default_rng(seed).permutation(n), then sorted random subsets"
+        },
+        {
+          "file": "enhanced_attack.py",
+          "lines": "576-592",
+          "note": "drop_and_solve chooses fresh random k columns with seed=iteration"
+        },
+        {
+          "file": "enhanced_attack.py",
+          "lines": "779-849",
+          "note": "for rotind in range(n) constructs every rotated target before multi-target solving"
+        },
+        {
+          "file": "enhanced_attack.py",
+          "lines": "595-621",
+          "note": "drop_and_solve_correct_guess selects columns using the secret, but this is the --correct oracle validation path"
+        }
+      ],
+      "id": "identitymapping/enhanced_hybrid_attack:enhanced_attack.py",
+      "rotation_order": "exhaustive_sequential",
+      "rotation_role": "uses all ring rotations as multi-target decoding instances",
+      "structured_geometry_in_rotation_pipeline": false
+    },
+    {
+      "adaptive_secret_dependence": "oracle_validation_only",
+      "affected_rotation_cost_rows": false,
+      "artifact_type": "non-rotating GPU attack implementation variants inherited from Pulles",
+      "assessment": "No ring-rotation amplification in these variants; coordinate geometry is not part of a rotation union.",
+      "commit": "d60cac04dea5a397b8489cce7171f3fe38b277d8",
+      "coordinate_selection": "random_pseudorandom_uniform_subset",
+      "evidence": [
+        {
+          "file": "attack.py",
+          "lines": "403-424",
+          "note": "random permutation, sorted random subsets, seed=iteration"
+        },
+        {
+          "file": "attack.py",
+          "lines": "435-452",
+          "note": "secret-conditioned correct-guess test path only"
+        }
+      ],
+      "id": "identitymapping/enhanced_hybrid_attack:attack.py_and_variants",
+      "rotation_order": "not_applicable",
+      "rotation_role": "none",
+      "structured_geometry_in_rotation_pipeline": false
+    },
+    {
+      "adaptive_secret_dependence": "oracle_validation_or_disabled_debug_only",
+      "affected_rotation_cost_rows": false,
+      "artifact_type": "GPU Guess+Verify attack implementation",
+      "assessment": "Base implementation randomizes coordinates and does not rotate.",
+      "commit": "07984853d35e800b29f5201cb48d5d4c948767ed",
+      "coordinate_selection": "random_pseudorandom_uniform_subset",
+      "evidence": [
+        {
+          "file": "attack.py",
+          "lines": "409-451",
+          "note": "random permutation columns; secret-conditioned correct-guess path is validation only"
+        },
+        {
+          "file": "attack_testing.py",
+          "lines": "1785-1855",
+          "note": "random kept columns; secret mask aborts invalid trials, oracle construction only commented out"
+        }
+      ],
+      "id": "ludopulles/GPUPrimalHybrid",
+      "rotation_order": "not_applicable",
+      "rotation_role": "none",
+      "structured_geometry_in_rotation_pipeline": false
+    },
+    {
+      "adaptive_secret_dependence": "oracle_or_disabled_debug_only",
+      "affected_rotation_cost_rows": false,
+      "artifact_type": "GPU primal hybrid attack fork",
+      "assessment": "Random non-rotating implementation.",
+      "commit": "9b45d7ef20d42de5b92da8d221f718f51178eb74",
+      "coordinate_selection": "random_pseudorandom_uniform_subset",
+      "evidence": [
+        {
+          "file": "attack_for_benchmark.py",
+          "lines": "450-465",
+          "note": "rng.permutation selects random kept columns"
+        },
+        {
+          "file": "attack_testing.py",
+          "lines": "1785-1855",
+          "note": "random columns; secret used only for testing/early abort"
+        }
+      ],
+      "id": "plvie/LWE_attack",
+      "rotation_order": "not_applicable",
+      "rotation_role": "none",
+      "structured_geometry_in_rotation_pipeline": false
+    },
+    {
+      "adaptive_secret_dependence": "none",
+      "affected_rotation_cost_rows": false,
+      "artifact_type": "rotation probability simulation, not full attack",
+      "assessment": "The simulation explicitly chooses a random guessing set; no structured implementation geometry.",
+      "commit": "a92f335665eef69927d2d8f49832bd595a6dac32",
+      "coordinate_selection": "random_uniform_subset_per_trial",
+      "evidence": [
+        {
+          "file": "simulations/primal/simulate_probabilities.py",
+          "lines": "24-33",
+          "note": "random key support and random guessing set"
+        },
+        {
+          "file": "simulations/primal/simulate_probabilities.py",
+          "lines": "41-56",
+          "note": "cyclic +1 rotations scanned until all n or weight zero"
+        }
+      ],
+      "id": "TabOg/mlwe-hybrids:primal probability simulation",
+      "rotation_order": "exhaustive_sequential",
+      "rotation_role": "exhaustively scans all cyclic rotations",
+      "structured_geometry_in_rotation_pipeline": false
+    },
+    {
+      "adaptive_secret_dependence": "none",
+      "affected_rotation_cost_rows": false,
+      "artifact_type": "dual probability simulation, not full attack",
+      "assessment": "Simulation geometry is random, not structured.",
+      "commit": "a92f335665eef69927d2d8f49832bd595a6dac32",
+      "coordinate_selection": "random_uniform_subset",
+      "evidence": [
+        {
+          "file": "simulations/dual/simulate_probabilities.py",
+          "lines": "120-128",
+          "note": "random fixed columns, random subsets, random rotation indices"
+        },
+        {
+          "file": "simulations/dual/simulate_probabilities.py",
+          "lines": "131-139",
+          "note": "rotates subset indices and tests zeroness"
+        }
+      ],
+      "id": "TabOg/mlwe-hybrids:dual probability simulation",
+      "rotation_order": "random_rotation_indices",
+      "rotation_role": "random rotation per random subset",
+      "structured_geometry_in_rotation_pipeline": false
+    },
+    {
+      "adaptive_secret_dependence": "none",
+      "affected_rotation_cost_rows": false,
+      "artifact_type": "dual attack verification/experimental harness",
+      "assessment": "This is a genuine structured coordinate layout, but the harness does not use rotation amplification. It is therefore not an affected Rotation-II row and requires no corrected cost row. It is a negative control proving the audit can detect structured layouts.",
+      "commit": "e2104ca50a293ed09b8fcec703cd2b143d21bee8",
+      "coordinate_selection": "structured_contiguous_prefix_suffix_split",
+      "evidence": [
+        {
+          "file": "verifyModel/ScoreExperimentalDistribution/Algorithm.py",
+          "lines": "69-71",
+          "note": "A_fft is columns 0..n_fft-1 and A_lat is the following contiguous suffix"
+        },
+        {
+          "file": "verifyModel/ScoreExperimentalDistribution/Algorithm.py",
+          "lines": "168-170",
+          "note": "same contiguous split in target-value experiment"
+        }
+      ],
+      "id": "TabOg/CodedDualAttack verification harness",
+      "rotation_order": "not_applicable",
+      "rotation_role": "none in shipped harness",
+      "structured_geometry_in_rotation_pipeline": false,
+      "structured_geometry_outside_rotation_pipeline": true
+    },
+    {
+      "adaptive_secret_dependence": "none",
+      "affected_rotation_cost_rows": false,
+      "artifact_type": "G6K hybrid attack artifact implementation",
+      "assessment": "A real hybrid implementation does use a contiguous suffix for guessed coordinates. Because it has no cyclic rotation amplification, this layout is operationally inert for the Rotation-II question. If this layout were transplanted into a rotating attack it would be exactly the dangerous contiguous boundary.",
+      "commit": "bd72687b2ebbaff16fb692259f83b327bbcd9586",
+      "coordinate_selection": "structured_contiguous_suffix",
+      "evidence": [
+        {
+          "file": "hybrid_attack.py",
+          "lines": "129",
+          "note": "target split into t[:-n_guess_coord] and terminal t[-n_guess_coord:]"
+        },
+        {
+          "file": "hybrid_attack.py",
+          "lines": "184",
+          "note": "same terminal suffix split in debug/batch variant"
+        },
+        {
+          "file": "run_prog_hyb.py",
+          "lines": "133-146",
+          "note": "terminal guessed coordinates passed into alg_3_debug_v2"
+        }
+      ],
+      "id": "ElenaKirshanova/g6k_hybrid",
+      "rotation_order": "not_applicable",
+      "rotation_role": "none",
+      "structured_geometry_in_rotation_pipeline": false,
+      "structured_geometry_outside_rotation_pipeline": true
+    },
+    {
+      "adaptive_secret_dependence": "not_applicable",
+      "affected_rotation_cost_rows": false,
+      "artifact_type": "estimator only",
+      "assessment": "No implementation geometry exists to classify; estimator assumes independence.",
+      "commit": "a92f335665eef69927d2d8f49832bd595a6dac32",
+      "coordinate_selection": "not_instantiated",
+      "evidence": [
+        {
+          "file": "PrimalHybrid/lwe_rot_primal.py",
+          "lines": "31-44",
+          "note": "search space multiplied by poly_degree and hit probability 1-(1-p)^poly_degree"
+        },
+        {
+          "file": "PrimalHybrid/README.md",
+          "lines": "5-11",
+          "note": "README explicitly states independence approximation"
+        }
+      ],
+      "id": "TabOg/mlwe-hybrids:RotPrimalHybrid estimator",
+      "rotation_order": "not_instantiated",
+      "rotation_role": "models all poly_degree rotations",
+      "structured_geometry_in_rotation_pipeline": false
+    },
+    {
+      "adaptive_secret_dependence": "not_applicable",
+      "affected_rotation_cost_rows": false,
+      "artifact_type": "estimator branch only",
+      "assessment": "Estimator assumes independence; no coordinate implementation.",
+      "commit": "f966e5f70356a19660e6d40383f123b6e3f64fa7",
+      "coordinate_selection": "not_instantiated",
+      "evidence": [
+        {
+          "file": "estimator/lwe_primal_meet.py",
+          "lines": "190-195",
+          "note": "comment assumes rotations independent; probability exponent ringdeg and meet_reps ringdeg"
+        },
+        {
+          "file": "estimator/lwe_primal_meet.py",
+          "lines": "278-282",
+          "note": "same in cost_hw"
+        }
+      ],
+      "id": "ludopulles/lattice-estimator:primal-meet-hybrid-mlwe",
+      "rotation_order": "not_instantiated",
+      "rotation_role": "models all ring-degree rotations for Ring/Module LWE",
+      "structured_geometry_in_rotation_pipeline": false
+    },
+    {
+      "adaptive_secret_dependence": "not_applicable",
+      "affected_rotation_cost_rows": false,
+      "artifact_type": "parameter-selection orchestration and published tables",
+      "assessment": "Parameter rows inherit estimator rotation models; the artifact itself never enumerates coordinates or rotations.",
+      "commit": "11ebc9c387339423b288830fb341471542bb4498",
+      "coordinate_selection": "not_instantiated",
+      "evidence": [
+        {
+          "file": "rlwe_params/adapters/tabog.py",
+          "lines": "1-140",
+          "note": "loads TabOg rotated estimator and evaluates four attack variants"
+        },
+        {
+          "file": "rlwe_params/adapters/pulles.py",
+          "lines": "1-130",
+          "note": "uses RingParameters for rotated primal meet variant"
+        }
+      ],
+      "id": "jdumezy/rlwe-params",
+      "rotation_order": "not_instantiated",
+      "rotation_role": "invokes TabOg and Pulles rotation estimators",
+      "structured_geometry_in_rotation_pipeline": false
+    },
+    {
+      "adaptive_secret_dependence": "not_applicable",
+      "affected_rotation_cost_rows": false,
+      "artifact_type": "FHE parameter-generation tool",
+      "assessment": "No coordinate geometry; more importantly, hybrid attacks are outside the shipped security calculation.",
+      "commit": "4f11581ba0f3118f2d4e39ffd8566a2fb42a6188",
+      "coordinate_selection": "not_instantiated",
+      "evidence": [
+        {
+          "file": "scripts/paramsestimator/binfhe_params_helper.py",
+          "lines": "44-52",
+          "note": "LWE.estimate denies bdd_hybrid,bdd_mitm_hybrid,dual_hybrid,dual_mitm_hybrid and returns min(usvp,dual,bdd)"
+        }
+      ],
+      "id": "openfheorg/openfhe-lattice-estimator",
+      "rotation_order": "not_instantiated",
+      "rotation_role": "hybrid attacks denied; rotations ignored",
+      "structured_geometry_in_rotation_pipeline": false
+    },
+    {
+      "adaptive_secret_dependence": "not_applicable",
+      "affected_rotation_cost_rows": false,
+      "artifact_type": "FHE library parameter tables/constants",
+      "assessment": "No internal rotation-attack coordinate enumerator found in audited parameter artifacts.",
+      "commit": "b59e1f291965f14fbee5172cd83a20f5b856204f",
+      "coordinate_selection": "not_instantiated",
+      "evidence": [
+        {
+          "file": "src/binfhe/include/binfhe-base-params.h",
+          "lines": "73-78",
+          "note": "parameter validation concerns secret distribution, not attack coordinate geometry"
+        }
+      ],
+      "id": "openfheorg/openfhe-development",
+      "rotation_order": "not_instantiated",
+      "rotation_role": "none",
+      "structured_geometry_in_rotation_pipeline": false
+    },
+    {
+      "adaptive_secret_dependence": "not_applicable",
+      "affected_rotation_cost_rows": false,
+      "artifact_type": "FHE library security estimate",
+      "assessment": "No coordinate or rotation enumeration; security level is a fitted affine legacy estimator.",
+      "commit": "3e337a66a91a92d49de6a9505340826b0eb71081",
+      "coordinate_selection": "not_instantiated",
+      "evidence": [
+        {
+          "file": "src/Context.cpp",
+          "lines": "34-58",
+          "note": "lweEstimateSecurity interpolates affine security estimates by Hamming weight"
+        }
+      ],
+      "id": "homenc/HElib",
+      "rotation_order": "not_instantiated",
+      "rotation_role": "none explicit",
+      "structured_geometry_in_rotation_pipeline": false
+    },
+    {
+      "adaptive_secret_dependence": "not_applicable",
+      "affected_rotation_cost_rows": false,
+      "artifact_type": "community estimator",
+      "assessment": "Rotation independence exists in probability helper, but no coordinates are implemented.",
+      "commit": "67e4e7d7f658b572128c22698a0fb6226e1e8358",
+      "coordinate_selection": "not_instantiated",
+      "evidence": [
+        {
+          "file": "estimator/prob.py",
+          "lines": "130-151",
+          "note": "drop(..., rotations=True) returns 1-(1-prob_drop)^N"
+        }
+      ],
+      "id": "malb/lattice-estimator",
+      "rotation_order": "not_instantiated",
+      "rotation_role": "NTRU-only drop-probability rotation option; ordinary LWE hybrids do not use rotations",
+      "structured_geometry_in_rotation_pipeline": false
+    },
+    {
+      "adaptive_secret_dependence": "none_found",
+      "affected_rotation_cost_rows": false,
+      "artifact_type": "artifact pinning repository",
+      "assessment": "Pins GPUPrimalHybrid at 07984853d35e800b29f5201cb48d5d4c948767ed; no independent coordinate logic.",
+      "commit": "34d8e6c1fadd87edc7d8b1184ea4dd344c036cab",
+      "coordinate_selection": "not_instantiated_or_not_rotation_relevant",
+      "evidence": [],
+      "id": "ludopulles/eprint-2025-1002",
+      "rotation_order": "not_instantiated_or_not_rotation_relevant",
+      "rotation_role": "none or estimator-only",
+      "structured_geometry_in_rotation_pipeline": false
+    },
+    {
+      "adaptive_secret_dependence": "none_found",
+      "affected_rotation_cost_rows": false,
+      "artifact_type": "conservative hybrid estimator",
+      "assessment": "Estimator only, no ring-rotation coordinate geometry found.",
+      "commit": "451165dfd0ce99595fb5434a5651583b453099af",
+      "coordinate_selection": "not_instantiated_or_not_rotation_relevant",
+      "evidence": [],
+      "id": "bencrts/hybrid_attacks",
+      "rotation_order": "not_instantiated_or_not_rotation_relevant",
+      "rotation_role": "none or estimator-only",
+      "structured_geometry_in_rotation_pipeline": false
+    },
+    {
+      "adaptive_secret_dependence": "none_found",
+      "affected_rotation_cost_rows": false,
+      "artifact_type": "Wunderer/Player estimator lineage",
+      "assessment": "Cost estimator only; NTRU rotation assumptions are probabilistic model entries, not implementation geometry.",
+      "commit": "f6bf829880b72814c0a5e0e085d06f5c2eaa31a5",
+      "coordinate_selection": "not_instantiated_or_not_rotation_relevant",
+      "evidence": [],
+      "id": "lducas/LatRedHybrid",
+      "rotation_order": "not_instantiated_or_not_rotation_relevant",
+      "rotation_role": "none or estimator-only",
+      "structured_geometry_in_rotation_pipeline": false
+    },
+    {
+      "adaptive_secret_dependence": "none_found",
+      "affected_rotation_cost_rows": false,
+      "artifact_type": "sparse-LWE estimator",
+      "assessment": "Estimator only; no rotation implementation geometry found.",
+      "commit": "25aa7f508863d1a8ca7514836be227a898ccf004",
+      "coordinate_selection": "not_instantiated_or_not_rotation_relevant",
+      "evidence": [],
+      "id": "yonghaason/SparseLWE-estimator",
+      "rotation_order": "not_instantiated_or_not_rotation_relevant",
+      "rotation_role": "none or estimator-only",
+      "structured_geometry_in_rotation_pipeline": false
+    },
+    {
+      "adaptive_secret_dependence": "none_found",
+      "affected_rotation_cost_rows": false,
+      "artifact_type": "Meet-LWE estimator and toy PoC",
+      "assessment": "Toy/estimation code uses random shuffling for secret/support experiments; no cyclic rotation amplification geometry.",
+      "commit": "61115115830c909e42758f2774606074bf98afb1",
+      "coordinate_selection": "not_instantiated_or_not_rotation_relevant",
+      "evidence": [],
+      "id": "yonghaason/PrimalMeetLWE",
+      "rotation_order": "not_instantiated_or_not_rotation_relevant",
+      "rotation_role": "none or estimator-only",
+      "structured_geometry_in_rotation_pipeline": false
+    },
+    {
+      "adaptive_secret_dependence": "none_found",
+      "affected_rotation_cost_rows": false,
+      "artifact_type": "estimator branch",
+      "assessment": "No rotation amplification geometry.",
+      "commit": "b7eda3d9716fc1699201ab250fd649d40bf9d200",
+      "coordinate_selection": "not_instantiated_or_not_rotation_relevant",
+      "evidence": [],
+      "id": "ludopulles/lattice-estimator:gpu-primal-hybrid",
+      "rotation_order": "not_instantiated_or_not_rotation_relevant",
+      "rotation_role": "none or estimator-only",
+      "structured_geometry_in_rotation_pipeline": false
+    },
+    {
+      "adaptive_secret_dependence": "none_found",
+      "affected_rotation_cost_rows": false,
+      "artifact_type": "estimator branch",
+      "assessment": "Non-MLWE branch; no rotation amplification geometry.",
+      "commit": "128f73ff3340df118fc147a89c38e1f5d0f53df7",
+      "coordinate_selection": "not_instantiated_or_not_rotation_relevant",
+      "evidence": [],
+      "id": "ludopulles/lattice-estimator:primal-meet-hybrid",
+      "rotation_order": "not_instantiated_or_not_rotation_relevant",
+      "rotation_role": "none or estimator-only",
+      "structured_geometry_in_rotation_pipeline": false
+    },
+    {
+      "adaptive_secret_dependence": "none_found",
+      "affected_rotation_cost_rows": false,
+      "artifact_type": "estimator branch",
+      "assessment": "HKLS lineage; no implemented coordinate geometry.",
+      "commit": "b867a402e22f4903c2b553661b8a3cfacae8ce34",
+      "coordinate_selection": "not_instantiated_or_not_rotation_relevant",
+      "evidence": [],
+      "id": "ludopulles/lattice-estimator:primal-meet-hybrid-hkls",
+      "rotation_order": "not_instantiated_or_not_rotation_relevant",
+      "rotation_role": "none or estimator-only",
+      "structured_geometry_in_rotation_pipeline": false
+    },
+    {
+      "adaptive_secret_dependence": "none_found",
+      "affected_rotation_cost_rows": false,
+      "artifact_type": "FHE library",
+      "assessment": "Security guidance points users to lattice-estimator; no embedded rotation-attack coordinate enumeration found.",
+      "commit": "f78fcfa62615a71b4b3e9246435da2295777ada2",
+      "coordinate_selection": "not_instantiated_or_not_rotation_relevant",
+      "evidence": [],
+      "id": "tuneinsight/lattigo",
+      "rotation_order": "not_instantiated_or_not_rotation_relevant",
+      "rotation_role": "none or estimator-only",
+      "structured_geometry_in_rotation_pipeline": false
+    },
+    {
+      "adaptive_secret_dependence": "none_found",
+      "affected_rotation_cost_rows": false,
+      "artifact_type": "FHE library",
+      "assessment": "Parameter/security artifacts contain no rotation-attack coordinate enumeration found.",
+      "commit": "61cc4c779e4fac2ef13f8d3daab716298d345e2e",
+      "coordinate_selection": "not_instantiated_or_not_rotation_relevant",
+      "evidence": [],
+      "id": "microsoft/SEAL",
+      "rotation_order": "not_instantiated_or_not_rotation_relevant",
+      "rotation_role": "none or estimator-only",
+      "structured_geometry_in_rotation_pipeline": false
+    }
+  ],
+  "generated_utc": "2026-12-15T12:26:20Z",
+  "schema": "rotation3.implementation-audit.v1",
+  "summary": {
+    "affected_published_rotation_rows": 0,
+    "rotation_exploiting_implementations_found": 1,
+    "rotation_simulations_found": 2,
+    "structured_nonrotating_cases": 2,
+    "structured_rotation_pipeline_cases": 0,
+    "targets_in_provenance": 23
+  }
+}

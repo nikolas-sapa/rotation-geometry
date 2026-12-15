@@ -1,0 +1,54 @@
+{
+  "affected_parameter_analysis": {
+    "affected_published_rotation_rows": [],
+    "reason": "No audited production rotation-exploiting implementation uses structured dropped-coordinate geometry. Structured cases are nonrotating and therefore outside the rotation-union cost model."
+  },
+  "generated_utc": "2026-12-15T12:26:20Z",
+  "rotation2_counterfactual_reference": {
+    "c25_param_15_baseline_total_cost_log2": 128.8011,
+    "c25_param_15_contiguous_total_cost_log2": 136.7611,
+    "c25_param_15_delta_bits": 7.96,
+    "ter1024_w9_contiguous_total_cost_log2": 55.707798,
+    "ter1024_w9_delta_bits": 5.0599,
+    "ter1024_w9_independence_total_cost_log2": 50.647874
+  },
+  "schema": "rotation3.structured-cases.v1",
+  "structured_nonrotating_cases": [
+    {
+      "artifact": "ElenaKirshanova/g6k_hybrid",
+      "commit": "bd72687b2ebbaff16fb692259f83b327bbcd9586",
+      "cost_correction_required": false,
+      "counterfactual_note": "If composed with cyclic rotation amplification, this is the contiguous-block boundary already quantified in Rotation-II: +5.0599 bits on Ter_1024_26_w9 and +7.96 bits on c25_param_15. No published cost row is affected because this implementation does not rotate.",
+      "evidence": [
+        {
+          "file": "hybrid_attack.py",
+          "lines": "129",
+          "note": "t1,t2=t[:-n_guess_coord],t[-n_guess_coord:]"
+        },
+        {
+          "file": "hybrid_attack.py",
+          "lines": "184",
+          "note": "same split in batch/debug variant"
+        }
+      ],
+      "exact_structure": "terminal contiguous suffix of length n_guess_coord",
+      "rotation_pipeline": false
+    },
+    {
+      "artifact": "TabOg/CodedDualAttack verification harness",
+      "commit": "e2104ca50a293ed09b8fcec703cd2b143d21bee8",
+      "cost_correction_required": false,
+      "counterfactual_note": "Structured split is real but nonrotating. It does not implement the random-subset/random-rotation geometry of the mlwe-hybrids dual probability simulation.",
+      "evidence": [
+        {
+          "file": "verifyModel/ScoreExperimentalDistribution/Algorithm.py",
+          "lines": "69-71",
+          "note": "A_fft columns 0..n_fft-1; A_lat following suffix"
+        }
+      ],
+      "exact_structure": "contiguous prefix/suffix split: first n_fft columns for FFT, following n_lat columns for lattice part",
+      "rotation_pipeline": false
+    }
+  ],
+  "structured_rotation_pipeline_cases": []
+}

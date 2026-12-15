@@ -1,0 +1,286 @@
+{
+  "acquisition_notes": [
+    "All rotation3/upstream clones are shallow depth-1 clones at the recorded HEAD unless noted.",
+    "mlwe-hybrids was cloned with recursive shallow submodules; PrimalHybrid/lattice_estimator is at 6019056011d10d7e9c30a0d5da2d2f729fbc2eec and DualHybrid at e2104ca50a293ed09b8fcec703cd2b143d21bee8.",
+    "hybrid_attacks Bitbucket submodule hybrid_dual was not publicly cloneable in this environment (terminal authentication prompt); the estimator submodule cloned but its exact historical submodule commit fb7deba98e599df10b665eeb6a26332e43fb5004 was not present in the shallow fetch.",
+    "eprint-2025-1002 pins GPUPrimalHybrid at 07984853d35e800b29f5201cb48d5d4c948767ed, identical to the direct shallow clone audited here."
+  ],
+  "base_commit": "015a3135b6aa95ca72362186ce1a33ddd2b0ab33",
+  "base_repository": "https://github.com/nikolas-sapa/rotation-geometry",
+  "generated_utc": "2026-12-15T12:14:47Z",
+  "schema": "rotation3.target-provenance.v1",
+  "targets": [
+    {
+      "branch": "main",
+      "commit_date": "2026-10-03T13:14:52+01:00",
+      "commit_subject": "Remove duplicate Kyber results directory",
+      "head": "e2104ca50a293ed09b8fcec703cd2b143d21bee8",
+      "name": "CodedDualAttack",
+      "path": "/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/CodedDualAttack",
+      "remote": "https://github.com/TabOg/CodedDualAttack.git",
+      "role": "dual hybrid attack estimation/optimization code (mlwe-hybrids submodule lineage)",
+      "submodule_status_lines": []
+    },
+    {
+      "branch": "main",
+      "commit_date": "2026-05-07T18:41:55+02:00",
+      "commit_subject": "Fix typo & update cuBLASter",
+      "head": "07984853d35e800b29f5201cb48d5d4c948767ed",
+      "name": "GPUPrimalHybrid",
+      "path": "/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/GPUPrimalHybrid",
+      "remote": "https://github.com/ludopulles/GPUPrimalHybrid.git",
+      "role": "Pulles et al. GPU Guess+Verify attack implementation, upstream base of enhanced attack",
+      "submodule_status_lines": [
+        "-3f3749facc08a36868a7c8f9fe6b5ab9d8f80233 G6K-GPU-Tensor",
+        "-20f01e91c81733a1a8855575e6741fb656f61d06 cuBLASter",
+        "-b7eda3d9716fc1699201ab250fd649d40bf9d200 lattice-estimator"
+      ]
+    },
+    {
+      "branch": "master",
+      "commit_date": "2023-07-18T15:14:44+01:00",
+      "commit_subject": "Workflow status badge",
+      "head": "3e337a66a91a92d49de6a9505340826b0eb71081",
+      "name": "HElib",
+      "path": "/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/HElib",
+      "remote": "https://github.com/homenc/HElib.git",
+      "role": "HElib library security estimation artifacts",
+      "submodule_status_lines": []
+    },
+    {
+      "branch": "master",
+      "commit_date": "2019-06-19T20:00:54+02:00",
+      "commit_subject": "removed unused files",
+      "head": "f6bf829880b72814c0a5e0e085d06f5c2eaa31a5",
+      "name": "LatRedHybrid",
+      "path": "/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/LatRedHybrid",
+      "remote": "https://github.com/lducas/LatRedHybrid.git",
+      "role": "Wunderer/Player hybrid attack cost-estimation lineage",
+      "submodule_status_lines": []
+    },
+    {
+      "branch": "main",
+      "commit_date": "2025-05-16T14:10:04+09:00",
+      "commit_subject": "Delete README.md",
+      "head": "61115115830c909e42758f2774606074bf98afb1",
+      "name": "PrimalMeetLWE",
+      "path": "/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/PrimalMeetLWE",
+      "remote": "https://github.com/yonghaason/PrimalMeetLWE.git",
+      "role": "Primal Meet-LWE estimator and proof-of-concept experiments",
+      "submodule_status_lines": []
+    },
+    {
+      "branch": "main",
+      "commit_date": "2026-11-25T15:37:17-08:00",
+      "commit_subject": "Run the native tests in the Windows jobs directly instead of with VSTest.",
+      "head": "61cc4c779e4fac2ef13f8d3daab716298d345e2e",
+      "name": "SEAL",
+      "path": "/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/SEAL",
+      "remote": "https://github.com/microsoft/SEAL.git",
+      "role": "Microsoft SEAL library parameter/security artifacts",
+      "submodule_status_lines": []
+    },
+    {
+      "branch": "main",
+      "commit_date": "2021-08-24T20:25:59+09:00",
+      "commit_subject": "bug fix",
+      "head": "25aa7f508863d1a8ca7514836be227a898ccf004",
+      "name": "SparseLWE-estimator",
+      "path": "/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/SparseLWE-estimator",
+      "remote": "https://github.com/yonghaason/SparseLWE-estimator.git",
+      "role": "Son-Cheon sparse LWE estimator",
+      "submodule_status_lines": []
+    },
+    {
+      "branch": "master",
+      "commit_date": "2026-02-23T17:59:35+08:00",
+      "commit_subject": "init",
+      "head": "d60cac04dea5a397b8489cce7171f3fe38b277d8",
+      "name": "enhanced_hybrid_attack",
+      "path": "/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/enhanced_hybrid_attack",
+      "remote": "https://github.com/identitymapping/enhanced_hybrid_attack.git",
+      "role": "rotation-exploiting GPU hybrid attack implementation (Hou-Jiang lineage)",
+      "submodule_status_lines": []
+    },
+    {
+      "branch": "master",
+      "commit_date": "2026-08-30T11:31:47+08:00",
+      "commit_subject": "update readme",
+      "head": "f8968ad9cba1d6fe0aeaa825d7ad6e39ea3551a3",
+      "name": "enhanced_lattice-estimator",
+      "path": "/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/enhanced_lattice-estimator",
+      "remote": "https://github.com/identitymapping/enhanced_lattice-estimator.git",
+      "role": "Hou-Jiang enhanced lattice-estimator fork",
+      "submodule_status_lines": []
+    },
+    {
+      "branch": "main",
+      "commit_date": "2026-05-07T18:57:34+02:00",
+      "commit_subject": "Update GPUPrimalHybrid & enhance submodule cmd",
+      "head": "34d8e6c1fadd87edc7d8b1184ea4dd344c036cab",
+      "name": "eprint-2025-1002",
+      "path": "/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/eprint-2025-1002",
+      "remote": "https://github.com/ludopulles/eprint-2025-1002.git",
+      "role": "EUROCRYPT 2026 artifact repository pinning GPUPrimalHybrid",
+      "submodule_status_lines": [
+        "-07984853d35e800b29f5201cb48d5d4c948767ed GPUPrimalHybrid",
+        "-e996d6ea22f304edbd16feef585454cfa766e3ba cool-plus-cruel-equals-dual"
+      ]
+    },
+    {
+      "branch": "ac_artifact",
+      "commit_date": "2026-01-21T12:42:46+04:00",
+      "commit_subject": "cleaned up the estimator",
+      "head": "bd72687b2ebbaff16fb692259f83b327bbcd9586",
+      "name": "g6k_hybrid",
+      "path": "/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/g6k_hybrid",
+      "remote": "https://github.com/ElenaKirshanova/g6k_hybrid.git",
+      "role": "G6K hybrid attack artifact implementation",
+      "submodule_status_lines": []
+    },
+    {
+      "branch": "main",
+      "commit_date": "2021-05-26T10:34:54+01:00",
+      "commit_subject": "Merge pull request #11 from bencrts/dependabot/add-v2-config-file",
+      "head": "451165dfd0ce99595fb5434a5651583b453099af",
+      "name": "hybrid_attacks",
+      "path": "/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/hybrid_attacks",
+      "remote": "https://github.com/bencrts/hybrid_attacks.git",
+      "role": "Curtis conservative hybrid-decoding/hybrid-dual estimators",
+      "submodule_status_lines": [
+        "+c50ab18d53ae05321f61f701eb809b1bc675c816 estimator (heads/master)",
+        "-f8de81cbe3c7372c1bf7b15c3f1f6ce22034eb49 hybrid_dual"
+      ]
+    },
+    {
+      "branch": "main",
+      "commit_date": "2026-11-27T14:42:27Z",
+      "commit_subject": "Merge pull request #250 from GaPhil/fix-180-bkw-sigma-set",
+      "head": "67e4e7d7f658b572128c22698a0fb6226e1e8358",
+      "name": "lattice-estimator",
+      "path": "/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/lattice-estimator",
+      "remote": "https://github.com/malb/lattice-estimator.git",
+      "role": "community lattice-estimator upstream",
+      "submodule_status_lines": []
+    },
+    {
+      "branch": "main",
+      "commit_date": "2026-12-11T18:20:17+01:00",
+      "commit_subject": "Merge pull request #605 from tuneinsight/ci-go-version-latest",
+      "head": "f78fcfa62615a71b4b3e9246435da2295777ada2",
+      "name": "lattigo",
+      "path": "/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/lattigo",
+      "remote": "https://github.com/tuneinsight/lattigo.git",
+      "role": "Lattigo library parameter/security guidance artifacts",
+      "submodule_status_lines": []
+    },
+    {
+      "branch": "gpu-primal-hybrid",
+      "commit_date": "2025-09-24T03:56:14+02:00",
+      "commit_subject": "Be more conservative with BKZ reduction profile",
+      "head": "b7eda3d9716fc1699201ab250fd649d40bf9d200",
+      "name": "ludopulles-lattice-estimator-gpu-primal-hybrid",
+      "path": "/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/ludopulles-lattice-estimator-gpu-primal-hybrid",
+      "remote": "https://github.com/ludopulles/lattice-estimator.git",
+      "role": "unclassified audit target",
+      "submodule_status_lines": []
+    },
+    {
+      "branch": "primal-meet-hybrid",
+      "commit_date": "2026-05-26T15:06:10+02:00",
+      "commit_subject": "Fix checks on secret type",
+      "head": "128f73ff3340df118fc147a89c38e1f5d0f53df7",
+      "name": "ludopulles-lattice-estimator-primal-meet",
+      "path": "/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/ludopulles-lattice-estimator-primal-meet",
+      "remote": "https://github.com/ludopulles/lattice-estimator.git",
+      "role": "lattice-estimator branch: primal meet hybrid",
+      "submodule_status_lines": []
+    },
+    {
+      "branch": "primal-meet-hybrid-hkls",
+      "commit_date": "2026-10-27T10:50:34+01:00",
+      "commit_subject": "Refactor optimizing HW",
+      "head": "b867a402e22f4903c2b553661b8a3cfacae8ce34",
+      "name": "ludopulles-lattice-estimator-primal-meet-hkls",
+      "path": "/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/ludopulles-lattice-estimator-primal-meet-hkls",
+      "remote": "https://github.com/ludopulles/lattice-estimator.git",
+      "role": "lattice-estimator branch: primal meet hybrid HKLS lineage",
+      "submodule_status_lines": []
+    },
+    {
+      "branch": "primal-meet-hybrid-mlwe",
+      "commit_date": "2026-11-16T16:37:25+01:00",
+      "commit_subject": "[May21] asymptotics: use Nelder-Mead for epsilons",
+      "head": "f966e5f70356a19660e6d40383f123b6e3f64fa7",
+      "name": "ludopulles-lattice-estimator-primal-meet-mlwe",
+      "path": "/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/ludopulles-lattice-estimator-primal-meet-mlwe",
+      "remote": "https://github.com/ludopulles/lattice-estimator.git",
+      "role": "lattice-estimator branch: primal meet hybrid over MLWE rotations",
+      "submodule_status_lines": []
+    },
+    {
+      "branch": "master",
+      "commit_date": "2026-10-04T11:07:15+01:00",
+      "commit_subject": "format READMEs",
+      "head": "a92f335665eef69927d2d8f49832bd595a6dac32",
+      "name": "mlwe-hybrids",
+      "path": "/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/mlwe-hybrids",
+      "remote": "https://github.com/TabOg/mlwe-hybrids.git",
+      "role": "Ogilvie RotPrimalHybrid estimator and probability simulations",
+      "submodule_status_lines": [
+        "e2104ca50a293ed09b8fcec703cd2b143d21bee8 DualHybrid (heads/main)",
+        " 6019056011d10d7e9c30a0d5da2d2f729fbc2eec PrimalHybrid/lattice_estimator (6019056)"
+      ]
+    },
+    {
+      "branch": "main",
+      "commit_date": "2026-10-09T14:23:32-04:00",
+      "commit_subject": "Merge pull request #1367 from openfheorg/dev",
+      "head": "b59e1f291965f14fbee5172cd83a20f5b856204f",
+      "name": "openfhe-development",
+      "path": "/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/openfhe-development",
+      "remote": "https://github.com/openfheorg/openfhe-development.git",
+      "role": "OpenFHE library parameter tables/constants",
+      "submodule_status_lines": [
+        "-984e3f194862b17916536b5fade40cba6e47a6fe third-party/cereal",
+        "-eddb0241389718a23a42db6af5f0164b6e0139af third-party/google-benchmark",
+        "-52eb8108c5bdec04579160ae17225d66034bd723 third-party/google-test",
+        "-83edb60836d87cf1b406e8846b9059c03031e8f5 third-party/gperftools"
+      ]
+    },
+    {
+      "branch": "main",
+      "commit_date": "2026-02-10T16:05:43-05:00",
+      "commit_subject": "Merge pull request #7 from openfheorg/v1.5.0.0",
+      "head": "4f11581ba0f3118f2d4e39ffd8566a2fb42a6188",
+      "name": "openfhe-lattice-estimator",
+      "path": "/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/openfhe-lattice-estimator",
+      "remote": "https://github.com/openfheorg/openfhe-lattice-estimator.git",
+      "role": "OpenFHE parameter-generation tool built on lattice-estimator",
+      "submodule_status_lines": []
+    },
+    {
+      "branch": "main",
+      "commit_date": "2025-08-25T14:16:17+02:00",
+      "commit_subject": "docs: update README",
+      "head": "9b45d7ef20d42de5b92da8d221f718f51178eb74",
+      "name": "plvie-LWE_attack",
+      "path": "/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/plvie-LWE_attack",
+      "remote": "https://github.com/plvie/LWE_attack.git",
+      "role": "public fork/variant of GPU primal hybrid attack",
+      "submodule_status_lines": []
+    },
+    {
+      "branch": "main",
+      "commit_date": "2026-12-14T21:42:34+01:00",
+      "commit_subject": "Fix Docker build directory ownership (#6)",
+      "head": "11ebc9c387339423b288830fb341471542bb4498",
+      "name": "rlwe-params",
+      "path": "/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/rlwe-params",
+      "remote": "https://github.com/jdumezy/rlwe-params.git",
+      "role": "RLWE/FHE parameter-selection tables and estimator orchestration",
+      "submodule_status_lines": []
+    }
+  ],
+  "workspace": "/Users/nikolassapalidis/scratch/rotation-iii-worktree"
+}

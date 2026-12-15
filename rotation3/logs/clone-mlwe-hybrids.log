@@ -1,0 +1,9 @@
+Cloning into 'mlwe-hybrids'...
+Submodule 'DualHybrid' (https://github.com/TabOg/CodedDualAttack) registered for path 'DualHybrid'
+Submodule 'PrimalHybrid/lattice_estimator' (https://github.com/malb/lattice-estimator.git) registered for path 'PrimalHybrid/lattice_estimator'
+Cloning into '/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/mlwe-hybrids/DualHybrid'...
+Cloning into '/Users/nikolassapalidis/scratch/rotation-iii-worktree/rotation3/upstream/mlwe-hybrids/PrimalHybrid/lattice_estimator'...
+Submodule path 'DualHybrid': checked out 'e2104ca50a293ed09b8fcec703cd2b143d21bee8'
+From https://github.com/malb/lattice-estimator
+ * branch            6019056011d10d7e9c30a0d5da2d2f729fbc2eec -> FETCH_HEAD
+Submodule path 'PrimalHybrid/lattice_estimator': checked out '6019056011d10d7e9c30a0d5da2d2f729fbc2eec'

@@ -1,0 +1,23 @@
+{
+  "audited_adaptive_paths": [
+    {
+      "activation": "--correct oracle validation mode",
+      "artifact": "enhanced_hybrid_attack",
+      "effect": "selects exactly w_guess nonzero secret positions among dropped columns, so hit geometry is deliberately conditioned on the secret",
+      "file_lines": "enhanced_attack.py:595-621",
+      "path": "drop_and_solve_correct_guess",
+      "production_attack": false,
+      "secret_dependent": true
+    }
+  ],
+  "conclusion": "Adaptive geometry is a real theoretical escape hatch but is absent from every audited production path. The only secret-dependent implementation path found is explicitly an oracle validation harness.",
+  "formal_model": {
+    "absorption_result": "For all audited production implementations, dropped-column seeds are fixed by iteration/entropy independent of the secret and rotation scans are exhaustive or nonexistent. Thus the adaptive model is not instantiated; the static Rotation-II absorption results apply unchanged to those implementations.",
+    "adaptive": "Z=A(public_samples,attack_transcript,oracle_side_information). Z may be correlated with S, so neither marginal hit probabilities nor intersections need match the static hypergeometric model.",
+    "breakdown_result": "In an oracle-adaptive model where selection may condition on the secret support, absorption fails trivially and completely: the correct-guess harness forces the desired number of nonzeros into the dropped set, making the relevant hit event probability one for that oracle experiment. This is not a real attack capability, but it is a proof that adaptive geometry is outside the static absorption theorem.",
+    "frontier": "A non-oracle adaptive attacker can use public samples or failed decoding transcripts. Then Z is correlated with S through the LWE posterior. Rotation-II neither proves nor rules out absorption in this stronger model; no audited implementation uses such selection, so no published row requires correction.",
+    "static": "Z independent of secret S; hit events H_r(S,Z); estimator compares union probability to independent exponentiation."
+  },
+  "generated_utc": "2026-12-15T12:26:20Z",
+  "schema": "rotation3.adaptive-geometry-analysis.v1"
+}
