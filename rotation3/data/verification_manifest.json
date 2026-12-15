@@ -1,0 +1,36 @@
+{
+  "schema": "rotation3.verification-manifest.v1",
+  "commit": "340fca44db5e239244322ed11086c640f1812758",
+  "files": [
+    {
+      "path": "rotation3/data/implementation_audit_registry.json",
+      "sha256": "1d3575f858b9e4b863768fe7b5b603d2750745cca7eb4ec1c585549cb00d2cdf",
+      "bytes": 22365
+    },
+    {
+      "path": "rotation3/data/estimator_archaeology_registry.json",
+      "sha256": "a31ea4a45f8a0d7ce54f04f04eb6b57d49abcc4c181c38667c36f0f3539d9149",
+      "bytes": 8638
+    },
+    {
+      "path": "rotation3/data/structured_cases.json",
+      "sha256": "0ba858704af82afc94b7c85d222f44618a447adad7acc76239e019a96d6f21c2",
+      "bytes": 2445
+    },
+    {
+      "path": "rotation3/data/adaptive_geometry_analysis.json",
+      "sha256": "01956fae017d1651d0a0ee120c26509916617e7c8980f205dd1aacb5f488ca9a",
+      "bytes": 2228
+    },
+    {
+      "path": "rotation3/data/audit_targets.json",
+      "sha256": "07e048da2552002b4aabbeecb5c05bdc2cdbdcfa0d8af1bf658def2ef5964850",
+      "bytes": 14337
+    },
+    {
+      "path": "rotation3/reports/implementation_audit_report.md",
+      "sha256": "b147a141aa08db7d417b2a3297e190aa02c8183589d2b6e56baa46546377b4e6",
+      "bytes": 7602
+    }
+  ]
+}
