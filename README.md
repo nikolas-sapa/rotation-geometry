@@ -64,6 +64,13 @@ Rotation-II left one implementation question open: does any real attack actually
 
 Start with [`rotation3/reports/implementation_audit_report.md`](rotation3/reports/implementation_audit_report.md). Machine-readable registries live in [`rotation3/data/`](rotation3/data/), with pinned upstream commits in `rotation3/data/audit_targets.json` and output hashes in `rotation3/data/verification_manifest.json`.
 
+## Papers and writing
+
+- **Rotation-III ePrint paper** (drafted, submission pending): source and compiled PDF in [`rotation3/eprint/`](rotation3/eprint/), with a copy-paste submission guide.
+- **Rotation-II ePrint paper** (submitted, in editorial review): [`rotation2/eprint/`](rotation2/eprint/).
+- **Plain-language blog post** covering the full arc: [`BLOG.md`](BLOG.md).
+- Outreach package (author notifications, lattice-estimator issue): [`rotation3/eprint/OUTREACH_PACKAGE.md`](rotation3/eprint/OUTREACH_PACKAGE.md).
+
 ## Reproduce it
 
 Everything is pinned, hashed, and scripted:
